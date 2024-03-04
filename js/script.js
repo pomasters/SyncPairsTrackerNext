@@ -1829,7 +1829,7 @@ function init() {
 
 	try { generatePairs(SYNCPAIRS);	} catch(e) {
 		console.log(e);
-		document.getElementById("syncPairs").innerHTML = "Something went wrong, try to hard refresh the page.";
+		document.getElementById("syncPairs").innerHTML = "<p>Something went wrong, try to hard refresh the page.<br>or<br>Go to <a target='_blank' href='https://pomasters.github.io/SyncPairsTrackerOld/'>https://pomasters.github.io/SyncPairsTrackerOld/</a> to get your export code.</p>";
 	}
 
 	addEventLeftSide();
