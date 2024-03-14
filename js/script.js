@@ -279,25 +279,24 @@ function swapImages(imgsContainer, step) {
 			imagesContainer = imagesContainer.querySelector(".syncRoleEX");
 		}
 	}
+	var imagesContainerParent = imagesContainer.parentElement;
 
 	var images = Array.from(imagesContainer.children);
 	var nextImageNumber = parseInt(imagesContainer.dataset.currentimage) + step;
 
-	if(nextImageNumber >= images.length) {
-		nextImageNumber = 0;
-	}
-	if(nextImageNumber < 0) {
-		nextImageNumber = images.length-1;
-	}
+	if(nextImageNumber >= images.length) { nextImageNumber = 0; }
+	if(nextImageNumber < 0) { nextImageNumber = images.length-1; }
 
-	if(imagesContainer.classList.contains("syncGrid") && 
-		parseInt(imagesContainer.dataset.currentimage)-1 >= parseInt(imagesContainer.parentElement.querySelector(".syncLevel").dataset.currentimage)) {
-			nextImageNumber = 0;
+	if(imagesContainer.classList.contains("syncGrid")) {
+		var syncLvlCurr = parseInt(imagesContainerParent.querySelector(".syncLevel").dataset.currentimage);
+		
+		nextImageNumber = parseInt(imagesContainer.dataset.currentimage) + step;
+		if(step > 0 && nextImageNumber > syncLvlCurr+1) { nextImageNumber = 0; }
+		if(step < 0 && nextImageNumber < 0) { nextImageNumber = syncLvlCurr+1; }
 	}
-
 	if(imagesContainer.classList.contains("syncLevel") && parseInt(imagesContainer.dataset.currentimage) == 4) {
-		imagesContainer.parentElement.querySelector(".syncGrid").dataset.currentimage = "0";
-		swapImages(imagesContainer.parentElement.querySelector(".syncGrid"), 0)
+		imagesContainerParent.querySelector(".syncGrid").dataset.currentimage = "0";
+		swapImages(imagesContainerParent.querySelector(".syncGrid"), 0);
 	}
 
 	images.forEach(i => i.removeAttribute("class"));
@@ -309,24 +308,24 @@ function swapImages(imgsContainer, step) {
 	var basestar;
 
 	if(imagesContainer.classList.contains("syncRoleEX")) {
-		basestar = parseInt(imagesContainer.parentElement.parentElement.querySelector(".infoSyncPairRarity").textContent);
+		basestar = parseInt(imagesContainerParent.parentElement.querySelector(".infoSyncPairRarity").textContent);
 	} else {
-		basestar = parseInt(imagesContainer.parentElement.querySelector(".infoSyncPairRarity").textContent);
+		basestar = parseInt(imagesContainerParent.querySelector(".infoSyncPairRarity").textContent);
 	}
 
 	if(imagesContainer.classList.contains("syncStar") && EGGMONMODE) {
 		imagesContainer.dataset.currentstar = basestar + nextImageNumber;
 	}
 	if(imagesContainer.classList.contains("syncImages") && !EGGMONMODE) {
-		if(imagesContainer.parentElement.querySelector(".infoTrainerName").textContent == "Player") {
-			imagesContainer.parentElement.querySelector(".syncStar").dataset.currentstar = Math.floor(nextImageNumber/2) + basestar;
+		if(imagesContainerParent.querySelector(".infoTrainerName").textContent == "Player") {
+			imagesContainerParent.querySelector(".syncStar").dataset.currentstar = Math.floor(nextImageNumber/2) + basestar;
 		} else {
-			imagesContainer.parentElement.querySelector(".syncStar").dataset.currentstar = basestar + nextImageNumber;
+			imagesContainerParent.querySelector(".syncStar").dataset.currentstar = basestar + nextImageNumber;
 		}
 
 		if(imagesContainer.innerHTML.indexOf(`EX.png" class="currentImage">`) == -1) {
-			imagesContainer.parentElement.querySelector(".syncRoleEX").dataset.currentimage = "0";
-			var rolesImgs = Array.from(imagesContainer.parentElement.querySelector(".syncRoleEX").children);
+			imagesContainerParent.querySelector(".syncRoleEX").dataset.currentimage = "0";
+			var rolesImgs = Array.from(imagesContainerParent.querySelector(".syncRoleEX").children);
 			if(rolesImgs.length > 0) {
 				rolesImgs.forEach(i => i.removeAttribute("class"));
 				rolesImgs[0].classList.add("currentImage");
@@ -915,6 +914,25 @@ function resetSyncStar() {
 	} else {
 		resetDefault(".syncImages", message1, message2);
 	}
+}
+
+function increaseSyncGrid() {
+	var message1 = "Increase the sync grid energy cap of all filtered sync pairs ?";
+	var message2 = "Increase the sync grid energy cap of all sync pairs ?";
+
+	swapElem(".syncGrid", message1, message2, 1);
+}
+function decreaseSyncGrid() {
+	var message1 = "Decrease the sync grid energy cap of all filtered sync pairs ?";
+	var message2 = "Decrease the sync grid energy cap of all sync pairs ?";
+
+	swapElem(".syncGrid", message1, message2, -1);
+}
+function resetSyncGrid() {
+	var message1 = "Reset the sync grid energy cap of all filtered sync pairs ?";
+	var message2 = "Reset the sync grid energy cap of all sync pairs ?";
+
+	resetDefault(".syncGrid", message1, message2);
 }
 
 
@@ -1542,14 +1560,17 @@ document.getElementById("increaseBtns").addEventListener("click", increaseOption
 document.getElementById("increaseSyncStar").addEventListener("click", increaseSyncStar);
 document.getElementById("increaseSyncLevel").addEventListener("click", increaseSyncLevel);
 document.getElementById("increaseFavorite").addEventListener("click", increaseFavorite);
+document.getElementById("increaseSyncGrid").addEventListener("click", increaseSyncGrid);
 
 document.getElementById("decreaseSyncStar").addEventListener("click", decreaseSyncStar);
 document.getElementById("decreaseSyncLevel").addEventListener("click", decreaseSyncLevel);
 document.getElementById("decreaseFavorite").addEventListener("click", decreaseFavorite);
+document.getElementById("decreaseSyncGrid").addEventListener("click", decreaseSyncGrid);
 
 document.getElementById("resetSyncStar").addEventListener("click", resetSyncStar);
 document.getElementById("resetSyncLevel").addEventListener("click", resetSyncLevel);
 document.getElementById("resetFavorite").addEventListener("click", resetFavorite);
+document.getElementById("resetSyncGrid").addEventListener("click", resetSyncGrid);
 
 document.getElementById("visibilityBtns").addEventListener("click", visibilityOptions);
 

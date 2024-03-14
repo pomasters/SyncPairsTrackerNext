@@ -9,11 +9,11 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="Sync Pairs Tracker for Pokémon Masters EX">
 	<link rel="icon" type="image/png" href="favicon.ico">
-	<link rel="stylesheet" type="text/css" href="css/style.css?v=20230828">
-	<link rel="stylesheet" type="text/css" href="css/mobile.css?v=20230828">
+	<link rel="stylesheet" type="text/css" href="css/style.css?v=20240314">
+	<link rel="stylesheet" type="text/css" href="css/mobile.css?v=20240314">
 	<link rel="stylesheet" type="text/css" id="darkModeCss" href="css/darkmode.css" disabled>
 	<link rel="stylesheet" type="text/css" id="lockModeCss" href="css/lockmode.css" disabled>
-	<link rel="stylesheet" type="text/css" id="viewModeCss" href="css/viewmode.css?v=20230828" disabled>
+	<link rel="stylesheet" type="text/css" id="viewModeCss" href="css/viewmode.css" disabled>
 	<style type="text/css" id="visibilityMode"></style>
 	<script type="text/javascript">
 		if(localStorage.getItem("darkMode") !== null) { document.getElementById("darkModeCss").disabled = !(localStorage.getItem("darkMode") === "true"); }
@@ -44,7 +44,7 @@
 
 				<div id="options">
 					<button type="button" class="btn" id="selectionBtns">Selection<img class="extendedIcon" src="images/bottomArrow.png"></button>
-					<button type="button" class="btn" id="increaseBtns"><img src="images/star.png"><img src="images/0.png"><img src="images/favoriteG.png"><img class="extendedIcon" src="images/bottomArrow.png"></button>
+					<button type="button" class="btn" id="increaseBtns"><img src="images/star.png"><img src="images/0.png"><img src="images/favoriteG.png"><img src="images/icon_grid.png"><img class="extendedIcon" src="images/bottomArrow.png"></button>
 					<button type="button" class="btn" id="visibilityBtns">Visibility<img class="extendedIcon" src="images/bottomArrow.png"></button>
 
 					<div class="hide" id="selectionOptions">
@@ -54,17 +54,22 @@
 					</div>
 
 					<div class="hide" id="increaseOptions">
-						<div id="increaseOptions2" class="group6inLine">
+						<div id="increaseOptions2">
 							<button type="button" class="btn" id="increaseSyncStar">↑ <img src="images/star.png"></button>
 							<button type="button" class="btn" id="decreaseSyncStar">↓ <img src="images/star.png"></button>
 							<button type="button" class="btn" id="increaseSyncLevel">↑ <img src="images/0.png"></button>
 							<button type="button" class="btn" id="decreaseSyncLevel">↓ <img src="images/0.png"></button>
 							<button type="button" class="btn" id="increaseFavorite">↑ <img src="images/favoriteG.png"></button>
 							<button type="button" class="btn" id="decreaseFavorite">↓ <img src="images/favoriteG.png"></button>
+							<button type="button" class="btn" id="increaseSyncGrid">↑ <img src="images/icon_grid.png"></button>
+							<button type="button" class="btn" id="decreaseSyncGrid">↓ <img src="images/icon_grid.png"></button>
 						</div>
-						<button type="button" class="btn" id="resetSyncStar">Default <img src="images/star0.png"></button>
-						<button type="button" class="btn" id="resetSyncLevel">Default <img src="images/1.png"></button>
-						<button type="button" class="btn" id="resetFavorite">Default <img src="images/favorite1.png"></button>
+						<div id="increaseOptions3">
+							<button type="button" class="btn smallerText" id="resetSyncStar">Default&nbsp;<img src="images/star0.png"></button>
+							<button type="button" class="btn smallerText" id="resetSyncLevel">Default&nbsp;<img src="images/1.png"></button>
+							<button type="button" class="btn smallerText" id="resetFavorite">Default&nbsp;<img src="images/favorite1.png"></button>
+							<button type="button" class="btn smallerText" id="resetSyncGrid">Default&nbsp;<img src="images/icon_grid.png"></button>							
+						</div>
 					</div>
 
 					<div class="hide" id="visibilityOptions">
@@ -493,6 +498,6 @@
 <script type="text/javascript" src="js/lib/html2canvas.min.js"></script>
 <script type="text/javascript" src="js/lib/tinysort.min.js"></script>
 <script type="text/javascript" src="js/lib/long-press-event.min.js"></script>
-<script type="module" src="js/script.js?v=20240131"></script>
+<script type="module" src="js/script.js?v=20240314"></script>
 
 </html>
