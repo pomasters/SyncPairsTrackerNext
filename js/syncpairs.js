@@ -29,7 +29,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -285,7 +286,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -353,7 +355,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -459,7 +462,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -527,7 +531,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -666,7 +671,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Weather",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -700,7 +706,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Multiple Units",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -766,7 +773,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -823,7 +831,8 @@ export const SYNCPAIRS = [
 		"syncPairRegion": "Kanto",
 		"images": [
 			"Sync Pairs/0A_KANTO/0A_KANTO_0C-03_Agatha.png",
-			"Sync Pairs/5Star/0A_KANTO_0C-03_Agatha_5Star.png"
+			"Sync Pairs/5Star/0A_KANTO_0C-03_Agatha_5Star.png",
+			"Sync Pairs/0A_KANTO/0A_KANTO_0C-03_Agatha_EX.png"
 		],
 		"themes": [
 			"Ghost",
@@ -835,7 +844,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Multiple Units",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -907,7 +917,8 @@ export const SYNCPAIRS = [
 			"Starter",
 			"Grid3",
 			"GridExpansion",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -1016,7 +1027,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -1082,7 +1094,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1155,7 +1168,8 @@ export const SYNCPAIRS = [
 			"Veteran Trainer"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -1188,7 +1202,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1255,7 +1270,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1318,7 +1334,8 @@ export const SYNCPAIRS = [
 			"Masked"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -1354,7 +1371,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Grid3",
 			"GridExpansion",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -1425,7 +1443,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isMan",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -1501,7 +1520,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1571,7 +1591,8 @@ export const SYNCPAIRS = [
 			"Nature Lover"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -1603,7 +1624,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -1635,7 +1657,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -1668,7 +1691,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Weather"
+			"Weather",
+			"First Unit"
 		]
 	},
 	{
@@ -1701,7 +1725,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1770,7 +1795,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1841,7 +1867,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -1908,7 +1935,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -1942,7 +1970,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -2014,7 +2043,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Starter",
 			"Song Key",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -2052,6 +2082,43 @@ export const SYNCPAIRS = [
 		]
 	},
 	{
+		"dexNumber": "029",
+		"trainerName": "Barry",
+		"trainerAlt": "Special Costume",
+		"pokemonNumber": "0214",
+		"pokemonName": "Heracross",
+		"pokemonGender": "♂️",
+		"pokemonForm": [
+			"Mega Evolution"
+		],
+		"pokemonType": "Bug",
+		"pokemonWeak": "Flying",
+		"syncPairRole": "Strike (Physical)",
+		"syncPairRoleEX": "Tech",
+		"syncPairRarity": "5",
+		"releaseDate": "2024-04-12",
+		"syncPairAcquisition": "Special Costume Scout",
+		"syncPairRegion": "Sinnoh",
+		"images": [
+			"Sync Pairs/0Y_SEASONALS/Barry_0214.png",
+			"Sync Pairs/0Y_SEASONALS/Barry_0214_EX.png"
+		],
+		"themes": [
+			"Bug",
+			"Sinnoh",
+			"Rival",
+			"Special Costume",
+			"Passionate Spirit"
+		],
+		"tags": [
+			"Buddy Move",
+			"Limited",
+			"Unique Costume",
+			"Multiple Units",
+			"isMan"
+		]
+	},
+	{
 		"dexNumber": "030",
 		"trainerName": "Roark",
 		"trainerAlt": "",
@@ -2082,7 +2149,8 @@ export const SYNCPAIRS = [
 			"Rock Lover"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -2114,7 +2182,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -2148,7 +2217,8 @@ export const SYNCPAIRS = [
 			"Battleground Foe"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -2180,7 +2250,8 @@ export const SYNCPAIRS = [
 			"Masked"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -2215,7 +2286,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Multiple Units",
-			"Weather"
+			"Weather",
+			"First Unit"
 		]
 	},
 	{
@@ -2319,7 +2391,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -2352,7 +2425,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -2418,7 +2492,8 @@ export const SYNCPAIRS = [
 			"Battleground Foe"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -2451,7 +2526,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -2487,7 +2563,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isWoman",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -2667,7 +2744,8 @@ export const SYNCPAIRS = [
 			"Rock Lover"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -2701,7 +2779,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -2781,7 +2860,9 @@ export const SYNCPAIRS = [
 		"pokemonNumber": "0521",
 		"pokemonName": "Unfezant",
 		"pokemonGender": "♀️",
-		"pokemonForm": ["Other Form"],
+		"pokemonForm": [
+			"Other Form"
+		],
 		"pokemonType": "Flying",
 		"pokemonWeak": "Electric",
 		"syncPairRole": "Strike (Physical)",
@@ -2835,7 +2916,8 @@ export const SYNCPAIRS = [
 			"Masked"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -2869,7 +2951,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"Multiple Pokemon",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -2976,7 +3059,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -3052,7 +3136,8 @@ export const SYNCPAIRS = [
 			"Body Builder"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3084,7 +3169,8 @@ export const SYNCPAIRS = [
 			"Undella Town"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -3115,7 +3201,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3148,7 +3235,8 @@ export const SYNCPAIRS = [
 			"Rock Lover"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3184,7 +3272,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -3252,7 +3341,8 @@ export const SYNCPAIRS = [
 			"Veteran Trainer"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3284,7 +3374,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3317,7 +3408,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3385,7 +3477,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -3423,7 +3516,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"ZMove",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -3497,7 +3591,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Multiple Units",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -3566,7 +3661,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Multiple Units",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -3643,7 +3739,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"ZMove",
 			"Multiple Units",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -3710,7 +3807,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -3742,7 +3840,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -3776,7 +3875,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -3849,7 +3949,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"ZMove",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -3882,7 +3983,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -3916,7 +4018,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isWoman",
 			"Weather",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -4060,7 +4163,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -4098,7 +4202,8 @@ export const SYNCPAIRS = [
 			"Grid3",
 			"GridExpansion",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -4321,7 +4426,10 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isWoman",
 			"Weather",
-			"Starter"
+			"Starter",
+			"First Unit",
+			"Grid3",
+			"GridExpansion"
 		]
 	},
 	{
@@ -4500,7 +4608,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"Multiple Pokemon",
 			"isMan",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -4609,7 +4718,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Starter",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -4696,7 +4806,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Fire",
 		"pokemonWeak": "Dark",
 		"syncPairRole": "Strike (Physical)",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Support",
 		"syncPairRarity": "5",
 		"releaseDate": "2022-10-31",
 		"syncPairAcquisition": "Poké Fair Scout",
@@ -4753,7 +4863,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isWoman",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -4802,7 +4913,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Electric",
 		"pokemonWeak": "Ice",
 		"syncPairRole": "Tech",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Sprint",
 		"syncPairRarity": "5",
 		"releaseDate": "2021-12-09",
 		"syncPairAcquisition": "Poké Fair Scout",
@@ -4927,7 +5038,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isWoman",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -4997,7 +5109,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -5106,7 +5219,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -5139,7 +5253,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isMan",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -5241,7 +5356,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isMan",
 			"Legendary",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -5414,7 +5530,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Starter",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -5487,7 +5604,8 @@ export const SYNCPAIRS = [
 			"ZMove",
 			"Eeveelution",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -5637,7 +5755,8 @@ export const SYNCPAIRS = [
 			"Grid3",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -5743,7 +5862,8 @@ export const SYNCPAIRS = [
 			"Grid3",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -5935,7 +6055,8 @@ export const SYNCPAIRS = [
 			"Song Key",
 			"Multiple Pokemon",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -5972,7 +6093,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Legendary",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -6079,7 +6201,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -6307,7 +6430,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Log-in from February 14 to March 16, 2020 and from August 28, 2020 indefinitely",
 			"isMan",
-			"Mythical"
+			"Mythical",
+			"First Unit"
 		]
 	},
 	{
@@ -6342,7 +6466,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Eeveelution",
 			"Multiple Units",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -6392,7 +6517,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Fire",
 		"pokemonWeak": "Rock",
 		"syncPairRole": "Strike (Special)",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Tech",
 		"syncPairRarity": "5",
 		"releaseDate": "2020-02-28",
 		"syncPairAcquisition": "Poké Fair Scout",
@@ -6418,7 +6543,8 @@ export const SYNCPAIRS = [
 			"Grid5",
 			"GridExpansion",
 			"Multiple Pokemon",
-			"Unique Costume"
+			"Unique Costume",
+			"First Unit"
 		]
 	},
 	{
@@ -6610,7 +6736,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -6677,7 +6804,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Grid3",
 			"GridExpansion",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -6711,7 +6839,8 @@ export const SYNCPAIRS = [
 			"ZMove",
 			"Song Key",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -6745,7 +6874,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Song Key",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -6814,7 +6944,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Multiple Units",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -6880,7 +7011,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Multiple Units",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -6960,7 +7092,8 @@ export const SYNCPAIRS = [
 			"Grid3",
 			"GridExpansion",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -7040,7 +7173,9 @@ export const SYNCPAIRS = [
 		"pokemonNumber": "0248",
 		"pokemonName": "Tyranitar",
 		"pokemonGender": "♂️",
-		"pokemonForm": ["Mega Evolution"],
+		"pokemonForm": [
+			"Mega Evolution"
+		],
 		"pokemonType": "Rock",
 		"pokemonWeak": "Fighting",
 		"syncPairRole": "Strike (Physical)",
@@ -7109,7 +7244,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"Grid3",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -7218,7 +7354,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -7360,7 +7497,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isWoman",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -7540,7 +7678,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isMan",
 			"Grid3",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -7573,6 +7712,7 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"Multiple Units",
+			"Multiple Pokemon",
 			"isMan",
 			"Unique Costume"
 		]
@@ -7610,7 +7750,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isWoman",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -7786,7 +7927,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -7817,7 +7959,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -7849,7 +7992,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -8030,7 +8174,8 @@ export const SYNCPAIRS = [
 			"Legendary",
 			"Grid3",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8102,7 +8247,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Ultra Beast",
 			"ZMove",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8176,7 +8322,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Legendary",
 			"Multiple Units",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8280,7 +8427,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isWoman",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8452,7 +8600,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -8485,7 +8634,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isMan",
-			"Terrain"
+			"Terrain",
+			"First Unit"
 		]
 	},
 	{
@@ -8587,7 +8737,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -8621,7 +8772,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Multiple Units",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8695,7 +8847,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8727,7 +8880,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -8801,7 +8955,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Terrain",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -8840,7 +8995,8 @@ export const SYNCPAIRS = [
 			"Legendary",
 			"Rebuff",
 			"Grid5",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -9029,7 +9185,8 @@ export const SYNCPAIRS = [
 			"Legendary",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -9215,7 +9372,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"isWoman",
 			"Weather",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -9307,7 +9465,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Fire",
 		"pokemonWeak": "Flying",
 		"syncPairRole": "Tech",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Sprint",
 		"syncPairRarity": "5",
 		"releaseDate": "2022-07-29",
 		"syncPairAcquisition": "Poké Fair Scout",
@@ -9397,7 +9555,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Multiple Units",
 			"ZMove",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -9479,7 +9638,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Flying",
 		"pokemonWeak": "Fairy",
 		"syncPairRole": "Strike (Special)",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Sprint",
 		"syncPairRarity": "5",
 		"releaseDate": "2021-02-11",
 		"syncPairAcquisition": "Poké Fair Scout",
@@ -9502,7 +9661,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -9578,7 +9738,8 @@ export const SYNCPAIRS = [
 			"Legendary",
 			"Grid3",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -9678,7 +9839,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Multiple Units",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -9760,7 +9922,8 @@ export const SYNCPAIRS = [
 			"Starter",
 			"Song Key",
 			"Multiple Pokemon",
-			"Master Passive Flag Bearer"
+			"Master Passive Flag Bearer",
+			"First Unit"
 		]
 	},
 	{
@@ -9916,7 +10079,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -10103,7 +10267,8 @@ export const SYNCPAIRS = [
 			"Grid5",
 			"GridExpansion",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -10221,7 +10386,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Multiple Units",
 			"Multiple Pokemon",
-			"Starter"
+			"Starter",
+			"First Unit"
 		]
 	},
 	{
@@ -10262,6 +10428,44 @@ export const SYNCPAIRS = [
 		]
 	},
 	{
+		"dexNumber": "121",
+		"trainerName": "Selene",
+		"trainerAlt": "Special Costume",
+		"pokemonNumber": "0212",
+		"pokemonName": "Scizor",
+		"pokemonGender": "♀️",
+		"pokemonForm": [
+			"Mega Evolution"
+		],
+		"pokemonType": "Steel",
+		"pokemonWeak": "Fire",
+		"syncPairRole": "Field",
+		"syncPairRoleEX": "Strike (Physical)",
+		"syncPairRarity": "5",
+		"releaseDate": "2024-04-14",
+		"syncPairAcquisition": "Special Costume Scout",
+		"syncPairRegion": "Alola",
+		"images": [
+			"Sync Pairs/0Y_SEASONALS/Selene_0212.png",
+			"Sync Pairs/0Y_SEASONALS/Selene_0212_EX.png"
+		],
+		"themes": [
+			"Steel",
+			"Alola",
+			"Main Character",
+			"Special Costume",
+			"Passionate Spirit"
+		],
+		"tags": [
+			"Buddy Move",
+			"Limited",
+			"Wish Zone",
+			"Unique Costume",
+			"Multiple Units",
+			"isWoman"
+		]
+	},
+	{
 		"dexNumber": "122",
 		"trainerName": "Elio",
 		"trainerAlt": "",
@@ -10295,7 +10499,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Starter",
 			"Multiple Units",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -10367,7 +10572,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"Weather",
 			"Grid5",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -10477,7 +10683,8 @@ export const SYNCPAIRS = [
 			"Grid3",
 			"GridExpansion",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -10508,7 +10715,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -10578,7 +10786,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Multiple Units",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -10649,7 +10858,8 @@ export const SYNCPAIRS = [
 			"Weather",
 			"Legendary",
 			"Song Key",
-			"Master Passive Pride"
+			"Master Passive Pride",
+			"First Unit"
 		]
 	},
 	{
@@ -10663,7 +10873,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Water",
 		"pokemonWeak": "Grass",
 		"syncPairRole": "Strike (Special)",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Tech",
 		"syncPairRarity": "5",
 		"releaseDate": "2021-06-01",
 		"syncPairAcquisition": "Master Fair Scout",
@@ -10685,7 +10895,8 @@ export const SYNCPAIRS = [
 			"Weather",
 			"Legendary",
 			"Song Key",
-			"Master Passive Spirit"
+			"Master Passive Spirit",
+			"First Unit"
 		]
 	},
 	{
@@ -10718,7 +10929,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Multiple Units",
-			"ZMove"
+			"ZMove",
+			"First Unit"
 		]
 	},
 	{
@@ -10793,7 +11005,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"ZMove",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -10859,7 +11072,8 @@ export const SYNCPAIRS = [
 			"Melemele Family"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -10893,7 +11107,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Starter",
 			"ZMove",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -10928,7 +11143,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Weather",
 			"Grid5",
-			"GridExpansion"
+			"GridExpansion",
+			"First Unit"
 		]
 	},
 	{
@@ -10996,7 +11212,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"Multiple Units",
 			"isMan",
-			"Weather"
+			"Weather",
+			"First Unit"
 		]
 	},
 	{
@@ -11063,6 +11280,7 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Legendary",
 			"Master Passive Teamwork",
+			"First Unit"
 		]
 	},
 	{
@@ -11096,7 +11314,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"isMan",
 			"Mythical",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -11128,7 +11347,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"isWoman",
 			"Eeveelution",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -11158,7 +11378,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Limited PML Arc Conclusion Special Missions",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -11189,7 +11410,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isMan",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -11287,7 +11509,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -11325,7 +11548,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"Grid3",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -11404,7 +11628,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Multiple Units",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -11472,7 +11697,8 @@ export const SYNCPAIRS = [
 			"Undella Town"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -11505,7 +11731,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Multiple Units",
 			"isWoman",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -11579,7 +11806,8 @@ export const SYNCPAIRS = [
 			"Grid5",
 			"GridExpansion",
 			"Multiple Units",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -11645,7 +11873,8 @@ export const SYNCPAIRS = [
 			"Nature Lover"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -11677,7 +11906,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Weather"
+			"Weather",
+			"First Unit"
 		]
 	},
 	{
@@ -11708,7 +11938,8 @@ export const SYNCPAIRS = [
 			"Knowledgeable"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -11748,7 +11979,8 @@ export const SYNCPAIRS = [
 			"Multiple Units",
 			"Grid5",
 			"GridExpansion",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -11821,7 +12053,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Song Key",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -11855,7 +12088,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Wish Zone",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -11891,7 +12125,8 @@ export const SYNCPAIRS = [
 			"Buddy Move",
 			"ZMove",
 			"Multiple Pokemon",
-			"Master Passive Spirit"
+			"Master Passive Spirit",
+			"First Unit"
 		]
 	},
 	{
@@ -11925,7 +12160,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isWoman",
 			"Legendary",
-			"Master Passive Teamwork"
+			"Master Passive Teamwork",
+			"First Unit"
 		]
 	},
 	{
@@ -11957,7 +12193,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -11992,7 +12229,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Weather",
-			"Rebuff"
+			"Rebuff",
+			"First Unit"
 		]
 	},
 	{
@@ -12027,7 +12265,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12064,7 +12303,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"Starter",
 			"Grid5",
-			"Multiple Units"
+			"Multiple Units",
+			"First Unit"
 		]
 	},
 	{
@@ -12167,7 +12407,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Limited",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -12200,7 +12441,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Song Key",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -12233,7 +12475,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"isMan",
 			"Song Key",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -12264,7 +12507,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Limited",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -12297,7 +12541,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Starter",
 			"Multiple Units",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -12366,7 +12611,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"Grid5",
 			"Villain Arc",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12380,7 +12626,7 @@ export const SYNCPAIRS = [
 		"pokemonType": "Poison",
 		"pokemonWeak": "Psychic",
 		"syncPairRole": "Strike (Physical)",
-		"syncPairRoleEX": "",
+		"syncPairRoleEX": "Support",
 		"syncPairRarity": "5",
 		"releaseDate": "2023-02-17",
 		"syncPairAcquisition": "Poké Fair Scout",
@@ -12401,7 +12647,8 @@ export const SYNCPAIRS = [
 			"Grid5",
 			"Song Key",
 			"Villain Arc",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12429,7 +12676,8 @@ export const SYNCPAIRS = [
 			"Galar"
 		],
 		"tags": [
-			"Limited"
+			"Limited",
+			"First Unit"
 		]
 	},
 	{
@@ -12468,7 +12716,8 @@ export const SYNCPAIRS = [
 			"Hisui",
 			"Eeveelution",
 			"Multiple Pokemon",
-			"Master Passive Pride"
+			"Master Passive Pride",
+			"First Unit"
 		]
 	},
 	{
@@ -12578,7 +12827,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Hisui",
 			"Eeveelution",
-			"Master Passive Spirit"
+			"Master Passive Spirit",
+			"First Unit"
 		]
 	},
 	{
@@ -12624,7 +12874,9 @@ export const SYNCPAIRS = [
 		"pokemonNumber": "0571",
 		"pokemonName": "Zoroark",
 		"pokemonGender": "♀️",
-		"pokemonForm": ["Regional Form"],
+		"pokemonForm": [
+			"Regional Form"
+		],
 		"pokemonType": "Ghost",
 		"pokemonWeak": "Dark",
 		"syncPairRole": "Strike (Special)",
@@ -12688,7 +12940,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"isMan",
 			"Song Key",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12726,7 +12979,8 @@ export const SYNCPAIRS = [
 			"Weather",
 			"isMan",
 			"Song Key",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -12765,7 +13019,8 @@ export const SYNCPAIRS = [
 			"isWoman",
 			"Rebuff",
 			"Song Key",
-			"Villain Arc"
+			"Villain Arc",
+			"First Unit"
 		]
 	},
 	{
@@ -12797,7 +13052,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12827,7 +13083,8 @@ export const SYNCPAIRS = [
 			"Free Spirit"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -12862,7 +13119,8 @@ export const SYNCPAIRS = [
 			"Buddy Move",
 			"Limited",
 			"isWoman",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -12894,7 +13152,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Legendary",
 			"isWoman",
-			"Master Passive Teamwork"
+			"Master Passive Teamwork",
+			"First Unit"
 		]
 	},
 	{
@@ -12933,7 +13192,8 @@ export const SYNCPAIRS = [
 			"isMan",
 			"Song Key",
 			"Villain Arc",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12967,7 +13227,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"isWoman",
 			"Villain Arc",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -12998,7 +13259,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -13029,7 +13291,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"isWoman",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -13060,7 +13323,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"isMan",
-			"Multiple Pokemon"
+			"Multiple Pokemon",
+			"First Unit"
 		]
 	},
 	{
@@ -13091,7 +13355,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"Multiple Pokemon",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13129,7 +13394,8 @@ export const SYNCPAIRS = [
 			"Buddy Move",
 			"Limited",
 			"Wish Zone",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13164,7 +13430,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Grid5",
 			"Limited",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -13203,7 +13470,8 @@ export const SYNCPAIRS = [
 			"Wish Zone",
 			"Multiple Pokemon",
 			"isWoman",
-			"Hisui"
+			"Hisui",
+			"First Unit"
 		]
 	},
 	{
@@ -13241,7 +13509,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"Multiple Pokemon",
 			"isMan",
-			"Hisui"
+			"Hisui",
+			"First Unit"
 		]
 	},
 	{
@@ -13271,7 +13540,8 @@ export const SYNCPAIRS = [
 			"Rock Lover"
 		],
 		"tags": [
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -13301,7 +13571,8 @@ export const SYNCPAIRS = [
 			"Passionate Spirit"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13338,7 +13609,8 @@ export const SYNCPAIRS = [
 			"Multiple Pokemon",
 			"isWoman",
 			"Rebuff",
-			"Song Key"
+			"Song Key",
+			"First Unit"
 		]
 	},
 	{
@@ -13372,7 +13644,8 @@ export const SYNCPAIRS = [
 			"Grid5",
 			"Limited",
 			"Multiple Pokemon",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -13404,7 +13677,8 @@ export const SYNCPAIRS = [
 			"Eeveelution",
 			"Limited",
 			"Multiple Pokemon",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -13435,7 +13709,8 @@ export const SYNCPAIRS = [
 		],
 		"tags": [
 			"Limited",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -13469,7 +13744,8 @@ export const SYNCPAIRS = [
 			"Grid5",
 			"Buddy Move",
 			"Limited",
-			"isWoman"
+			"isWoman",
+			"First Unit"
 		]
 	},
 	{
@@ -13504,7 +13780,8 @@ export const SYNCPAIRS = [
 			"Buddy Move",
 			"Limited",
 			"Wish Zone",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13538,7 +13815,8 @@ export const SYNCPAIRS = [
 			"Limited",
 			"Region Circle",
 			"Multiple Pokemon",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13569,7 +13847,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"Multiple Pokemon",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13604,7 +13883,8 @@ export const SYNCPAIRS = [
 		"tags": [
 			"Limited",
 			"Multiple Pokemon",
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13640,7 +13920,8 @@ export const SYNCPAIRS = [
 			"Wish Zone",
 			"isWoman",
 			"Song Key",
-			"Master Passive Flag Bearer"
+			"Master Passive Flag Bearer",
+			"First Unit"
 		]
 	},
 	{
@@ -13670,7 +13951,8 @@ export const SYNCPAIRS = [
 			"Artistic"
 		],
 		"tags": [
-			"isMan"
+			"isMan",
+			"First Unit"
 		]
 	},
 	{
@@ -13680,7 +13962,9 @@ export const SYNCPAIRS = [
 		"pokemonNumber": "0272",
 		"pokemonName": "Ludicolo",
 		"pokemonGender": "♀️",
-		"pokemonForm": ["Dynamax"],
+		"pokemonForm": [
+			"Dynamax"
+		],
 		"pokemonType": "Water",
 		"pokemonWeak": "Bug",
 		"syncPairRole": "Tech",
@@ -13706,7 +13990,115 @@ export const SYNCPAIRS = [
 			"Weather",
 			"Terrain",
 			"isWoman",
-			"Rebuff"
+			"Rebuff",
+			"First Unit"
+		]
+	},
+	{
+		"dexNumber": "199",
+		"trainerName": "Volo",
+		"trainerAlt": "",
+		"pokemonNumber": "0175",
+		"pokemonName": "Togepi",
+		"pokemonGender": "♀️",
+		"pokemonForm": [],
+		"pokemonType": "Fairy",
+		"pokemonWeak": "Steel",
+		"syncPairRole": "Field",
+		"syncPairRoleEX": "Tech",
+		"syncPairRarity": "5",
+		"releaseDate": "2024-03-29",
+		"syncPairAcquisition": "Poké Fair Scout",
+		"syncPairRegion": "Sinnoh",
+		"images": [
+			"Sync Pairs/0I_HISUI/Volo_0175.png",
+			"Sync Pairs/0I_HISUI/Volo_0175_EX.png"
+		],
+		"themes": [
+			"Fairy",
+			"Sinnoh",
+			"Knowledgeable",
+			"Researcher"
+		],
+		"tags": [
+			"Grid5",
+			"Buddy Move",
+			"Limited",
+			"Wish Zone",
+			"Region Circle",
+			"Multiple Units",
+			"Multiple Pokemon",
+			"isMan",
+			"First Unit"
+		]
+	},
+	{
+		"dexNumber": "199",
+		"trainerName": "Volo",
+		"trainerAlt": "Lodge",
+		"pokemonNumber": "0443",
+		"pokemonName": "Gible",
+		"pokemonGender": "♂️",
+		"pokemonForm": [],
+		"pokemonType": "Ground",
+		"pokemonWeak": "Ice",
+		"syncPairRole": "Strike (Physical)",
+		"syncPairRoleEX": "",
+		"syncPairRarity": "4",
+		"releaseDate": "2024-03-29",
+		"syncPairAcquisition": "Trainer Lodge Exchange",
+		"syncPairRegion": "Sinnoh",
+		"images": [
+			"Sync Pairs/0I_HISUI/Volo_0443.png",
+			"Sync Pairs/5Star/Volo_0443_5Star.png",
+			"Sync Pairs/0I_HISUI/Volo_0443_EX.png"
+		],
+		"themes": [
+			"Ground",
+			"Sinnoh",
+			"Knowledgeable",
+			"Researcher"
+		],
+		"tags": [
+			"Limited",
+			"Weather",
+			"Multiple Units",
+			"isMan"
+		]
+	},
+	{
+		"dexNumber": "200",
+		"trainerName": "Jacq",
+		"trainerAlt": "",
+		"pokemonNumber": "0981",
+		"pokemonName": "Farigiraf",
+		"pokemonGender": "♀️",
+		"pokemonForm": [],
+		"pokemonType": "Psychic",
+		"pokemonWeak": "Bug",
+		"syncPairRole": "Tech",
+		"syncPairRoleEX": "Support",
+		"syncPairRarity": "5",
+		"releaseDate": "2024-03-31",
+		"syncPairAcquisition": "Poké Fair Scout",
+		"syncPairRegion": "Paldea",
+		"images": [
+			"Sync Pairs/0J_PALDEA/Jacq_0981.png",
+			"Sync Pairs/0J_PALDEA/Jacq_0981_EX.png"
+		],
+		"themes": [
+			"Psychic",
+			"Paldea",
+			"Knowledgeable",
+			"Gadgeteer",
+			"Free Spirit"
+		],
+		"tags": [
+			"Grid5",
+			"Buddy Move",
+			"Limited",
+			"isMan",
+			"First Unit"
 		]
 	}
 ]
@@ -13768,9 +14160,10 @@ const P = {
 		"Master Passive Flag Bearer",
 		"Master Passive Pride",
 		"Master Passive Spirit",
-		"Master Passive Teamwork"
+		"Master Passive Teamwork",
+		"First Unit"
 	]
 }
 
 
-export const VERSION = "v2.42.0";
+export const VERSION = "v2.43.0";

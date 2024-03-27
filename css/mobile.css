@@ -310,9 +310,10 @@
 	}
 
 	.syncGrid {
-		bottom: 0px;
+		bottom: -1%;
 		z-index: 1;
-		width: 50%;
+		left: -13px;
+		width: 33%;
 		height: 22px;
 		margin: auto;
 	}
