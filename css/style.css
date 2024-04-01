@@ -462,7 +462,7 @@ input:focus { outline: 0; }
 	font-size: 11px !important;
 }
 .increaseOptions2 .btn {
-	width: calc(100% / 8) !important;
+	width: auto !important;
 }
 
 #increaseBtns img { margin: auto 2px; filter: saturate(0.2); top: 2px; }
