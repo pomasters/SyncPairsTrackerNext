@@ -9,11 +9,12 @@ const syncStarImgs2 = ["images/star1.png","images/star2.png","images/star3.png",
 const syncFavImgs = ["images/favoriteG.png","images/favoriteL.png","images/favoriteY.png","images/favoriteO.png","images/favoriteM.png","images/favoriteR.png","images/favoriteP.png","images/favoriteV.png","images/favoriteW.png","images/favoriteD.png","images/favoriteB.png","images/favoriteC.png"];
 const syncGridImgs = ["images/grid60.png","images/grid62.png","images/grid64.png","images/grid66.png","images/grid68.png","images/grid70_2.png"];
 const typesOrder = {"normal":"01","fire":"02","water":"03","electric":"04","grass":"05","ice":"06","fighting":"07","poison":"08","ground":"09","flying":"10","psychic":"11","bug":"12","rock":"13","ghost":"14","dragon":"15","dark":"16","steel":"17","fairy":"18"};
-const rolesOrder = {"":"10","strike (physical)":"01","strike (special)":"01","tech":"02","support":"03","sprint":"04","field":"05"};
+const rolesOrder = {"":"10","strike (physical)":"01","strike (special)":"01","tech":"02","support":"03","sprint":"04","field":"05","multi":"06"};
 const regionsOrder = {"pasio":"00","kanto":"01","johto":"02","hoenn":"03","sinnoh":"04","unova":"05","kalos":"06","alola":"07","galar":"08","paldea":"09"}
-const acquisitionOrder = {"spotlight scout / general pool":"01","poké fair scout":"02","master fair scout":"03","seasonal scout":"04","special costume scout":"05","variety scout":"06","main story: pml arc":"07","legendary adventures":"08","event reward":"09","battle points exchange":"10","trainer lodge exchange":"11","mix scout":"12"}
-const syncRoleImgs = {"strike (physical)": ["images/role_strike.png","images/role_ex_strike.png"],"strike (special)": ["images/role_strike.png","images/role_ex_strike.png"],"tech": ["images/role_tech.png","images/role_ex_tech.png"],"support": ["images/role_support.png","images/role_ex_support.png"],"sprint": ["images/role_sprint.png","images/role_ex_sprint.png"],"field": ["images/role_field.png","images/role_ex_field.png"], "strike<>tech<>support": ["images/role_egg.png"]}
-const sortIdToSyncpairInfo = {"sortByDexNumber": ".infoDexNum", "sortByPokemonNumber": ".infoPokemonNum", "sortByTrainer": ".infoTrainerName", "sortByStar": ".syncStar", "sortByRole": ".infoSyncPairRole", "sortByRoleEX": ".infoSyncPairRoleEX", "sortByType": ".infoPokemonType", "sortByWeakness": ".infoPokemonWeak", "sortByRegion": ".infoSyncPairRegion", "sortByDate": ".infoReleaseDate", "sortBySyncLevel": ".syncLevel", "sortBySelected": ".selected", "sortByFavorite": ".syncFav", "sortByAcquisition": ".infoSyncPairAcquisition", "sortByGrid": ".syncGrid"}
+const acquisitionOrder = {"spotlight scout / general pool":"01","poké fair scout":"02","master fair scout":"03","seasonal scout":"04","special costume scout":"05","variety scout":"06","main story: pml arc":"07","legendary adventures":"08","event reward":"09","battle points exchange":"10","trainer lodge exchange":"11","mix scout":"12", "training ticket exchange":"13", "arc suit fair scout":"14"}
+const syncRoleImgs = {"strike (physical)": ["images/role_strike.png","images/role_ex_strike.png"],"strike (special)": ["images/role_strike.png","images/role_ex_strike.png"],"tech": ["images/role_tech.png","images/role_ex_tech.png"],"support": ["images/role_support.png","images/role_ex_support.png"],"sprint": ["images/role_sprint.png","images/role_ex_sprint.png"],"field": ["images/role_field.png","images/role_ex_field.png"], "multi": ["images/role_multi.png"], "strike<>tech<>support": ["images/role_egg.png"]}
+const sortIdToSyncpairInfo = {"sortByDexNumber": ".infoDexNum", "sortByPokemonNumber": ".infoPokemonNum", "sortByTrainer": ".infoTrainerName", "sortByStar": ".syncStar", "sortByRole": ".infoSyncPairRole", "sortByRoleEX": ".infoSyncPairRoleEX", "sortByType": ".infoPokemonType", "sortByWeakness": ".infoPokemonWeak", "sortByRegion": ".infoSyncPairRegion", "sortByDate": ".infoReleaseDate", "sortBySyncLevel": ".syncLevel", "sortBySelected": ".selected", "sortByFavorite": ".syncFav", "sortByAcquisition": ".infoSyncPairAcquisition", "sortByGrid": ".syncGrid", "sortByEXRoleUnlock": ".syncRoleEX", "sortByRoleCombi": ".infoSyncPairRoleCombi"}
+const roleCombis = {"strike,":"N/A","strike,strike":"1111","strike,tech":"1221","strike,support":"1331","strike,sprint":"1441","strike,field":"1551","strike,multi":"6116","tech,":"N/A","tech,tech":"2222","tech,strike":"1221","tech,support":"2332","tech,sprint":"2442","tech,field":"2552","tech,multi":"6226","support,":"N/A","support,support":"3333","support,strike":"1331","support,tech":"2332","support,sprint":"3443","support,field":"3553","support,multi":"6336","sprint,":"N/A","sprint,sprint":"4444","sprint,strike":"1441","sprint,tech":"2442","sprint,support":"3443","sprint,field":"4554","sprint,multi":"6446","field,":"N/A","field,field":"5555","field,strike":"1551","field,tech":"2552","field,support":"3553","field,sprint":"4554","field,multi":"6556","multi,":"N/A","multi,multi":"6666","multi,strike":"6116","multi,tech":"6226","multi,support":"6336","multi,sprint":"6446","multi,field":"6556"}
 
 
 /*-----------------------------------------------------------------------------
@@ -53,6 +54,8 @@ function generatePairsHTML(pairs) {
 		}
 
 		var innerHtmlImages;
+
+		var roleCombi = "roleCombi" + roleCombis[syncPair.syncPairRole.toLowerCase().replace(" (physical)","").replace(" (special)","")+","+syncPair.syncPairRoleEX.toLowerCase().replace(" (physical)","").replace(" (special)","")];
 
 		/* if the current syncpair is in localstorage,
 		generate the images with current selected image */
@@ -142,17 +145,18 @@ function generatePairsHTML(pairs) {
 					<p class="infoPokemonName">${syncPair.pokemonName}
 						<span class="infoPokemonGender">${syncPair.pokemonGender}</span>
 					</p>
-					<p class="infoPokemonForms">${tags(syncPair.pokemonForm)}</p>
+					<p class="infoPokemonForms">${tags(syncPair.pokemonForm, "")}</p>
 					<p data-order="${typesOrder[syncPair.pokemonType.toLowerCase()]}" class="infoPokemonType">${syncPair.pokemonType}</p>
 					<p data-order="${typesOrder[syncPair.pokemonWeak.toLowerCase()]}" class="infoPokemonWeak">${syncPair.pokemonWeak}</p>
 					<p data-order="${rolesOrder[syncPair.syncPairRole.toLowerCase()]}" class="infoSyncPairRole">${syncPair.syncPairRole}</p>
 					<p data-order="${rolesOrder[syncPair.syncPairRoleEX.toLowerCase()]}" class="infoSyncPairRoleEX">${syncPair.syncPairRoleEX}</p>
+					<p data-order="${roleCombi}" class="infoSyncPairRoleCombi">${roleCombi}</p>
 					<p class="infoSyncPairRarity">${syncPair.syncPairRarity}</p>
 					<p class="infoReleaseDate">${syncPair.releaseDate}</p>
 					<p data-order="${acquisitionOrder[syncPair.syncPairAcquisition.toLowerCase()]}" class="infoSyncPairAcquisition">${syncPair.syncPairAcquisition}</p>
 					<p data-order="${regionsOrder[syncPair.syncPairRegion.toLowerCase()]}" class="infoSyncPairRegion">${syncPair.syncPairRegion}</p>
-					<p class="infoSyncPairThemes">${tags(syncPair.themes)}</p>
-					<p class="infoSyncPairTags">${tags(syncPair.tags)}</p>
+					<p class="infoSyncPairThemes">${tags(syncPair.themes, "theme_")}</p>
+					<p class="infoSyncPairTags">${tags(syncPair.tags, "")}</p>
 				</div>
 			</div>`;
 	}
@@ -171,11 +175,6 @@ function generatePairsHTML(pairs) {
 			if(i==current_im) { im += `<img draggable="false" loading="lazy" src="${imgs[i]}" class="currentImage">`
 			} else { im += `<img  draggable="false" loading="lazy" src="${imgs[i]}">` }
 		}
-		var april1 = new Date("2024-03-31T23:00:00-07:00");
-		var april2 = new Date("2024-04-01T23:00:00-07:00");
-		if(april1.getTime() < dateNow.getTime() && dateNow.getTime() < april2.getTime()) {
-			return im.replaceAll("Sync Pairs/","Sync Pairs/20240401/");
-		}
 		return im;
 	}
 
@@ -190,7 +189,7 @@ function generatePairsHTML(pairs) {
 		return im;
 	}
 
-	function tags(tags) { return tags.join(", "); }
+	function tags(tags, tag_type) { return tags.map((t) => tag_type + t).join(", "); }
 
 	document.getElementById('syncPairs').innerHTML = result;
 }
@@ -275,14 +274,12 @@ function addSyncPairsEvents() {
 /* takes a <div> containing <img> elements and move the "currentImage" class through the images */
 function swapImages(imgsContainer, step) {
 
+	if(imgsContainer.children.length == 0) { return; }
+
 	var imagesContainer = imgsContainer;
 
 	if(imagesContainer.classList.contains("syncRoles")) {
-		if(imagesContainer.parentElement.querySelector(".syncImages").innerHTML.indexOf(`EX.png" class="currentImage">`) == -1) {
-			return;
-		} else {
-			imagesContainer = imagesContainer.querySelector(".syncRoleEX");
-		}
+		imagesContainer = imagesContainer.querySelector(".syncRoleEX");
 	}
 	var imagesContainerParent = imagesContainer.parentElement;
 
@@ -712,6 +709,8 @@ function importSelection() {
 				var key = s.querySelector(".syncInfos .infoTrainerName").innerHTML + "|" + s.querySelector(".syncInfos .infoPokemonNum").innerHTML;
 			}
 
+			unselect(s);
+
 			if(key in imported) {
 				var currentSyncData = imported[key].split("|");
 				var importedSyncLevel = currentSyncData[0];
@@ -799,7 +798,7 @@ function swapElem(element, message1, message2, step) {
 	});
 }
 
-function chooseElem(element, message1, message2, step) {
+function chooseElem(element, message1, message2, step, indexToChange) {
 
 	var filters = Array.from(document.getElementsByClassName("selectedFilter"));
 
@@ -817,6 +816,11 @@ function chooseElem(element, message1, message2, step) {
 		var currVals = convertFav(s.querySelector(element).dataset.currentvalues);
 
 		nextVals = currVals.slice(step) + currVals.slice(0,step);
+
+		if(indexToChange != "none") {
+			var newValue = (currVals[indexToChange] == "0") ? "1" : "0";
+			nextVals = currVals.substring(0, indexToChange) + newValue + currVals.substring(indexToChange + 1);
+		}
 
 		chooseImages(s.querySelector(element), nextVals);
 		select(s);
@@ -838,6 +842,8 @@ function resetDefault(element, message1, message2) {
 	}
 	pairs.forEach(function(s) {
 		var imgs = Array.from(s.querySelector(element).children);
+		if(imgs.length == 0) { return; }
+
 		imgs.forEach(f => f.removeAttribute("class"));
 		if(element != ".syncFav") {
 			imgs[0].classList.add("currentImage");
@@ -854,19 +860,28 @@ function increaseFavorite() {
 	var message1 = "Shift the heart color of all filtered sync pairs to the next color ?";
 	var message2 = "Shift the heart color of all sync pairs to the next color ?";
 
-	chooseElem(".syncFav", message1, message2, 1);
+	chooseElem(".syncFav", message1, message2, 1, "none");
 }
 function decreaseFavorite() {
 	var message1 = "Shift the heart color of all filtered sync pairs to the previous color ?";
 	var message2 = "Shift the heart color of all sync pairs to the previous color ?";
 
-	chooseElem(".syncFav", message1, message2, -1);
+	chooseElem(".syncFav", message1, message2, -1, "none");
 }
 function resetFavorite() {
 	var message1 = "Reset the heart color of all filtered sync pairs ?";
 	var message2 = "Reset the heart color of all sync pairs ?";
 
 	resetDefault(".syncFav", message1, message2);
+}
+
+function selectHeart(heart) {
+	var message1 = "Apply the selected heart color to all filtered sync pairs ?";
+	var message2 = "Apply the selected heart color to all sync pairs ?";
+
+	var hearts = {"favoriteG": 0,"favoriteL": 1,"favoriteY": 2,"favoriteO": 3,"favoriteM": 4,"favoriteR": 5,"favoriteP": 6,"favoriteW": 7,"favoriteV": 8,"favoriteD": 9,"favoriteB": 10,"favoriteC": 11}
+
+	chooseElem(".syncFav", message1, message2, 0, hearts[heart]);
 }
 
 
@@ -938,6 +953,20 @@ function resetSyncGrid() {
 	var message2 = "Reset the sync grid energy cap of all sync pairs ?";
 
 	resetDefault(".syncGrid", message1, message2);
+}
+
+function unlockEXRole() {
+	var message1 = "Switch the EX Role state of all filtered sync pairs ?";
+	var message2 = "Switch the EX Role state of all sync pairs ?";
+
+	swapElem(".syncRoleEX", message1, message2, 1);
+}
+
+function resetEXRole() {
+	var message1 = "Reset the EX Role state of all filtered sync pairs ?";
+	var message2 = "Reset the EX Role state of all sync pairs ?";
+
+	resetDefault(".syncRoleEX", message1, message2);
 }
 
 
@@ -1282,14 +1311,51 @@ function showSeparator(dataToSeparate) {
 				}
 				break;
 
+			case ".infoPokemonType":
+				var t = curr_pair.querySelector(dataToSeparate).textContent;
+				inner = `<img src="images/type_${t.toLowerCase()}.png">&nbsp;${t}`;
+
+				t = prev_pair.querySelector(dataToSeparate).textContent;
+				inner2 = `<img src="images/type_${t.toLowerCase()}.png">&nbsp;${t}`
+				break;
+
+			case ".infoSyncPairRole":
+				var r = curr_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
+				inner = `<img src="images/role_${r.toLowerCase()}.png">&nbsp;${r}`;
+				
+				r = prev_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
+				inner2 = `<img src="images/role_${r.toLowerCase()}.png">&nbsp;${r}`
+				break;
+
+			case ".infoSyncPairRoleEX":
+				var r = curr_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
+				inner = `<img src="images/role_ex_${r.toLowerCase()}.png">&nbsp;${r}`;
+				
+				r = prev_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
+				inner2 = `<img src="images/role_ex_${r.toLowerCase()}.png">&nbsp;${r}`;
+
+				if(inner.indexOf("role_ex_.png") > -1) { inner = ""; }
+				if(inner2.indexOf("role_ex_.png") > -1) { inner2 = ""; }
+				break;
+
+			case ".infoSyncPairRoleCombi":
+				inner = document.getElementById(curr_pair.querySelector(dataToSeparate).textContent).innerHTML.replace('png">/','png">&nbsp;/');
+				inner2 = document.getElementById(prev_pair.querySelector(dataToSeparate).textContent).innerHTML.replace('png">/','png">&nbsp;/');
+				break;
+
 			case ".syncGrid":
 				inner = `<img src="${syncGridImgs[parseInt(curr_pair.querySelector(dataToSeparate).dataset.currentimage)]}">`;
 				inner2 = `<img src="${syncGridImgs[parseInt(prev_pair.querySelector(dataToSeparate).dataset.currentimage)]}">`;
 				break;
 
+			case ".syncRoleEX":
+				inner = curr_pair.querySelector(dataToSeparate).dataset.currentimage.replace("1",`<img src="images/icon_role_ex.png">`).replace("0",`<img src="images/icon_role_ex_2.png">`);
+				inner2 = prev_pair.querySelector(dataToSeparate).dataset.currentimage.replace("1",`<img src="images/icon_role_ex.png">`).replace("0",`<img src="images/icon_role_ex_2.png">`);
+				break;
+
 			default:
-				inner = curr_pair.querySelector(dataToSeparate).innerHTML.replace(" (Special)","").replace(" (Physical)","");
-				inner2 = prev_pair.querySelector(dataToSeparate).innerHTML.replace(" (Special)","").replace(" (Physical)","")
+				inner = curr_pair.querySelector(dataToSeparate).innerHTML.replace(" (Special)","").replace(" (Physical)","").replaceAll("|2","");
+				inner2 = prev_pair.querySelector(dataToSeparate).innerHTML.replace(" (Special)","").replace(" (Physical)","").replaceAll("|2","");
 		}
 
 		if(inner != inner2) {
@@ -1577,6 +1643,13 @@ document.getElementById("resetSyncLevel").addEventListener("click", resetSyncLev
 document.getElementById("resetFavorite").addEventListener("click", resetFavorite);
 document.getElementById("resetSyncGrid").addEventListener("click", resetSyncGrid);
 
+document.getElementById("unlockEXRole").addEventListener("click", unlockEXRole);
+document.getElementById("resetEXRole").addEventListener("click", resetEXRole);
+
+
+Array.from(document.getElementById("selectionHearts2").getElementsByClassName("btn")).forEach(b => 
+	b.addEventListener("click", function() { selectHeart(this.value); }))
+
 document.getElementById("visibilityBtns").addEventListener("click", visibilityOptions);
 
 document.getElementById("allVisible").addEventListener("click", function() { elementVisible(this.id); });
@@ -1638,14 +1711,25 @@ document.getElementById("separateByMonth").addEventListener("click", function() 
 document.getElementById("separateByDay").addEventListener("click", function() { showSeparator(".infoReleaseDate"); removeEmptySeparators(); });
 
 
+
+document.getElementById("sortingOrder").addEventListener("click", function() {
+
+	if(this.dataset.asc == "true") {
+		this.dataset.asc = false; this.innerHTML = "⬆";
+	} else {
+		this.dataset.asc = true; this.innerHTML = "⬇";
+	}
+
+	document.querySelector("#sorting .btnBlue").click();
+})
+
+
 document.getElementById("sortByDexNumber").addEventListener("click", function() {
 	var ord;
-	if(this.dataset.asc === "true") { ord = "asc"; }
+	if(document.getElementById("sortingOrder").dataset.asc === "true") { ord = "asc"; }
 	else { ord = "desc"; }
 
 	tinysort('.syncPair',{attr:'data-id',order:ord});
-
-	this.dataset.asc = !(this.dataset.asc === "true");
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".infoDexNum"); }
 })
@@ -1660,21 +1744,19 @@ var sortBtns = [
 /* for each sort button, add an eventlistener that call a function that
 sort the related class with asc/desc order stored in data attribute */
 sortBtns.forEach(btn => document.getElementById(btn[0]).addEventListener("click", function() {
+	tinysort('.syncPair',{sortFunction:function(a,b){
+		var lenA = a.elm.querySelector(".syncInfos ." + btn[1]).innerHTML;
+		var lenB = b.elm.querySelector(".syncInfos ." + btn[1]).innerHTML;
 
-	if(this.dataset.asc === "true") {
-		tinysort('.syncPair',{sortFunction:function(a,b){
-			var lenA = a.elm.querySelector(".syncInfos ." + btn[1]).innerHTML;
-			var lenB = b.elm.querySelector(".syncInfos ." + btn[1]).innerHTML;
+		if(document.getElementById("sortingOrder").dataset.asc === "true") {
+			if(btn[0] == "sortByDate") { return lenA===lenB?0:(lenA<lenB?1:-1); }
 			return lenA===lenB?0:(lenA>lenB?1:-1);
-		}});
-	} else {
-		tinysort('.syncPair',{sortFunction:function(a,b){
-			var lenA = a.elm.querySelector(".syncInfos ." + btn[1]).innerHTML;
-			var lenB = b.elm.querySelector(".syncInfos ." + btn[1]).innerHTML;
+		} else {
+			if(btn[0] == "sortByDate") { return lenA===lenB?0:(lenA>lenB?1:-1); }
 			return lenA===lenB?0:(lenA<lenB?1:-1);
-		}});
-	}
-	this.dataset.asc = !(this.dataset.asc === "true");
+		}
+
+	}});
 
 	if(document.getElementById("showSeparator").checked) { showSeparator("."+btn[1]); }
 }))
@@ -1686,110 +1768,92 @@ var sortTypes = [
 	["sortByRole","infoSyncPairRole"],
 	["sortByRoleEX","infoSyncPairRoleEX"],
 	["sortByRegion","infoSyncPairRegion"],
-	["sortByAcquisition","infoSyncPairAcquisition"]
+	["sortByAcquisition","infoSyncPairAcquisition"],
+	["sortByRoleCombi","infoSyncPairRoleCombi"]
 ]
 
 /* for each sort button, add an eventlistener that call a function that
 sort the related class with asc/desc order stored in data attribute */
 sortTypes.forEach(btn => document.getElementById(btn[0]).addEventListener("click", function() {
+	tinysort('.syncPair',{sortFunction:function(a,b){
+		var lenA = a.elm.querySelector(".syncInfos ." + btn[1]).dataset.order;
+		var lenB = b.elm.querySelector(".syncInfos ." + btn[1]).dataset.order;
 
-	if(this.dataset.asc === "true") {
-		tinysort('.syncPair',{sortFunction:function(a,b){
-			var lenA = a.elm.querySelector(".syncInfos ." + btn[1]).dataset.order;
-			var lenB = b.elm.querySelector(".syncInfos ." + btn[1]).dataset.order;
+		if(document.getElementById("sortingOrder").dataset.asc === "true") {
 			return lenA===lenB?0:(lenA>lenB?1:-1);
-		}});
-	} else {
-		tinysort('.syncPair',{sortFunction:function(a,b){
-			var lenA = a.elm.querySelector(".syncInfos ." + btn[1]).dataset.order;
-			var lenB = b.elm.querySelector(".syncInfos ." + btn[1]).dataset.order;
+		} else {
 			return lenA===lenB?0:(lenA<lenB?1:-1);
-		}});
-	}
-	this.dataset.asc = !(this.dataset.asc === "true");
+		}
+	}});
 
 	if(document.getElementById("showSeparator").checked) { showSeparator("."+btn[1]); }
 }))
 
 document.getElementById("sortByStar").addEventListener("click", function() {
-	tinysort('.syncPair',{sortFunction:funByCurrentStar});
-
-	function funByCurrentStar(a,b){
+	tinysort('.syncPair',{sortFunction:function(a,b){
 		var lenA = parseInt(a.elm.querySelector(".syncStar").dataset.currentstar);
 		var lenB = parseInt(b.elm.querySelector(".syncStar").dataset.currentstar);
-		if(document.getElementById("sortByStar").dataset.asc === "true") {
-			return lenA===lenB?0:(lenA>lenB?1:-1);
-		} else {
+
+		if(document.getElementById("sortingOrder").dataset.asc === "true") {
 			return lenA===lenB?0:(lenA<lenB?1:-1);
+		} else {
+			return lenA===lenB?0:(lenA>lenB?1:-1);
 		}
-	}
-	this.dataset.asc = !(this.dataset.asc === "true");
+	}});
+
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".syncStar"); }
 })
 
-document.getElementById("sortBySyncLevel").addEventListener("click", function() {
-	tinysort('.syncPair',{sortFunction:funBySyncLevel});
 
-	function funBySyncLevel(a,b){
-		var lenA = parseInt(a.elm.querySelector(".syncLevel").dataset.currentimage);
-		var lenB = parseInt(b.elm.querySelector(".syncLevel").dataset.currentimage);
-		if(document.getElementById("sortBySyncLevel").dataset.asc === "true") {
-			return lenA===lenB?0:(lenA>lenB?1:-1);
-		} else {
+var sortTypes2 = [
+	["sortBySyncLevel","syncLevel"],
+	["sortByGrid","syncGrid"],
+	["sortByEXRoleUnlock","syncRoleEX"]
+]
+
+sortTypes2.forEach(btn => document.getElementById(btn[0]).addEventListener("click", function() {
+	tinysort('.syncPair',{sortFunction:function(a,b){
+		var lenA = parseInt(a.elm.querySelector("." + btn[1]).dataset.currentimage);
+		var lenB = parseInt(b.elm.querySelector("." + btn[1]).dataset.currentimage);
+
+		if(document.getElementById("sortingOrder").dataset.asc === "true") {
 			return lenA===lenB?0:(lenA<lenB?1:-1);
+		} else {
+			return lenA===lenB?0:(lenA>lenB?1:-1);
 		}
-	}
-	this.dataset.asc = !(this.dataset.asc === "true");
+	}});
 
-	if(document.getElementById("showSeparator").checked) { showSeparator(".syncLevel"); }
-})
+	if(document.getElementById("showSeparator").checked) { showSeparator("."+btn[1]); }
+}))
+
 
 document.getElementById("sortByFavorite").addEventListener("click", function() {
-	tinysort('.syncPair',{sortFunction:funByFavorite});
-
-	function funByFavorite(a,b){
+	tinysort('.syncPair',{sortFunction:function(a,b){
 		var lenA = parseInt(a.elm.querySelector(".syncFav").dataset.currentvalues);
 		var lenB = parseInt(b.elm.querySelector(".syncFav").dataset.currentvalues);
-		if(document.getElementById("sortByFavorite").dataset.asc === "true") {
+
+		if(document.getElementById("sortingOrder").dataset.asc === "true") {
 			return lenA===lenB?0:(lenA>lenB?1:-1);
 		} else {
 			return lenA===lenB?0:(lenA<lenB?1:-1);
 		}
-	}
-	this.dataset.asc = !(this.dataset.asc === "true");
+	}});
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".syncFav"); }
 })
 
 document.getElementById("sortBySelected").addEventListener("click", function() {
 	
-	if(this.dataset.asc === "true") {
-		tinysort('.syncPair',{attr:'class',order:'asc'});
-	} else {
+	if(document.getElementById("sortingOrder").dataset.asc === "true") {
 		tinysort('.syncPair',{attr:'class',order:'desc'});
+	} else {
+		tinysort('.syncPair',{attr:'class',order:'asc'});
 	}
-	this.dataset.asc = !(this.dataset.asc === "true");
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".selected"); }
 })
 
-document.getElementById("sortByGrid").addEventListener("click", function() {
-	tinysort('.syncPair',{sortFunction:funBySyncGrid});
-
-	function funBySyncGrid(a,b){
-		var lenA = parseInt(a.elm.querySelector(".syncGrid").dataset.currentimage);
-		var lenB = parseInt(b.elm.querySelector(".syncGrid").dataset.currentimage);
-		if(document.getElementById("sortByGrid").dataset.asc === "true") {
-			return lenA===lenB?0:(lenA>lenB?1:-1);
-		} else {
-			return lenA===lenB?0:(lenA<lenB?1:-1);
-		}
-	}
-	this.dataset.asc = !(this.dataset.asc === "true");
-
-	if(document.getElementById("showSeparator").checked) { showSeparator(".syncGrid"); }
-})
 
 document.getElementById("showSeparator").addEventListener("click", function() {
 
