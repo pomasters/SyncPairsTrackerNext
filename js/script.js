@@ -1,7 +1,7 @@
-import {SYNCPAIRS, VERSION} from './syncpairs.js';
-import {EGGS} from './eggs.js';
-import {NEWS} from './news.js';
-import {ITEMS} from './items.js';
+import {SYNCPAIRS, VERSION} from "./syncpairs.js";
+import {EGGS} from "./eggs.js";
+import {NEWS} from "./news.js";
+import {ITEMS} from "./items.js";
 
 const SYNCLEVELIMGS = ["images/1.png","images/2.png","images/3.png","images/4.png","images/5.png"];
 const SYNCSTARIMGS = ["images/star/1.png","images/star/2.png","images/star/3.png","images/star/4.png","images/star/5.png"];
@@ -11,8 +11,8 @@ const SYNCGRIDIMGS = ["images/grid60.png","images/grid62.png","images/grid64.png
 const SYNCSUPERAWAKENINGIMGS = ["images/1_2.png","images/2_2.png","images/3_2.png","images/4_2.png","images/5_2.png"];
 const TYPESORDER = {"normal":"01","fire":"02","water":"03","electric":"04","grass":"05","ice":"06","fighting":"07","poison":"08","ground":"09","flying":"10","psychic":"11","bug":"12","rock":"13","ghost":"14","dragon":"15","dark":"16","steel":"17","fairy":"18"};
 const ROLESORDER = {"":"10","strike (physical)":"01","strike (special)":"01","tech":"02","support":"03","sprint":"04","field":"05","multi":"06"};
-const REGIONSORDER = {"pasio":"00","kanto":"01","johto":"02","hoenn":"03","sinnoh":"04","unova":"05","kalos":"06","alola":"07","galar":"08","paldea":"09"}
-const ACQUISITIONORDER = {"spotlight scout / general pool":"01","poké fair scout":"02","master fair scout":"03","seasonal scout":"04","special costume scout":"05","variety scout":"06","main story: pml arc":"07","legendary adventures":"08","event reward":"09","battle points exchange":"10","trainer lodge exchange":"11","mix scout":"12", "training ticket exchange":"13", "arc suit fair scout":"14"}
+const REGIONSORDER = {"pasio":"99","kanto":"01","johto":"02","hoenn":"03","sinnoh":"04","unova":"05","kalos":"06","alola":"07","galar":"08","paldea":"09"}
+const ACQUISITIONORDER = {"spotlight scout / general pool":"01","poké fair scout":"02","master fair scout":"03","seasonal scout":"04","special costume scout":"05","variety scout":"06","main story: pml arc":"07","legendary adventures":"08","event reward":"09","battle points exchange":"10","trainer lodge exchange":"11","mix scout":"12", "training ticket exchange":"13", "arc suit fair scout":"14", "gym scout":"15", "ex master fair scout":"16", "ex fair scout":"17"}
 const SYNCROLEIMGS = {"strike (physical)": ["images/role_strike.png","images/role_ex_strike.png"],"strike (special)": ["images/role_strike.png","images/role_ex_strike.png"],"tech": ["images/role_tech.png","images/role_ex_tech.png"],"support": ["images/role_support.png","images/role_ex_support.png"],"sprint": ["images/role_sprint.png","images/role_ex_sprint.png"],"field": ["images/role_field.png","images/role_ex_field.png"], "multi": ["images/role_multi.png"], "strike<>tech<>support": ["images/role_egg.png"]}
 const SORTIDTOSYNCPAIRINFO = {"sortByDexNumber": ".infoDexNum", "sortByPokemonNumber": ".infoPokemonNum", "sortByTrainer": ".infoTrainerName", "sortByStar": ".syncStar", "sortByRole": ".infoSyncPairRole", "sortByRoleEX": ".infoSyncPairRoleEX", "sortByType": ".infoPokemonType", "sortByWeakness": ".infoPokemonWeak", "sortByRegion": ".infoSyncPairRegion", "sortByDate": ".infoReleaseDate", "sortBySyncLevel": ".syncLevel", "sortBySyncSuperawakening": ".syncLevel2", "sortBySelected": ".selected", "sortByFavorite": ".syncFav", "sortByAcquisition": ".infoSyncPairAcquisition", "sortByGrid": ".syncGrid", "sortByEXRoleUnlock": ".syncRoleEX", "sortByRoleCombi": ".infoSyncPairRoleCombi"}
 const ROLECOMBIS = {"strike,":"N/A","strike,strike":"1111","strike,tech":"1221","strike,support":"1331","strike,sprint":"1441","strike,field":"1551","strike,multi":"6116","tech,":"N/A","tech,tech":"2222","tech,strike":"1221","tech,support":"2332","tech,sprint":"2442","tech,field":"2552","tech,multi":"6226","support,":"N/A","support,support":"3333","support,strike":"1331","support,tech":"2332","support,sprint":"3443","support,field":"3553","support,multi":"6336","sprint,":"N/A","sprint,sprint":"4444","sprint,strike":"1441","sprint,tech":"2442","sprint,support":"3443","sprint,field":"4554","sprint,multi":"6446","field,":"N/A","field,field":"5555","field,strike":"1551","field,tech":"2552","field,support":"3553","field,sprint":"4554","field,multi":"6556","multi,":"N/A","multi,multi":"6666","multi,strike":"6116","multi,tech":"6226","multi,support":"6336","multi,sprint":"6446","multi,field":"6556"}
@@ -38,14 +38,14 @@ function generatePairsHTML(pairs) {
 	var result = "";
 
 	if(EGGMONMODE) {
-		document.getElementById('syncPairs').classList.add("modeEgg");
+		document.getElementById("syncPairs").classList.add("modeEgg");
 	} else {
-		document.getElementById('syncPairs').classList.remove("modeEgg");
+		document.getElementById("syncPairs").classList.remove("modeEgg");
 	}
 
 	pairs.forEach((pair, index) => { result += generatePairHTML(pair, index) });
 
-	document.getElementById('syncPairs').innerHTML = result;
+	document.getElementById("syncPairs").innerHTML = result;
 }
 
 
@@ -81,6 +81,9 @@ function generatePairHTML(pair, i) {
 				<p data-order="${ROLESORDER[pair.syncPairRoleEX.toLowerCase()]}" class="infoSyncPairRoleEX">${pair.syncPairRoleEX}</p>
 				<p data-order="${roleCombi}" class="infoSyncPairRoleCombi">${roleCombi}</p>
 				<p class="infoSyncPairRarity">${pair.syncPairRarity}</p>
+				<p class="infoSyncPairEXPose">${pair.syncPairEXPose}</p>
+				<p class="infoSyncPairEXColor">${pair.syncPairEXColor}</p>
+				<p class="infoSyncPairSuperawakening">${pair.syncPairSuperawakening}</p>
 				<p class="infoReleaseDate">${pair.releaseDate}</p>
 				<p data-order="${ACQUISITIONORDER[pair.syncPairAcquisition.toLowerCase()]}" class="infoSyncPairAcquisition">${pair.syncPairAcquisition}</p>
 				<p data-order="${REGIONSORDER[pair.syncPairRegion.toLowerCase()]}" class="infoSyncPairRegion">${pair.syncPairRegion}</p>
@@ -221,158 +224,142 @@ var iOSSafari = iOS && webkit && !ua.match(/CriOS/i);
 
 /* add eventlisterner to all ".syncpair" elements, move level and images */
 function addSyncPairsEvents() {
+	const qsAll = cls => Array.from(document.getElementsByClassName(cls));
 
-	//var syncP = Array.from(document.getElementsByClassName("syncPair"));
-	var syncStars = Array.from(document.getElementsByClassName("syncStar"));
-	var syncFavs = Array.from(document.getElementsByClassName("syncFav"));
-	var syncLevels = Array.from(document.getElementsByClassName("syncLevel"));
-	var syncImages = Array.from(document.getElementsByClassName("syncImages"));
-	var syncRoles = Array.from(document.getElementsByClassName("syncRoles"));
-	var syncGrids = Array.from(document.getElementsByClassName("syncGrid"));
+	const syncStars   = qsAll("syncStar");
+	const syncFavs    = qsAll("syncFav");
+	const syncLevels  = qsAll("syncLevel");
+	const syncImages  = qsAll("syncImages");
+	const syncRoles   = qsAll("syncRoles");
+	const syncGrids   = qsAll("syncGrid");
 
-	var syncStarLevels = syncStars.concat(syncLevels.concat(syncRoles.concat(syncGrids)));
-	var syncStarLevelsImages = syncImages.concat(syncStarLevels);
+	const syncStarLevels = [...syncStars, ...syncLevels, ...syncRoles, ...syncGrids];
+	const syncStarLevelsImages = [...syncImages, ...syncStarLevels];
 
-	syncImages.forEach(s => s.addEventListener("click", function() {
+	const isLocked = () =>
+		localStorage.getItem("viewMode") === "true" ||
+		localStorage.getItem("lockMode") === "true";
 
-		if(!(localStorage.getItem("viewMode") === "true") && !(localStorage.getItem("lockMode") === "true")) {
-			if(s.parentElement.classList.contains("selected")) {
-				unselect(s.parentElement);
-			} else {
-				select(s.parentElement);
-			}
-			countSelection();
-		}
+	syncImages.forEach(img => img.addEventListener("click", () => {
+		if(isLocked()) return;
+		const pair = img.parentElement;
+		pair.classList.contains("selected") ? unselect(pair) : select(pair);
+		countSelection();
 	}));
 
-	syncStarLevels.forEach(s => s.addEventListener("click", function() { addEvents(s); }));
+	const handleSwap = el => {
+		if(!isLocked() && el.parentElement.classList.contains("selected")) {
+			swapImages(el, 1);
+			addToLocalStorage(el.parentElement);
+		}
+	};
 
-	syncFavs.forEach(function(s) {
-		Array.from(s.children).forEach(heartImg => heartImg.addEventListener("click", function() {
-			this.classList.toggle("currentImage");
+	syncStarLevels.forEach(el => el.addEventListener("click", () => handleSwap(el)));
 
-			var values = [];
-			Array.from(s.children).forEach(function(i) {
-				if(i.classList.contains("currentImage")) {
-					values.push("1");
-				} else {
-					values.push("0");
-				}
-			});
-			s.dataset.currentvalues = values.join("");
-
-			addToLocalStorage(s.parentElement);
-		}))
+	syncFavs.forEach(fav => {
+		Array.from(fav.children).forEach(heart =>
+			heart.addEventListener("click", () => {
+				heart.classList.toggle("currentImage");
+				fav.dataset.currentvalues = Array.from(fav.children)
+					.map(i => (i.classList.contains("currentImage") ? "1" : "0"))
+					.join("");
+				addToLocalStorage(fav.parentElement);
+			})
+		);
 	});
 
+	const altEvent = iOSSafari ? "long-press" : "contextmenu";
 
-	if(iOSSafari) {
-		syncStarLevelsImages.forEach(s => s.addEventListener("long-press", function() { addEvents(s); }));
-	}
-	else {
-		syncStarLevelsImages.forEach(s => s.addEventListener("contextmenu", function(e) {
-
-			e.preventDefault();	e.stopPropagation();
-
-			addEvents(s);
-
+	syncStarLevelsImages.forEach(el =>
+		el.addEventListener(altEvent, e => {
+			if(!iOSSafari) {
+				e.preventDefault();
+				e.stopPropagation();
+			}
+			handleSwap(el);
 			return false;
-		}));
-	}
-
-	function addEvents(si) {
-		if(si.parentElement.classList.contains("selected") && !(localStorage.getItem("viewMode") === "true") && !(localStorage.getItem("lockMode") === "true")) {
-			swapImages(si, 1);
-			addToLocalStorage(si.parentElement);
-		}
-	}
+		})
+	);
 }
+
 
 
 /* takes a <div> containing <img> elements and move the "currentImage" class through the images */
 function swapImages(imgsContainer, step) {
+	if(!imgsContainer || imgsContainer.children.length === 0) return;
 
-	if(imgsContainer.children.length == 0) { return; }
+	let container = imgsContainer.classList.contains("syncRoles")
+		? imgsContainer.querySelector(".syncRoleEX")
+		: imgsContainer;
 
-	var imagesContainer = imgsContainer;
+	const parent = container.parentElement;
+	const images = Array.from(container.children);
 
-	if(imagesContainer.classList.contains("syncRoles")) {
-		imagesContainer = imagesContainer.querySelector(".syncRoleEX");
-	}
-	var imagesContainerParent = imagesContainer.parentElement;
+	const curr = parseInt(container.dataset.currentimage) || 0;
+	let next = curr + step;
 
-	var images = Array.from(imagesContainer.children);
+	const cycleIndex = (idx, len) => (idx < 0 ? len - 1 : idx >= len ? 0 : idx);
 
-	var currImageNumber = parseInt(imagesContainer.dataset.currentimage);
-	var nextImageNumber = parseInt(imagesContainer.dataset.currentimage) + step;
-
-	if(nextImageNumber >= images.length) { nextImageNumber = 0; }
-	if(nextImageNumber < 0) { nextImageNumber = images.length-1; }
-
-	if(imagesContainer.classList.contains("syncGrid")) {
-		var syncLvlCurr = parseInt(imagesContainerParent.querySelector(".syncLevel").dataset.currentimage);
-		if(syncLvlCurr > 4) { syncLvlCurr = 4; }
-
-		nextImageNumber = parseInt(imagesContainer.dataset.currentimage) + step;
-		if(step > 0 && nextImageNumber > syncLvlCurr+1) { nextImageNumber = 0; }
-		if(step < 0 && nextImageNumber < 0) { nextImageNumber = syncLvlCurr+1; }
+	if(container.classList.contains("syncGrid")) {
+		let syncLvl = Math.min(4, parseInt(parent.querySelector(".syncLevel").dataset.currentimage));
+		next = curr + step;
+		if(step > 0 && next > syncLvl + 1) next = 0;
+		if(step < 0 && next < 0) next = syncLvl + 1;
+	} else {
+		next = cycleIndex(next, images.length);
 	}
 
-	if(imagesContainer.classList.contains("syncLevel")) {
-		imagesContainer.dataset.currentlevel = MAPPINGLEVELS[nextImageNumber];
+	if(container.classList.contains("syncLevel")) {
+		container.dataset.currentlevel = MAPPINGLEVELS[next];
 
-		if(images.length == 5 && currImageNumber == 4) {
-			imagesContainerParent.querySelector(".syncGrid").dataset.currentimage = "0";
-			swapImages(imagesContainerParent.querySelector(".syncGrid"), 0);
+		if(images.length === 5 && curr === 4) {
+			parent.querySelector(".syncGrid").dataset.currentimage = "0";
+			swapImages(parent.querySelector(".syncGrid"), 0);
 		}
+
 		if(images.length > 5) {
-			if(currImageNumber <= 5 && step < 0) {
-				imagesContainer.dataset.superawakening = "false";
+			if(curr <= 5 && step < 0) container.dataset.superawakening = "false";
+			if(curr === 0 && step < 0) {
+				container.dataset.superawakening = "true";
+				container.dataset.currentlevel = "5";
 			}
-			if(currImageNumber == 0 && step < 0) {
-				imagesContainer.dataset.superawakening = "true";
-				imagesContainer.dataset.currentlevel = "5";
+			if(curr >= 4 && step > 0) {
+				container.dataset.superawakening = "true";
+				container.dataset.currentlevel = "5";
 			}
-			if(currImageNumber >= 4 && step > 0) {
-				imagesContainer.dataset.superawakening = "true";
-				imagesContainer.dataset.currentlevel = "5";
-			}
-			if(currImageNumber == 9) {
-				imagesContainer.dataset.superawakening = "false";
-				imagesContainer.dataset.currentlevel = "1";
-				imagesContainerParent.querySelector(".syncGrid").dataset.currentimage = "0";
-				swapImages(imagesContainerParent.querySelector(".syncGrid"), 0);
+			if(curr === 9) {
+				container.dataset.superawakening = "false";
+				container.dataset.currentlevel = "1";
+				parent.querySelector(".syncGrid").dataset.currentimage = "0";
+				swapImages(parent.querySelector(".syncGrid"), 0);
 			}
 		}
 	}
 
 	images.forEach(i => i.removeAttribute("class"));
+	images[next].classList.add("currentImage");
+	container.dataset.currentimage = next;
 
-	images[nextImageNumber].classList.add("currentImage");
+	const rarity = parseInt(
+		(container.classList.contains("syncRoleEX")
+			? parent.parentElement
+			: parent
+		).querySelector(".infoSyncPairRarity").textContent
+	);
 
-	imagesContainer.dataset.currentimage = nextImageNumber;
-
-	var basestar;
-
-	if(imagesContainer.classList.contains("syncRoleEX")) {
-		basestar = parseInt(imagesContainerParent.parentElement.querySelector(".infoSyncPairRarity").textContent);
-	} else {
-		basestar = parseInt(imagesContainerParent.querySelector(".infoSyncPairRarity").textContent);
+	if(container.classList.contains("syncStar") && EGGMONMODE) {
+		container.dataset.currentstar = rarity + next;
 	}
 
-	if(imagesContainer.classList.contains("syncStar") && EGGMONMODE) {
-		imagesContainer.dataset.currentstar = basestar + nextImageNumber;
-	}
-	if(imagesContainer.classList.contains("syncImages") && !EGGMONMODE) {
-		if(imagesContainerParent.querySelector(".infoTrainerName").textContent == "Player") {
-			imagesContainerParent.querySelector(".syncStar").dataset.currentstar = Math.floor(nextImageNumber/2) + basestar;
-		} else {
-			imagesContainerParent.querySelector(".syncStar").dataset.currentstar = basestar + nextImageNumber;
-		}
+	if(container.classList.contains("syncImages") && !EGGMONMODE) {
+		const trainerName = parent.querySelector(".infoTrainerName").textContent;
+		parent.querySelector(".syncStar").dataset.currentstar =
+			trainerName === "Player" ? Math.floor(next / 2) + rarity : rarity + next;
 
-		if(imagesContainer.innerHTML.indexOf(`EX.png" class="currentImage">`) == -1) {
-			imagesContainerParent.querySelector(".syncRoleEX").dataset.currentimage = "0";
-			var rolesImgs = Array.from(imagesContainerParent.querySelector(".syncRoleEX").children);
+		if(!container.innerHTML.includes(`EX.png" class="currentImage">`)) {
+			const roleEX = parent.querySelector(".syncRoleEX");
+			roleEX.dataset.currentimage = "0";
+			const rolesImgs = Array.from(roleEX.children);
 			if(rolesImgs.length > 0) {
 				rolesImgs.forEach(i => i.removeAttribute("class"));
 				rolesImgs[0].classList.add("currentImage");
@@ -407,11 +394,10 @@ function chooseImages(imagesContainer, values) {
 
 function showCandy() {
 
-	//document.getElementById('itemsCounter').classList.toggle("hide");
 	document.getElementById("btnItems").classList.toggle("btnItemsON");
-	document.getElementById('items').classList.toggle("hide");
+	document.getElementById("items").classList.toggle("hide");
 
-	if(document.getElementById('items').innerHTML == "") {
+	if(document.getElementById("items").innerHTML == "") {
 		generateItemsHTML(ITEMS);
 	}
 
@@ -419,96 +405,75 @@ function showCandy() {
 }
 
 function generateItemsHTML(items) {
+	const storedItems = JSON.parse(localStorage.getItem("syncPairsTrackerItems") || "{}");
 
-	var result = "";
+	const result = items.map(it => {
+		let count = parseInt(storedItems[it.name]) || 0;
+		const noItemClass = count === 0 ? " noItem" : "";
 
-	if(localStorage.getItem("syncPairsTrackerItems") !== null) {
-		var storedItems = JSON.parse(localStorage.getItem("syncPairsTrackerItems"));
+		return `
+			<div class="item itemBg_${it.background}${noItemClass}">
+				<div class="itemInfos">
+					<img draggable="false" class="itemImg" src="${it.image}">
+					<p class="itemName">${it.name}</p>
+					<p class="itemCount">${count}</p>
+				</div>
+				<div class="itemIncrDrec" data-html2canvas-ignore="true">
+					<button type="button" class="btnIncreaseItem">+</button>
+					<button type="button" class="btnDecreaseItem">-</button>
+				</div>
+			</div>`;
+	}).join("");
 
-		for(var i=0; i<items.length; i++) {
-			var count = storedItems[items[i].name];
-			var noIt = "";
-			if(count == undefined || isNaN(parseInt(count))) { count = "0"; }
-			if(count == "0") { noIt = " noItem"; }
+	const container = document.getElementById("items");
+	container.innerHTML = result;
 
-			result += `<div class="item itemBg_${items[i].background}${noIt}">
-							<div class="itemInfos">
-								<img draggable="false" class="itemImg" src="${items[i].image}">
-								<p class="itemName">${items[i].name}</p>
-								<p class="itemCount">${count}</p>
-							</div>
-							<div class="itemIncrDrec" data-html2canvas-ignore="true">
-								<button type="button" class="btnIncreaseItem">+</button>
-								<button type="button" class="btnDecreaseItem">-</button>
-							</div>
-						</div>`;
+	const saveItems = () => {
+		const data = {};
+		[...container.getElementsByClassName("item")].forEach(i => {
+			data[i.querySelector(".itemName").textContent] = i.querySelector(".itemCount").textContent;
+		});
+		localStorage.setItem("syncPairsTrackerItems", JSON.stringify(data));
+	};
+
+	const updateCount = (itemHtml, delta) => {
+		const countEl = itemHtml.querySelector(".itemCount");
+		let count = parseInt(countEl.textContent) + delta;
+
+		if(count <= 0) {
+			count = 0;
+			itemHtml.classList.add("noItem");
+		} else {
+			itemHtml.classList.remove("noItem");
 		}
-	} else {
-		for(var i=0; i<items.length; i++) {
-
-			result += `<div class="item itemBg_${items[i].background} noItem">
-							<div class="itemInfos">
-								<img draggable="false" class="itemImg" src="${items[i].image}">
-								<p class="itemName">${items[i].name}</p>
-								<p class="itemCount">0</p>
-							</div>
-							<div class="itemIncrDrec" data-html2canvas-ignore="true">
-								<button type="button" class="btnIncreaseItem">+</button>
-								<button type="button" class="btnDecreaseItem">-</button>
-							</div>
-						</div>`;
-		}
-	}
-
-	document.getElementById('items').innerHTML = result;
-
-	function saveItems() {
-		var items = {}
-		Array.from(document.getElementById('items').getElementsByClassName("item")).forEach(function(i) {
-			items[i.getElementsByClassName("itemName")[0].innerHTML] = i.getElementsByClassName("itemCount")[0].innerHTML;
-		})
-		localStorage.setItem("syncPairsTrackerItems", JSON.stringify(items));
-	}
-
-	function plusItem(itemHtml) {
-		itemHtml.classList.remove("noItem");
-		itemHtml.getElementsByClassName("itemCount")[0].innerHTML = parseInt(itemHtml.getElementsByClassName("itemCount")[0].innerHTML) + 1;
+		countEl.textContent = count;
 		saveItems();
-	}
+	};
 
-	function minusItem(itemHtml) {
-		itemHtml.getElementsByClassName("itemCount")[0].innerHTML = parseInt(itemHtml.getElementsByClassName("itemCount")[0].innerHTML) - 1;
-		if(parseInt(itemHtml.getElementsByClassName("itemCount")[0].innerHTML) <= 0) { resetItem(itemHtml);	}
-		saveItems();
-	}
-
-	function resetItem(itemHtml) {
-		itemHtml.classList.add("noItem");
-		itemHtml.getElementsByClassName("itemCount")[0].innerHTML = "0";
-		saveItems();
-	}
-
-	Array.from(document.getElementById('items').getElementsByClassName("itemInfos")).forEach(function(i) {
-
-		i.addEventListener("click", function() { plusItem(this.parentElement); })
+	[...container.getElementsByClassName("itemInfos")].forEach(info => {
+		info.addEventListener("click", () => updateCount(info.parentElement, 1));
 
 		if(iOSSafari) {
-			i.addEventListener("long-press", function(e) { minusItem(this.parentElement); })
+			info.addEventListener("long-press", () => updateCount(info.parentElement, -1));
 		} else {
-			i.addEventListener("contextmenu", function(e) {
-				e.preventDefault();	e.stopPropagation(); minusItem(this.parentElement); return false;
-			})
+			info.addEventListener("contextmenu", e => {
+				e.preventDefault();
+				e.stopPropagation();
+				updateCount(info.parentElement, -1);
+				return false;
+			});
 		}
-	})
+	});
 
-	Array.from(document.getElementById('items').getElementsByClassName("btnIncreaseItem")).forEach(function(i) {
-		i.addEventListener("click", function() { plusItem(this.parentElement.parentElement); })
-	})
+	[...container.getElementsByClassName("btnIncreaseItem")].forEach(btn =>
+		btn.addEventListener("click", () => updateCount(btn.closest(".item"), 1))
+	);
 
-	Array.from(document.getElementById('items').getElementsByClassName("btnDecreaseItem")).forEach(function(i) {
-		i.addEventListener("click", function() { minusItem(this.parentElement.parentElement); })
-	})
+	[...container.getElementsByClassName("btnDecreaseItem")].forEach(btn =>
+		btn.addEventListener("click", () => updateCount(btn.closest(".item"), -1))
+	);
 }
+
 
 
 
@@ -528,37 +493,54 @@ function select(syncpair) {
 function unselect(syncpair) {
 	syncpair.classList.remove("selected");
 
-	Array.from(syncpair.querySelector(".syncStar").children).forEach(c => c.classList.remove("currentImage"));
-	Array.from(syncpair.querySelector(".syncFav").children).forEach(c => c.classList.remove("currentImage"));
-	Array.from(syncpair.querySelector(".syncLevel").children).forEach(c => c.classList.remove("currentImage"));
-	Array.from(syncpair.querySelector(".syncImages").children).forEach(c => c.classList.remove("currentImage"));
-	Array.from(syncpair.querySelector(".syncGrid").children).forEach(c => c.classList.remove("currentImage"));
+	const resetChildren = (selector, resetFirst = true) => {
+		const el = syncpair.querySelector(selector);
+		if(!el) return;
 
-	syncpair.querySelector(".syncStar").children[0].classList.add("currentImage");
-	syncpair.querySelector(".syncLevel").children[0].classList.add("currentImage");
-	syncpair.querySelector(".syncImages").children[0].classList.add("currentImage");
-	syncpair.querySelector(".syncGrid").children[0].classList.add("currentImage");
+		Array.from(el.children).forEach(c => c.classList.remove("currentImage"));
+		if(resetFirst && el.children.length > 0) {
+			el.children[0].classList.add("currentImage");
+		}
+		return el;
+	};
 
-	syncpair.querySelector(".syncStar").dataset.currentstar = syncpair.querySelector(".infoSyncPairRarity").textContent;
-	syncpair.querySelector(".syncStar").dataset.currentimage = "0";
-	syncpair.querySelector(".syncFav").dataset.currentvalues = DEFAULT_FAVS_VALUES;
-	syncpair.querySelector(".syncLevel").dataset.currentimage = "0";
-	syncpair.querySelector(".syncLevel").dataset.currentlevel = "1";
-	syncpair.querySelector(".syncLevel").dataset.superawakening = "false";
-	syncpair.querySelector(".syncImages").dataset.currentimage = "0";
-	syncpair.querySelector(".syncGrid").dataset.currentimage = "0";
+	const star   = resetChildren(".syncStar");
+	const fav    = resetChildren(".syncFav", false);
+	const level  = resetChildren(".syncLevel");
+	const images = resetChildren(".syncImages");
+	const grid   = resetChildren(".syncGrid");
+	const roleEX = resetChildren(".syncRoleEX");
 
-	var syncRoleEXDIVchildren = Array.from(syncpair.querySelector(".syncRoleEX").children);
-	if(syncRoleEXDIVchildren.length > 0) {
-		syncRoleEXDIVchildren.forEach(c => c.classList.remove("currentImage"));
-		syncpair.querySelector(".syncRoleEX").children[0].classList.add("currentImage");
-		syncpair.querySelector(".syncRoleEX").dataset.currentimage = "0";
+	if(star) {
+		star.dataset.currentstar  = syncpair.querySelector(".infoSyncPairRarity").textContent;
+		star.dataset.currentimage = "0";
+	}
+	if(fav) {
+		fav.dataset.currentvalues = DEFAULT_FAVS_VALUES;
+	}
+	if(level) {
+		level.dataset.currentimage       = "0";
+		level.dataset.currentlevel       = "1";
+		level.dataset.superawakening     = "false";
+	}
+	if(images) {
+		images.dataset.currentimage = "0";
+	}
+	if(grid) {
+		grid.dataset.currentimage = "0";
+	}
+	if(roleEX && roleEX.children.length > 0) {
+		roleEX.children[0].classList.add("currentImage");
+		roleEX.dataset.currentimage = "0";
 	}
 
-	var keySyncPairStorage = syncpair.querySelector(".syncInfos .infoTrainerName").innerHTML + "|" + syncpair.querySelector(".syncInfos .infoPokemonNum").innerHTML;
-
-	localStorage.removeItem(keySyncPairStorage);
+	const trainer = syncpair.querySelector(".syncInfos .infoTrainerName")?.textContent;
+	const pokeNum = syncpair.querySelector(".syncInfos .infoPokemonNum")?.textContent;
+	if(trainer && pokeNum) {
+		localStorage.removeItem(`${trainer}|${pokeNum}`);
+	}
 }
+
 
 
 /* takes a ".syncpair" html element and store the essentials informations in the data attribute in localstorage */
@@ -579,58 +561,39 @@ function addToLocalStorage(syncpair) {
 /* takes all elements with a specific class (all, selected, found, notfound)
 and insert the count in the corresponding output element */
 function countSelection() {
-	var totalSyncPairs, allSelected, allSelectedFound, allFound, allNotFound, allNotSelected, allNotSelectedFound;
+	const isActive = id => document.getElementById(id).classList.contains("btnYellow");
 
-	if(document.getElementById("datamineVisible").classList.contains("btnYellow")) {
-		totalSyncPairs = parseInt(Array.from(document.querySelectorAll(".syncPair:not(.datamine)")).length);
-		allSelected = parseInt(Array.from(document.querySelectorAll(".syncPair.selected:not(.datamine)")).length);
-		allSelectedFound = parseInt(Array.from(document.querySelectorAll(".syncPair.selected.found:not(.datamine)")).length);
-		allFound = parseInt(Array.from(document.querySelectorAll(".syncPair.found:not(.datamine)")).length);
-		allNotFound = parseInt(Array.from(document.querySelectorAll(".syncPair.notFound:not(.datamine)")).length);
-		allNotSelected = totalSyncPairs-allSelected;
-		allNotSelectedFound = allFound-allSelectedFound;
+	const selector = isActive("datamineVisible") ? ".syncPair:not(.datamine)" : ".syncPair";
+
+	const elements = [...document.querySelectorAll(selector)];
+	const visibleEls = elements.filter(el => el.offsetParent !== null);
+	const selectedEls = visibleEls.filter(el => el.classList.contains("selected"));
+
+	let total = elements.length;
+	let visible = visibleEls.length;
+	let selected = selectedEls.length;
+
+	if(isActive("selectedVisible")) {
+		total = selected;
+		visible = selected;
+	} else if(isActive("notSelectedVisible")) {
+		total = visible - selected;
+		visible = total;
+		selected = 0;
+	}
+
+	const update = (id, val) => document.getElementById(id).innerHTML = val;
+	const format = (part, whole) => `${part} / ${whole}<span class="pairsCounterPercentage"> (${whole ? (part / whole * 100).toFixed(1) : "0.0"}%)</span>`;
+
+	if(visible < total) {
+		update("pairsCounterFound", format(selected, visible));
+		update("pairsCounterFoundTotal", format(visible, total));
 	} else {
-		totalSyncPairs = parseInt(Array.from(document.querySelectorAll(".syncPair")).length);
-		allSelected = parseInt(Array.from(document.querySelectorAll(".syncPair.selected")).length);
-		allSelectedFound = parseInt(Array.from(document.querySelectorAll(".syncPair.selected.found")).length);
-		allFound = parseInt(Array.from(document.querySelectorAll(".syncPair.found")).length);
-		allNotFound = parseInt(Array.from(document.querySelectorAll(".syncPair.notFound")).length);
-		allNotSelected = totalSyncPairs-allSelected;
-		allNotSelectedFound = allFound-allSelectedFound;
-	}
-	if(document.getElementById("selectedVisible").classList.contains("btnYellow")) {
-		totalSyncPairs = allSelected;
-		allFound = allSelectedFound;
-	}
-	if(document.getElementById("notSelectedVisible").classList.contains("btnYellow")) {
-		totalSyncPairs = allNotSelected;
-		allSelected = allNotSelected;
-		allSelectedFound = 0;
-		allFound = allNotSelectedFound;
-	}
-
-	if(allFound > 0) {
-		document.getElementById("pairsCounterFound").innerHTML = `${allSelectedFound} / ${allFound}<span class="pairsCounterPercentage"> (${((allSelectedFound/allFound)*100).toFixed(1)}%)</span>`;
-		document.getElementById("pairsCounterFoundTotal").innerHTML = `${allFound} / ${totalSyncPairs}<span class="pairsCounterPercentage"> (${((allFound/totalSyncPairs)*100).toFixed(1)}%)</span>`;
-		document.getElementById("pairsCounterSelected").innerHTML = "";
-		document.getElementById("pairsCounterTotal").innerHTML = "";
-		return;
-	}
-	if(allFound==allNotFound) {
-		document.getElementById("pairsCounterFound").innerHTML = "";
-		document.getElementById("pairsCounterFoundTotal").innerHTML = "";
-		document.getElementById("pairsCounterSelected").innerHTML = `${allSelected} / ${totalSyncPairs}<span class="pairsCounterPercentage"> (${((allSelected/totalSyncPairs)*100).toFixed(1)}%)</span>`;
-		document.getElementById("pairsCounterTotal").innerHTML = `${totalSyncPairs} / ${totalSyncPairs}<span class="pairsCounterPercentage"> (100.0%)</span>`;
-		return;
-	}
-	if(allNotFound==totalSyncPairs) {
-		document.getElementById("pairsCounterFound").innerHTML = `0 / 0<span class="pairsCounterPercentage"> (0.0%)</span>`;
-		document.getElementById("pairsCounterFoundTotal").innerHTML = `0 / ${totalSyncPairs}<span class="pairsCounterPercentage"> (0.0%)</span>`;
-		document.getElementById("pairsCounterSelected").innerHTML = "";
-		document.getElementById("pairsCounterTotal").innerHTML = "";
-		return;
+		update("pairsCounterFound", "");
+		update("pairsCounterFoundTotal", format(selected, total));
 	}
 }
+
 
 
 /* apply the unselect function to all syncpair */
@@ -707,7 +670,7 @@ function exportSelection() {
 		var synLevel = s.querySelector(".syncLevel").dataset.currentimage;
 		var synImage = s.querySelector(".syncImages").dataset.currentimage;
 		var synStar = s.querySelector(".syncStar").dataset.currentimage;
-		var synFavHEX = parseInt(s.querySelector(".syncFav").dataset.currentvalues, 2).toString(16).toUpperCase().padStart(3, '0');
+		var synFavHEX = parseInt(s.querySelector(".syncFav").dataset.currentvalues, 2).toString(16).toUpperCase().padStart(3, "0");
 		var synRoleEX = s.querySelector(".syncRoleEX").dataset.currentimage;
 		var synGrid = s.querySelector(".syncGrid").dataset.currentimage;
 
@@ -722,8 +685,6 @@ function exportSelection() {
 		localStorage.setItem("syncPairsTrackerBackup", JSON.stringify(exported));
 		document.getElementById("exportImportZone").value = JSON.stringify(exported);
 	}
-
-	importSelection();
 
 }
 
@@ -763,7 +724,7 @@ function importSelection() {
 				var importedSyncLevel = currentSyncData[0];
 				var importedSyncImage = currentSyncData[1];
 				var importedSyncStar = currentSyncData[2];
-				var importedSyncFav = convertFav(parseInt(currentSyncData[3], 16).toString(2).padStart(12, '0'));
+				var importedSyncFav = convertFav(parseInt(currentSyncData[3], 16).toString(2).padStart(12, "0"));
 				var importedSyncRoleEX = currentSyncData[4];
 				var importedSyncGrid = currentSyncData[5];
 
@@ -1048,115 +1009,91 @@ function visibility() {
 	countSelection();
 }
 
+const CSS_RULES = {
+	allVisible: "",
+	selectedVisible: `.syncPair:not([class*="selected"]) { display: none !important; }`,
+	notSelectedVisible: `.syncPair[class*="selected"] { display: none !important; }`,
+	datamineVisible: `.datamine { display: none !important; } #datamineVisible { text-decoration: line-through; text-decoration-thickness: 2px; }`,
+	pairsCounterPercentageVisible: `.pairsCounterPercentage { display: none; }`,
+	syncInfosVisible: `.syncPair:hover > .syncInfos { display: none !important; }`,
+	syncFavsVisible: `.syncFav { display: none !important; }`,
+	syncRoleVisible: `.syncRole { display: none !important; }`,
+	syncRoleEXVisible: `.syncRoleEX { display: none !important; }`,
+	syncGridVisible: `.syncGrid { display: none !important; }`,
+	fullWidthVisible: `
+		#main { width: 100%; } 
+		#rightSide { margin-left: 25%; width: 100%; }
+		@media only screen and (max-width: 1600px) { #rightSide { margin-left: 30% } }
+		@media only screen and (max-width: 1400px) { #rightSide { margin-left: 40% } }
+		@media only screen and (max-width: 1200px) { #rightSide { margin-left: 50% } }
+		@media only screen and (max-width: 1024px) { #rightSide { margin-left: auto } }
+	`
+};
+
 function setVisibility(choices) {
 	localStorage.setItem("visibilityOptions", JSON.stringify(choices));
 
-	var css = {
-		"allVisible": "",
+	document.getElementById("visibilityMode").innerHTML = choices.map(choice => CSS_RULES[choice] || "").join("\n");
 
-		"selectedVisible" : `.syncPair:not([class*="selected"]) { display: none !important; }`,
-
-		"notSelectedVisible": `.syncPair[class*="selected"] { display: none !important; }`,
-
-		"datamineVisible": `.datamine { display: none !important; } #datamineVisible { text-decoration: line-through; text-decoration-thickness: 2px; }`,
-
-		"pairsCounterPercentageVisible" : `.pairsCounterPercentage { display: none; }`,
-
-		"syncInfosVisible" : `.syncPair:hover > .syncInfos { display: none !important; }`,
-
-		"syncFavsVisible" : `.syncFav { display: none !important; }`,
-
-		"syncRoleVisible" : `.syncRole { display: none !important; }`,
-
-		"syncRoleEXVisible" : `.syncRoleEX { display: none !important; }`,
-
-		"syncGridVisible" : `.syncGrid { display: none !important; }`,
-
-		"fullWidthVisible" : `#main { width: 100%; } #rightSide { margin-left: 25%; width: 100%; }\n@media only screen and (max-width: 1600px) { #rightSide { margin-left: 30% } }\n@media only screen and (max-width: 1400px) { #rightSide { margin-left: 40% } }\n@media only screen and (max-width: 1200px) { #rightSide { margin-left: 50% } }\n@media only screen and (max-width: 1024px) { #rightSide { margin-left: auto } }`
-	}
-
-	var theCSS = [];
-	choices.forEach(function(choice) {
-		theCSS.push(css[choice]);
-		document.getElementById(choice).checked = true;
-		document.getElementById(choice).classList.add("btnYellow");
-	})
-
-	document.getElementById("visibilityMode").innerHTML = theCSS.join("\n");
+	choices.forEach(choice => {
+		const el = document.getElementById(choice);
+		if(el) {
+			el.checked = true;
+			el.classList.add("btnYellow");
+		}
+	});
 }
 
 function loadVisibilityFromLocalStorage() {
-
-	var options = ["allVisible", "syncRoleVisible", "syncInfosVisible"];
-
-	if("visibilityOptions" in localStorage) {
-		options = JSON.parse(localStorage.getItem("visibilityOptions"));
-	}
+	const defaultOptions = ["allVisible", "syncRoleVisible", "syncInfosVisible"];
+	const options = localStorage.getItem("visibilityOptions")
+		? JSON.parse(localStorage.getItem("visibilityOptions"))
+		: defaultOptions;
 
 	setVisibility(options);
 
-	if(localStorage.getItem("lockMode") !== null) {
-		document.getElementById("lockModeCss").disabled = !(localStorage.getItem("lockMode") === "true");
-	}
-
-	if(localStorage.getItem("viewMode") !== null) {
-		document.getElementById("viewModeCss").disabled = !(localStorage.getItem("viewMode") === "true");
-	}
+	["lockMode", "viewMode"].forEach(mode => {
+		const el = document.getElementById(`${mode}Css`);
+		if(el && localStorage.getItem(mode) !== null) {
+			el.disabled = localStorage.getItem(mode) !== "true";
+		}
+	});
 }
+
 
 
 function dateInterval() {
-
 	searchFilters();
 
-	var date1 = document.getElementById("date1").value;
-	var date2 = document.getElementById("date2").value;
+	const date1 = document.getElementById("date1").value || "2019-08-29";
+	const date2 = document.getElementById("date2").value || "2024-12-31";
 
-	if(date1 == "") { date1 = "2019-08-29"; }
-	if(date2 == "") { date2 = "2024-12-31"; }
+	const hasFilters = document.getElementsByClassName("selectedFilter").length > 0 || document.getElementById("search").value !== "";
+	const syncPairs = hasFilters ? document.querySelectorAll(".syncPair.found") : Array.from(document.getElementsByClassName("syncPair"));
 
-	var syncPairs;
+	syncPairs.forEach(pair => {
+		const datePair = pair.querySelector(".infoReleaseDate").textContent;
+		const inRange = date1 <= datePair && datePair <= date2;
 
-	if(document.getElementsByClassName("selectedFilter").length > 0 || document.getElementById("search").value != "") {
-		syncPairs = document.querySelectorAll(".syncPair.found");
-	} else {
-		syncPairs = document.getElementsByClassName('syncPair');
-	}
+		pair.classList.toggle("found", inRange);
+		pair.classList.toggle("notFound", !inRange);
+	});
 
-	for(var i=0; i<syncPairs.length; i++) {
+	let selectedFiltersCount = document.getElementsByClassName("selectedFilter").length;
+	if(document.getElementById("search").value !== "") selectedFiltersCount++;
 
-		var datePair = syncPairs[i].querySelector(".infoReleaseDate").textContent;
+	const filtersUsedEl = document.getElementById("filtersUsed");
+	filtersUsedEl.innerHTML = `<span class="filterDate"><i class="bi bi-calendar-minus"></i>&nbsp;${date1}&nbsp;<i class="bi bi-arrow-right"></i>&nbsp;${date2}&nbsp;<i class="bi bi-calendar-plus"></i></span>${filtersUsedEl.innerHTML}`;
 
-		if(FILTER_MODE == "&") {
-			if(date1 <= datePair && datePair <= date2) {
-				syncPairs[i].classList.add("found");
-			} else {
-				syncPairs[i].classList.remove("found");
-				syncPairs[i].classList.add("notFound");
-			}
-		} else {
-			if(date1 <= datePair && datePair <= date2) {
-				syncPairs[i].classList.add("found");
-				syncPairs[i].classList.remove("notFound");
-			} else {
-				syncPairs[i].classList.remove("found");
-				syncPairs[i].classList.add("notFound");
-			}
-		}
-	}
+	const removeFiltersEl = document.getElementById("removeFilters");
+	removeFiltersEl.classList.add("btnRed");
+	removeFiltersEl.innerHTML = `<i class="bi bi-x-square-fill"></i> Filters (${selectedFiltersCount + 1})`;
 
-	var selecteFiltersLength = Array.from(document.getElementsByClassName("selectedFilter")).length;
-
-	if(document.getElementById("search").value != "") { selecteFiltersLength++; }
-
-	document.getElementById("filtersUsed").innerHTML = `<span class="filterDate">📅 ${date1} → 📅 ${date2}</span> : ` + document.getElementById("filtersUsed").innerHTML;
-
-	document.getElementById("removeFilters").classList.add("btnRed");
 	document.getElementById("mobileMenuFilters").classList.add("mobileMenu_selected");
-	document.getElementById("removeFilters").innerHTML = `× filters (${selecteFiltersLength + 1})`;
 
 	countSelection();
 }
+
 
 function searchFiltersORdateInterval() {
 	if(document.getElementById("btnDate").classList.contains("filterDateEnable")) {
@@ -1183,59 +1120,34 @@ function updateNews() {
 input format : "search1,,search2,,search3"
 for each syncpair outerHTML, search all filters */
 function search(input) {
+	const rawFilters = input.split(",,").map(s => s.trim()).filter(Boolean);
 
-	var syncPairs = document.getElementsByClassName('syncPair');
+	const tokens = rawFilters.map(f => {
+		const neg = f.startsWith("!");
+		const val = (neg ? f.slice(1) : f).trim().toLowerCase();
+		return val ? { neg, val } : null;
+	}).filter(Boolean);
 
-	var filters = [];
-	var hiddenFilters = [];
+	const hasTokens = tokens.length > 0;
 
-	input.split(",,").filter(Boolean).forEach(function(f) {
-		if(f.charAt(0) == "!") { hiddenFilters.push(f.substring(1)); }
-		else { filters.push(f); }
-	})
+	Array.from(document.getElementsByClassName("syncPair")).forEach(syncPair => {
+		syncPair.classList.remove("found", "notFound");
 
-	for(var i=0; i<syncPairs.length; i++) {
-		var syncPair = syncPairs[i];
-		syncPair.classList.remove("found");
-		syncPair.classList.remove("notFound");
+		const text = syncPair.outerHTML.replaceAll("&lt;&gt;", "<>").toLowerCase();
 
-		if(FILTER_MODE == "&") {
-			for(var e=0; e<filters.length; e++) {
-				// replaceAll for the role of the eggs
-				if(syncPair.outerHTML.replaceAll("&lt;&gt;","<>").toLowerCase().includes(filters[e].toLowerCase())) {
-					syncPair.classList.add("found");
-				} else {
-					syncPair.classList.remove("found");
-					syncPair.classList.add("notFound");
-					break;
-				}
-			}
-		} else {
-			for(var e=0; e<filters.length; e++) {
-				if(syncPair.classList.contains("found")) {
-					continue;
-				}
-				// replaceAll for the role of the eggs
-				if(syncPair.outerHTML.replaceAll("&lt;&gt;","<>").toLowerCase().includes(filters[e].toLowerCase())) {
-					syncPair.classList.add("found");
-					syncPair.classList.remove("notFound");
-				} else {
-					syncPair.classList.remove("found");
-					syncPair.classList.add("notFound");
-				}
-			}
-		}
-		for(var e=0; e<hiddenFilters.length; e++) {
-			if(syncPair.outerHTML.replaceAll("&lt;&gt;","<>").toLowerCase().includes(hiddenFilters[e].toLowerCase())) {
-				syncPair.classList.remove("found");
-				syncPair.classList.add("notFound");
-			} else if(!syncPair.classList.contains("found") && !syncPair.classList.contains("notFound")) {
-				syncPair.classList.add("found");
-			}
-		}
-	}
-	countSelection()
+		if(!hasTokens) return;
+
+		const matches = tokens.map(t => t.neg ? !text.includes(t.val) : text.includes(t.val));
+
+		const overallMatch = FILTER_MODE === "&" ? matches.every(Boolean) : matches.some(Boolean);
+
+		if(overallMatch) syncPair.classList.add("found");
+		else syncPair.classList.add("notFound");
+	});
+
+	countSelection();
 }
+
 
 
 /* get the string of all selectedFilter btn and search them
@@ -1255,27 +1167,34 @@ function searchFilters() {
 
 	});
 
-	var searchValue = document.getElementById("search").value;
-	if(searchValue !== "") {
-		var toSearch = searchValue.replace("  ","").replace(" , ",",").replace(", ",",").replace(" ,",",").split(",");
-		toSearch.forEach(function(el) {
-			filters.push('Name">'+el);
+	const searchValue = document.getElementById("search").value.trim();
+	if(searchValue) {
+		const toSearch = searchValue
+			.replace(/\s*,\s*/g, ",")
+			.split(",")
+			.filter(Boolean);
+
+		toSearch.forEach(el => {
+			filters.push('Name">' + el);
 			filtersSPAN.push(`<span>${el}</span>`);
-		})
+		});
 	}
 
 	document.getElementById("filtersUsed").innerHTML = filtersSPAN.join(` ${FILTER_MODE} `);
 
 	search(filters.join(",,"));
 
+	const removeBtn = document.getElementById("removeFilters");
+	const mobileMenu = document.getElementById("mobileMenuFilters");
+
 	if(filters.length > 0) {
-		document.getElementById("removeFilters").classList.add("btnRed");
-		document.getElementById("mobileMenuFilters").classList.add("mobileMenu_selected");
-		document.getElementById("removeFilters").innerHTML = `× filters (${filters.length})`;
+		removeBtn.classList.add("btnRed");
+		mobileMenu.classList.add("mobileMenu_selected");
+		removeBtn.innerHTML = `<i class="bi bi-x-square-fill"></i> Filters (${filters.length})`;
 	} else {
-		document.getElementById("removeFilters").classList.remove("btnRed");
-		document.getElementById("mobileMenuFilters").classList.remove("mobileMenu_selected");
-		document.getElementById("removeFilters").innerHTML = `× filters`
+		removeBtn.classList.remove("btnRed");
+		mobileMenu.classList.remove("mobileMenu_selected");
+		removeBtn.innerHTML = `<i class="bi bi-x-square"></i> Filters`;
 	}
 }
 
@@ -1283,11 +1202,11 @@ function searchFilters() {
 function filterMode() {
 	if(FILTER_MODE == "&") {
 		FILTER_MODE = "|";
-		document.getElementById("filterMode").innerHTML = `Mode : OR<span class="tooltiptext">Search has to match at least one filter</span>`;
+		document.getElementById("filterMode").innerHTML = `Search : OR<span class="tooltiptext">Search has to match at least one filter</span>`;
 	}
 	else if(FILTER_MODE == "|") {
 		FILTER_MODE = "&";
-		document.getElementById("filterMode").innerHTML = `Mode : AND<span class="tooltiptext">Search has to match all filters</span>`;
+		document.getElementById("filterMode").innerHTML = `Search : AND<span class="tooltiptext">Search has to match all filters</span>`;
 	}
 
 	searchFiltersORdateInterval();
@@ -1297,8 +1216,7 @@ function filterMode() {
 /* just remove the selectedFilter class of all current filters */
 function removeFilters() {
 	document.getElementById("search").value = "";
-	Array.from(document.getElementsByClassName("selectedFilter")).forEach(f => f.classList.remove("selectedFilter"));
-	Array.from(document.getElementsByClassName("filterToHide")).forEach(f => f.classList.remove("filterToHide"));
+	Array.from(document.getElementsByClassName("selectedFilter")).forEach(f => f.classList.remove("selectedFilter", "filterToHide"));
 	document.getElementById("btnDate").classList.remove("filterDateEnable");
 	searchFiltersORdateInterval();
 
@@ -1312,151 +1230,111 @@ function removeFilters() {
 function showSeparator(dataToSeparate) {
 	removeSeparator();
 
-	var syncPairs = Array.from(document.getElementsByClassName("syncPair"));
-	var inner = "", inner2 = "";
+	const syncPairs = Array.from(document.getElementsByClassName("syncPair"));
+	if(!syncPairs.length) return;
 
-	for(var i=syncPairs.length-1; i>0; i--) {
-		var curr_pair = syncPairs[i];
-		var prev_pair = syncPairs[i-1];
+	const handlers = {
+		".syncStar": el => {
+			const parent = el.parentElement;
+			const trainer = parent.querySelector(".infoTrainerName").textContent;
+			const pokemon = parent.querySelector(".infoPokemonName").textContent;
 
-		switch(dataToSeparate) {
-			case ".syncStar":
-				inner = `<img src="${SYNCSTARIMGS2[parseInt(curr_pair.querySelector(dataToSeparate).dataset.currentstar)-1]}">`;
-				inner2 = `<img src="${SYNCSTARIMGS2[parseInt(prev_pair.querySelector(dataToSeparate).dataset.currentstar)-1]}">`;
-				break;
+			let idx = Math.max(parseInt(el.dataset.currentstar)-1,0);
+			if(trainer.includes("Player") && pokemon.includes("Alcremie")) {
+				idx = parent.querySelector(".syncImages .currentImage").src.includes("_5.png") ? 4 : 3;
+			}
+			return `<img src="${SYNCSTARIMGS2[idx]}">`
+		},
 
-			case ".syncLevel":
-				var curr_img = parseInt(curr_pair.querySelector(dataToSeparate).dataset.currentimage);
-				var prev_img = parseInt(prev_pair.querySelector(dataToSeparate).dataset.currentimage);
-				curr_img = curr_img > 4 ? 4 : curr_img;
-				prev_img = prev_img > 4 ? 4 : prev_img;
+		".syncLevel": el => {
+			const idx = Math.min(parseInt(el.dataset.currentimage), 4);
+			return `<img src="${SYNCLEVELIMGS[idx]}">`;
+		},
 
-				inner = `<img src="${SYNCLEVELIMGS.concat(SYNCSUPERAWAKENINGIMGS)[curr_img]}">`;
-				inner2 = `<img src="${SYNCLEVELIMGS.concat(SYNCSUPERAWAKENINGIMGS)[prev_img]}">`;
-				break;
+		".syncLevel2": el => {
+			const levelEl = el.closest(".syncPair").querySelector(".syncLevel");
+			const idx = parseInt(levelEl.dataset.currentimage);
+			const src = idx <= 4 ? "images/0.png" : SYNCLEVELIMGS.concat(SYNCSUPERAWAKENINGIMGS)[idx];
+			return `<img src="${src}">`;
+		},
 
-			case ".syncLevel2":
-				var curr_img = parseInt(curr_pair.querySelector(".syncLevel").dataset.currentimage);
-				var prev_img = parseInt(prev_pair.querySelector(".syncLevel").dataset.currentimage);
+		".syncFav": el => {
+			const imgs = Array.from(el.getElementsByClassName("currentImage")).map(i => i.outerHTML);
+			return imgs.length ? imgs.join("") : `<img draggable="false" loading="lazy" src="images/favorite1.png">`;
+		},
 
-				var innerImg = SYNCLEVELIMGS.concat(SYNCSUPERAWAKENINGIMGS)[curr_img];
-				var inner2Img = SYNCLEVELIMGS.concat(SYNCSUPERAWAKENINGIMGS)[prev_img];
+		".selected": el => el.classList.contains("selected") ? "Have" : "Not have",
 
-				if(curr_img <= 4) { innerImg = "images/0.png" }
-				if(prev_img <= 4) { inner2Img = "images/0.png" }
+		".infoReleaseDate": el => {
+			let val = el.textContent;
+			if(document.getElementById("separateByYear").checked) val = val.substring(0,4);
+			else if(document.getElementById("separateByMonth").checked) val = val.substring(0,7);
+			return val;
+		},
 
-				inner = `<img src="${innerImg}">`;
-				inner2 = `<img src="${inner2Img}">`;
-				break;
+		".infoPokemonType": el => `<img src="images/type_${el.textContent.toLowerCase()}.png">&nbsp;${el.textContent}`,
 
-			case ".syncFav":
-				var cur = []; var pre = [];
-				Array.from(curr_pair.querySelector(dataToSeparate).getElementsByClassName("currentImage")).forEach(i => cur.push(i.outerHTML));
-				Array.from(prev_pair.querySelector(dataToSeparate).getElementsByClassName("currentImage")).forEach(i => pre.push(i.outerHTML));
+		".infoSyncPairRole": el => {
+			const r = el.textContent.replace(/ \((Special|Physical)\)/,"");
+			return `<img src="images/role_${r.toLowerCase()}.png">&nbsp;${r}`;
+		},
 
-				if(cur.length == 0) { cur.push(`<img draggable="false" loading="lazy" src="images/favorite1.png">`) }
-				if(pre.length == 0) { pre.push(`<img draggable="false" loading="lazy" src="images/favorite1.png">`) }
+		".infoSyncPairRoleEX": el => {
+			const r = el.textContent.replace(/ \((Special|Physical)\)/,"");
+			const html = `<img src="images/role_ex_${r.toLowerCase()}.png">&nbsp;${r}`;
+			return html.includes("role_ex_.png") ? "" : html;
+		},
 
-				inner = cur.join("");
-				inner2 = pre.join("");
-				break;
+		".infoSyncPairRoleCombi": el => document.getElementById(el.textContent).innerHTML.replace('png">/','png">&nbsp;/'),
 
-			case ".selected":
-				inner = curr_pair.classList.contains("selected").toString().replace("true","Have").replace("false","Not have");
-				inner2 = prev_pair.classList.contains("selected").toString().replace("true","Have").replace("false","Not have");
-				break;
+		".syncGrid": el => `<img src="${SYNCGRIDIMGS[parseInt(el.dataset.currentimage)]}">`,
 
-			case ".infoReleaseDate":
-				inner = curr_pair.querySelector(dataToSeparate).innerHTML;
-				inner2 = prev_pair.querySelector(dataToSeparate).innerHTML;
+		".syncRoleEX": el => el.dataset.currentimage.replace("1",`<img src="images/icon_role_ex.png">`).replace("0",`<img src="images/icon_role_ex_2.png">`),
 
-				if(document.getElementById("separateByYear").checked) {
-					inner = inner.substring(0,4);
-					inner2 = inner2.substring(0,4);
-				} else if(document.getElementById("separateByMonth").checked) {
-					inner = inner.substring(0,7);
-					inner2 = inner2.substring(0,7);
-				}
-				break;
+		default: el => el.textContent.replace(/ \((Special|Physical)\)|\|2/g,"")
+	};
 
-			case ".infoPokemonType":
-				var t = curr_pair.querySelector(dataToSeparate).textContent;
-				inner = `<img src="images/type_${t.toLowerCase()}.png">&nbsp;${t}`;
+	const getInner = el => (handlers[dataToSeparate] || handlers.default)(el);
 
-				t = prev_pair.querySelector(dataToSeparate).textContent;
-				inner2 = `<img src="images/type_${t.toLowerCase()}.png">&nbsp;${t}`
-				break;
+	let prevValue = getInner(syncPairs[0].querySelector(dataToSeparate) || syncPairs[0]);
+	syncPairs[0].insertAdjacentHTML("beforebegin", `<div class="separator"><span>${prevValue}</span></div>`);
 
-			case ".infoSyncPairRole":
-				var r = curr_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
-				inner = `<img src="images/role_${r.toLowerCase()}.png">&nbsp;${r}`;
+	for(let i = 1; i < syncPairs.length; i++) {
+		const currEl = syncPairs[i].querySelector(dataToSeparate) || syncPairs[i];
+		const currValue = getInner(currEl);
 
-				r = prev_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
-				inner2 = `<img src="images/role_${r.toLowerCase()}.png">&nbsp;${r}`
-				break;
-
-			case ".infoSyncPairRoleEX":
-				var r = curr_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
-				inner = `<img src="images/role_ex_${r.toLowerCase()}.png">&nbsp;${r}`;
-
-				r = prev_pair.querySelector(dataToSeparate).textContent.replace(" (Special)","").replace(" (Physical)","");
-				inner2 = `<img src="images/role_ex_${r.toLowerCase()}.png">&nbsp;${r}`;
-
-				if(inner.indexOf("role_ex_.png") > -1) { inner = ""; }
-				if(inner2.indexOf("role_ex_.png") > -1) { inner2 = ""; }
-				break;
-
-			case ".infoSyncPairRoleCombi":
-				inner = document.getElementById(curr_pair.querySelector(dataToSeparate).textContent).innerHTML.replace('png">/','png">&nbsp;/');
-				inner2 = document.getElementById(prev_pair.querySelector(dataToSeparate).textContent).innerHTML.replace('png">/','png">&nbsp;/');
-				break;
-
-			case ".syncGrid":
-				inner = `<img src="${SYNCGRIDIMGS[parseInt(curr_pair.querySelector(dataToSeparate).dataset.currentimage)]}">`;
-				inner2 = `<img src="${SYNCGRIDIMGS[parseInt(prev_pair.querySelector(dataToSeparate).dataset.currentimage)]}">`;
-				break;
-
-			case ".syncRoleEX":
-				inner = curr_pair.querySelector(dataToSeparate).dataset.currentimage.replace("1",`<img src="images/icon_role_ex.png">`).replace("0",`<img src="images/icon_role_ex_2.png">`);
-				inner2 = prev_pair.querySelector(dataToSeparate).dataset.currentimage.replace("1",`<img src="images/icon_role_ex.png">`).replace("0",`<img src="images/icon_role_ex_2.png">`);
-				break;
-
-			default:
-				inner = curr_pair.querySelector(dataToSeparate).innerHTML.replace(" (Special)","").replace(" (Physical)","").replaceAll("|2","");
-				inner2 = prev_pair.querySelector(dataToSeparate).innerHTML.replace(" (Special)","").replace(" (Physical)","").replaceAll("|2","");
-		}
-
-		if(inner != inner2) {
-			curr_pair.insertAdjacentHTML("beforebegin", `<div class="separator"><span>${inner}</span></div>`);
+		if(currValue !== prevValue) {
+			syncPairs[i].insertAdjacentHTML("beforebegin", `<div class="separator"><span>${currValue}</span></div>`);
+			prevValue = currValue;
 		}
 	}
-	syncPairs[0].insertAdjacentHTML("beforebegin", `<div class="separator"><span>${inner2}</span></div>`);
 }
+
 
 function removeSeparator() {
 	Array.from(document.getElementsByClassName("separator")).forEach(s => s.remove());
 }
 
 function removeEmptySeparators() {
-	if(document.getElementById("hideEmptySeparators").checked && document.getElementsByClassName("selectedFilter").length > 0) {
+	const hideEmpty = document.getElementById("hideEmptySeparators").checked;
+	const hasFilters = document.getElementsByClassName("selectedFilter").length > 0;
 
-		showSeparator(SORTIDTOSYNCPAIRINFO[document.getElementById("sorting").querySelector(".btnBlue").id]);
+	if(!hideEmpty || !hasFilters) return;
 
-		var pairs = document.getElementById("syncPairs").children;
+	const sortBtn = document.getElementById("sorting").querySelector(".btnBlue");
+	showSeparator(SORTIDTOSYNCPAIRINFO[sortBtn.id]);
 
-		var pairFound = false;
-		for(var i=pairs.length-1; i>=0; i--) {
-			var element = pairs[i];
+	const pairs = Array.from(document.getElementById("syncPairs").children).reverse();
+	let pairFound = false;
 
-			if(element.classList.contains('found')) {
-				pairFound = true;
-			}
-			if(element.classList.contains('separator')) {
-				if(!pairFound) {
-					element.remove();
-				} else {
-					pairFound = false;
-				}
+	for(const element of pairs) {
+		if(element.classList.contains("found")) {
+			pairFound = true;
+		} else if(element.classList.contains('separator')) {
+			if(!pairFound) {
+				element.remove();
+			} else {
+				pairFound = false;
 			}
 		}
 	}
@@ -1527,12 +1405,7 @@ function takeScreenshot(id) {
 	document.getElementById("items").classList.add("forScreenshot");
 	document.getElementById("linkTool").classList.remove("hide");
 
-	if(document.getElementsByClassName("selectedFilter").length > 0) {
-		document.getElementById("pairsCounterSelected").classList.add("hide");
-		document.getElementById("pairsCounterTotal").classList.add("hide");
-	}
-
-	html2canvas(document.getElementById('rightSide'),{
+	html2canvas(document.getElementById("rightSide"),{
 			backgroundColor:null,
 			windowWidth:1920,
 			windowHeight:1080,
@@ -1546,7 +1419,7 @@ function takeScreenshot(id) {
 					document.getElementById("screenshot").innerHTML = "<p>Your image :</p>";
 
 					var url = URL.createObjectURL(blob);
-					var img = document.createElement('img');
+					var img = document.createElement("img");
 
 					img.src = url;
 					img.setAttribute("draggable", "false");
@@ -1559,7 +1432,7 @@ function takeScreenshot(id) {
 					document.getElementById("screenshot").innerHTML = "";
 
 					var url = URL.createObjectURL(blob);
-					var link = document.createElement('a');
+					var link = document.createElement("a");
 
 					link.onload = () => { URL.revokeObjectURL(url); };
 					link.href = url;
@@ -1576,9 +1449,6 @@ function takeScreenshot(id) {
 			document.getElementById("items").classList.remove("forScreenshot");
 			document.getElementById("linkTool").classList.add("hide");
 
-			document.getElementById("pairsCounterSelected").classList.remove("hide");
-			document.getElementById("pairsCounterTotal").classList.remove("hide");
-
 			document.getElementById("leftSide").classList.remove("leftSideVisible");
 
 			document.getElementById("image_rotate").classList.add("hide");
@@ -1593,40 +1463,34 @@ function takeScreenshot(id) {
 -----------------------------------------------------------------------------*/
 
 function addEventLeftSide() {
-
-	Array.from(document.getElementById("filters").getElementsByTagName("button")).forEach(b => b.addEventListener("click", function() {
-
-		if(!b.classList.contains("selectedFilter") && !b.classList.contains("filterToHide")) {
+	const filterButtons = [...document.getElementById("filters").getElementsByTagName("button")];
+	filterButtons.forEach(b => b.addEventListener("click", () => {
+		if(!b.classList.contains("selectedFilter")) {
 			b.classList.add("selectedFilter");
 			b.classList.remove("filterToHide");
-
-		} else if(b.classList.contains("selectedFilter") && !b.classList.contains("filterToHide")) {
-			b.classList.add("filterToHide");
-
-		} else if(b.classList.contains("selectedFilter") && b.classList.contains("filterToHide")) {
-			b.classList.remove("selectedFilter");
-			b.classList.remove("filterToHide");
+		} else {
+			b.classList.toggle("filterToHide");
+			if(!b.classList.contains("filterToHide")) {
+				b.classList.remove("selectedFilter");
+			}
 		}
 		searchFiltersORdateInterval();
-	}))
+	}));
 
-
-	var sortBtns = Array.from(document.getElementById("sorting").getElementsByTagName("button"));
-	sortBtns.forEach(b => b.addEventListener("click", function() {
-
-		sortBtns.forEach(b => b.classList.remove("btnBlue"));
-
+	const sortButtons = [...document.getElementById("sorting").getElementsByTagName("button")];
+	sortButtons.forEach(b => b.addEventListener("click", () => {
+		sortButtons.forEach(btn => btn.classList.remove("btnBlue"));
 		b.classList.add("btnBlue");
-
 		removeEmptySeparators();
-	}))
+	}));
 
-
-	Array.from(document.getElementsByClassName("buttonGroupTitle")).concat(Array.from(document.getElementsByClassName("buttonGroupTitle2"))).forEach(g => g.addEventListener("click", function() {
-			g.parentElement.classList.toggle("groupClose");
-		})
-	)
+	const groupTitles = [
+		...document.getElementsByClassName("buttonGroupTitle"),
+		...document.getElementsByClassName("buttonGroupTitle2")
+	];
+	groupTitles.forEach(g => g.addEventListener("click", () => g.parentElement.classList.toggle("groupClose")));
 }
+
 
 /* add onerror event on all images and prevent from being draggable */
 function addEventBaseImages() {
@@ -1783,9 +1647,9 @@ document.getElementById("separateByDay").addEventListener("click", function() { 
 document.getElementById("sortingOrder").addEventListener("click", function() {
 
 	if(this.dataset.asc == "true") {
-		this.dataset.asc = false; this.innerHTML = "⬆";
+		this.dataset.asc = false; this.classList.remove("bi-sort-down-alt"); this.classList.add("bi-sort-up-alt");
 	} else {
-		this.dataset.asc = true; this.innerHTML = "⬇";
+		this.dataset.asc = true; this.classList.add("bi-sort-down-alt"); this.classList.remove("bi-sort-up-alt");
 	}
 
 	document.querySelector("#sorting .btnBlue").click();
@@ -1797,7 +1661,7 @@ document.getElementById("sortByDexNumber").addEventListener("click", function() 
 	if(document.getElementById("sortingOrder").dataset.asc === "true") { ord = "asc"; }
 	else { ord = "desc"; }
 
-	tinysort('.syncPair',{attr:'data-id',order:ord});
+	tinysort(".syncPair",{attr:"data-id",order:ord});
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".infoDexNum"); }
 })
@@ -1858,17 +1722,26 @@ sortTypes.forEach(btn => document.getElementById(btn[0]).addEventListener("click
 }))
 
 document.getElementById("sortByStar").addEventListener("click", function() {
-	tinysort('.syncPair',{sortFunction:function(a,b){
-		var lenA = parseInt(a.elm.querySelector(".syncStar").dataset.currentstar);
-		var lenB = parseInt(b.elm.querySelector(".syncStar").dataset.currentstar);
 
-		if(document.getElementById("sortingOrder").dataset.asc === "true") {
-			return lenA===lenB?0:(lenA<lenB?1:-1);
-		} else {
-			return lenA===lenB?0:(lenA>lenB?1:-1);
+	function getStars(elm) {
+		const trainer = elm.querySelector(".infoTrainerName").textContent;
+		const pokemon = elm.querySelector(".infoPokemonName").textContent;
+
+		if(trainer.includes("Player") && pokemon.includes("Alcremie")) {
+			return elm.querySelector(".syncImages .currentImage").src.includes("_5.png") ? 5 : 4;
 		}
-	}});
+		return parseInt(elm.querySelector(".syncStar").dataset.currentstar);
+	};
 
+	const asc = document.getElementById("sortingOrder").dataset.asc === "true";
+	tinysort(".syncPair", {
+		sortFunction: (a, b) => {
+			const lenA = getStars(a.elm);
+			const lenB = getStars(b.elm);
+			if(lenA === lenB) return 0;
+			return asc ? (lenA < lenB ? 1 : -1) : (lenA > lenB ? 1 : -1);
+		}
+	});
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".syncStar"); }
 })
@@ -1915,9 +1788,9 @@ document.getElementById("sortByFavorite").addEventListener("click", function() {
 document.getElementById("sortBySelected").addEventListener("click", function() {
 
 	if(document.getElementById("sortingOrder").dataset.asc === "true") {
-		tinysort('.syncPair',{attr:'class',order:'desc'});
+		tinysort(".syncPair",{attr:"class",order:"desc"});
 	} else {
-		tinysort('.syncPair',{attr:'class',order:'asc'});
+		tinysort(".syncPair",{attr:"class",order:"asc"});
 	}
 
 	if(document.getElementById("showSeparator").checked) { showSeparator(".selected"); }
@@ -2032,8 +1905,8 @@ function init() {
 	document.getElementById("version").innerHTML = VERSION;
 	document.getElementById("linkToolVer").innerHTML = VERSION;
 
-	document.getElementById('date1').valueAsDate = new Date("2019-08-29");
-	document.getElementById('date2').valueAsDate = new Date();
+	document.getElementById("date1").valueAsDate = new Date("2019-08-29");
+	document.getElementById("date2").valueAsDate = new Date();
 
 	loadVisibilityFromLocalStorage();
 
@@ -2041,7 +1914,7 @@ function init() {
 
 	try { generatePairs(SYNCPAIRS);	} catch(e) {
 		console.log(e);
-		document.getElementById("syncPairs").innerHTML = "<p>Something went wrong, try to hard refresh the page.<br>or<br>Go to <a target='_blank' href='https://pomasters.github.io/SyncPairsTrackerOld/'>https://pomasters.github.io/SyncPairsTrackerOld/</a> to get your export code.</p>";
+		document.getElementById("syncPairs").innerHTML = '<p>Something went wrong, try to hard refresh the page.<br>or<br>Go to <a target="_blank" href="https://pomasters.github.io/SyncPairsTrackerOld/">https://pomasters.github.io/SyncPairsTrackerOld/</a> to get your export code.</p>';
 	}
 
 	addEventLeftSide();
