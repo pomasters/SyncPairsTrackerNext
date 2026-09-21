@@ -1,7 +1,9 @@
-import {SYNCPAIRS, VERSION} from "./syncpairs.js";
-import {EGGS} from "./eggs.js";
-import {NEWS} from "./news.js";
-import {ITEMS} from "./items.js";
+import MASTER from "./syncpairs.json" with { type: "json" };
+import EGGS from "./eggs.json" with { type: "json" };
+import NEWS from "./news.json" with { type: "json" };
+import ITEMS from "./items.json" with { type: "json" };
+
+const { VERSION, SYNCPAIRS } = MASTER;
 
 const SYNCLEVELIMGS = ["images/1.png","images/2.png","images/3.png","images/4.png","images/5.png"];
 const SYNCSTARIMGS = ["images/star/1.png","images/star/2.png","images/star/3.png","images/star/4.png","images/star/5.png"];
@@ -28,7 +30,7 @@ var EGGMONMODE = document.getElementById("btnEggs").classList.contains("btnEggsO
 
 var CURRENT_NEW = 0;
 
-var FILTER_MODE = "&";
+var FILTER_MODE = "|";
 
 var DEFAULT_FAVS_VALUES = Array(syncFavImgs.length).fill("0").join(""); // 00000000
 
@@ -135,7 +137,6 @@ function getImagesDataFromLocalStorage(pair) {
 			"syncStar-currentstar": currentStar,
 			"syncFav-currentValues": currentSyncFav,
 			"syncLevel-currentImage": currentSyncLevel,
-			"syncRole-currentImage": "",
 			"syncRoleEX-currentImage": currentSyncRoleEX,
 			"syncImages-currentImage": currentSyncImage,
 			"syncGrid-currentImage": currentSyncGrid
@@ -148,7 +149,6 @@ function getImagesDataFromLocalStorage(pair) {
 		"syncStar-currentstar": pair.syncPairRarity,
 		"syncFav-currentValues": DEFAULT_FAVS_VALUES,
 		"syncLevel-currentImage": 0,
-		"syncRole-currentImage": "",
 		"syncRoleEX-currentImage": 0,
 		"syncImages-currentImage": 0,
 		"syncGrid-currentImage": 0
@@ -202,7 +202,6 @@ function generateImagesPairHTML(pair, imagesData) {
 		</div>
 
 		<div class="syncRoles">
-			<div class="syncRole">${genImages([SYNCROLEIMGS[pair.syncPairRole.toLowerCase()][0]], 0)}</div>
 			<div class="syncRoleEX" data-currentImage="${imagesData["syncRoleEX-currentImage"]}">${genImages(SYNCROLEIMGS[pair.syncPairRoleEX.toLowerCase()], imagesData["syncRoleEX-currentImage"])}</div>
 		</div>
 
@@ -682,8 +681,22 @@ function exportSelection() {
 	if(pairs.length == 0 && localStorage.getItem("syncPairsTrackerBackup") !== null) {
 		document.getElementById("exportImportZone").value = localStorage.getItem("syncPairsTrackerBackup");
 	} else {
-		localStorage.setItem("syncPairsTrackerBackup", JSON.stringify(exported));
-		document.getElementById("exportImportZone").value = JSON.stringify(exported);
+		let exportedString = JSON.stringify(exported);
+
+		localStorage.setItem("syncPairsTrackerBackup", exportedString);
+		document.getElementById("exportImportZone").value = exportedString;
+
+		navigator.clipboard.writeText(exportedString).then(() => {
+			const exportLog = document.getElementById("exportImportLog");
+
+			exportLog.innerHTML = "Copied in clipboard!";
+
+			setTimeout(() => { exportLog.innerHTML = ""; }, 1000);
+
+		}).catch(err => {
+			console.error(err);
+		});
+		document.getElementById("exportImportZone").select()
 	}
 
 }
@@ -702,90 +715,97 @@ function importSelection() {
 		} else {
 			imported = JSON.parse(importedTextAreaValue);
 		}
+	} catch(e) { console.log(e); return; }
 
-		var isOldFormat = false;
-		if(importedTextAreaValue.indexOf("a") > -1 || importedTextAreaValue.indexOf("i") > -1 || 
-			 importedTextAreaValue.indexOf("u") > -1 || importedTextAreaValue.indexOf("e") > -1 || 
-			 importedTextAreaValue.indexOf("o") > -1) {
-			isOldFormat = true;
-		}
 
-		Array.from(document.getElementsByClassName("syncPair")).forEach(function(s) {
-			var key = s.querySelector(".syncInfos .infoDexNum").innerHTML + "|" + s.querySelector(".syncInfos .infoPokemonNum").innerHTML;
+	let invalidKeys = [];
 
-			if(isOldFormat) {
-				var key = s.querySelector(".syncInfos .infoTrainerName").innerHTML + "|" + s.querySelector(".syncInfos .infoPokemonNum").innerHTML;
-			}
+	Array.from(document.getElementsByClassName("syncPair")).forEach(function(s) {
+		let trainerNum = s.querySelector(".syncInfos .infoDexNum").textContent;
+		let trainerName = s.querySelector(".syncInfos .infoTrainerName").textContent;
+		let pokemonNum = s.querySelector(".syncInfos .infoPokemonNum").textContent;
+		let pokemonName = s.querySelector(".syncInfos .infoPokemonName").textContent;
 
-			unselect(s);
+		let key = `${trainerNum}|${pokemonNum}`;
 
-			if(key in imported) {
-				var currentSyncData = imported[key].split("|");
-				var importedSyncLevel = currentSyncData[0];
-				var importedSyncImage = currentSyncData[1];
-				var importedSyncStar = currentSyncData[2];
-				var importedSyncFav = convertFav(parseInt(currentSyncData[3], 16).toString(2).padStart(12, "0"));
-				var importedSyncRoleEX = currentSyncData[4];
-				var importedSyncGrid = currentSyncData[5];
+		unselect(s);
 
-				if(isNaN(importedSyncLevel)) { importedSyncLevel = "0" }
-				if(isNaN(importedSyncImage)) { importedSyncImage = "0" }
-				if(isNaN(importedSyncStar)) { importedSyncStar = "0" }
-				if("" == importedSyncFav) { importedSyncFav = DEFAULT_FAVS_VALUES }
-				if(isNaN(importedSyncRoleEX)) { importedSyncRoleEX = "0" }
-				if(isNaN(importedSyncGrid)) { importedSyncGrid = "0" }
+		if(key in imported) {
+			try {
+				const [rawLevel, rawImage, rawStar, rawFav, rawRoleEX, rawGrid] = imported[key].split("|");
 
-				var syncLevelDIV = s.querySelector(".syncLevel");
-				var syncImagesDIV = s.querySelector(".syncImages");
-				var syncStarDIV = s.querySelector(".syncStar");
-				var syncFavDIV = s.querySelector(".syncFav");
-				var syncRoleEXDIV = s.querySelector(".syncRoleEX");
-				var syncGridDIV = s.querySelector(".syncGrid");
-
-				syncLevelDIV.dataset.currentimage = parseInt(importedSyncLevel);
-				syncLevelDIV.dataset.currentlevel = MAPPINGLEVELS[parseInt(importedSyncLevel)];
-				syncLevelDIV.dataset.superawakening = (parseInt(importedSyncLevel) >= 5);
-				syncImagesDIV.dataset.currentimage = parseInt(importedSyncImage);
-				syncStarDIV.dataset.currentimage = parseInt(importedSyncStar);
-				syncFavDIV.dataset.currentvalues = importedSyncFav;
-				syncRoleEXDIV.dataset.currentimage = parseInt(importedSyncRoleEX);
-				syncGridDIV.dataset.currentimage = parseInt(importedSyncGrid);
-
-				var currentStar;
-				var basestar = parseInt(s.querySelector(".infoSyncPairRarity").textContent);
-				if(! EGGMONMODE) {
-					if(s.querySelector(".infoTrainerName").textContent == "Player") {
-						currentStar = Math.floor(importedSyncImage/2) + parseInt(basestar);
-					} else {
-						currentStar = parseInt(basestar) + parseInt(importedSyncImage);
-					}
-				} else { currentStar = parseInt(basestar) + parseInt(importedSyncStar); }
-				syncStarDIV.dataset.currentstar = currentStar;
-
-				Array.from(syncLevelDIV.children).forEach(c => c.classList.remove("currentImage"))
-				Array.from(syncImagesDIV.children).forEach(c => c.classList.remove("currentImage"))
-				Array.from(syncStarDIV.children).forEach(c => c.classList.remove("currentImage"))
-				Array.from(syncGridDIV.children).forEach(c => c.classList.remove("currentImage"))
-
-				syncLevelDIV.children[importedSyncLevel].classList.add("currentImage");
-				syncImagesDIV.children[importedSyncImage].classList.add("currentImage");
-				syncStarDIV.children[importedSyncStar].classList.add("currentImage");
-				syncGridDIV.children[importedSyncGrid].classList.add("currentImage");
-
-				var syncRoleEXDIVchildren = Array.from(syncRoleEXDIV.children);
-				if(syncRoleEXDIVchildren.length > 0) {
-					syncRoleEXDIVchildren.forEach(c => c.classList.remove("currentImage"));
-					syncRoleEXDIV.children[importedSyncRoleEX].classList.add("currentImage");
+				if([rawLevel, rawImage, rawStar, rawRoleEX, rawGrid].some(isNaN)) {
+					throw new Error(key);
 				}
 
-				chooseImages(syncFavDIV, importedSyncFav);
+				const importedSync = {
+					level:  parseInt(rawLevel),
+					image:  parseInt(rawImage),
+					star:   parseInt(rawStar),
+					fav:    convertFav(parseInt(rawFav, 16).toString(2).padStart(12, "0")) || DEFAULT_FAVS_VALUES,
+					roleEX: parseInt(rawRoleEX),
+					grid:   parseInt(rawGrid),
+				};
 
+				const divs = {
+					level:  s.querySelector(".syncLevel"),
+					images: s.querySelector(".syncImages"),
+					star:   s.querySelector(".syncStar"),
+					fav:    s.querySelector(".syncFav"),
+					roleEX: s.querySelector(".syncRoleEX"),
+					grid:   s.querySelector(".syncGrid"),
+				};
+
+				Object.assign(divs.level.dataset, {
+					currentimage:    importedSync.level,
+					currentlevel:    MAPPINGLEVELS[importedSync.level],
+					superawakening:  importedSync.level >= 5,
+				});
+				divs.images.dataset.currentimage = importedSync.image;
+				divs.star.dataset.currentimage   = importedSync.star;
+				divs.fav.dataset.currentvalues   = importedSync.fav;
+				divs.roleEX.dataset.currentimage = importedSync.roleEX;
+				divs.grid.dataset.currentimage   = importedSync.grid;
+
+				const basestar = parseInt(s.querySelector(".infoSyncPairRarity").textContent);
+				let currentStar;
+				if(!EGGMONMODE) {
+					const isPlayer = s.querySelector(".infoTrainerName").textContent === "Player";
+					currentStar = basestar + (isPlayer ? Math.floor(importedSync.image / 2) : importedSync.image);
+				} else {
+					currentStar = basestar + importedSync.star;
+				}
+				divs.star.dataset.currentstar = currentStar;
+
+				function setCurrentImage(div, index) {
+					Array.from(div.children).forEach(c => c.classList.remove("currentImage"));
+					div.children[index].classList.add("currentImage");
+				};
+
+				setCurrentImage(divs.level,  importedSync.level);
+				setCurrentImage(divs.images, importedSync.image);
+				setCurrentImage(divs.star,   importedSync.star);
+				setCurrentImage(divs.grid,   importedSync.grid);
+
+				const roleEXChildren = Array.from(divs.roleEX.children);
+				if(roleEXChildren.length > 0) {
+					roleEXChildren.forEach(c => c.classList.remove("currentImage"));
+					divs.roleEX.children[importedSync.roleEX].classList.add("currentImage");
+				}
+
+				chooseImages(divs.fav, importedSync.fav);
 				select(s);
-			}
-		});
-		countSelection();
 
-	} catch(e) { console.log(e); return; }
+			} catch(e) {
+				invalidKeys.push(`<li>${key} (${trainerName} & ${pokemonName.trim()})</li>`)
+			}
+		}
+	})
+
+	const logMessage = invalidKeys.length > 0 ? `Import completed with ${invalidKeys.length} errors:` : "Import completed with no errors!"
+	document.getElementById("exportImportLog").innerHTML = logMessage + `<ul>${invalidKeys.join("")}</ul>`;
+
+	countSelection();
 }
 
 
@@ -1017,7 +1037,6 @@ const CSS_RULES = {
 	pairsCounterPercentageVisible: `.pairsCounterPercentage { display: none; }`,
 	syncInfosVisible: `.syncPair:hover > .syncInfos { display: none !important; }`,
 	syncFavsVisible: `.syncFav { display: none !important; }`,
-	syncRoleVisible: `.syncRole { display: none !important; }`,
 	syncRoleEXVisible: `.syncRoleEX { display: none !important; }`,
 	syncGridVisible: `.syncGrid { display: none !important; }`,
 	fullWidthVisible: `
@@ -1045,7 +1064,7 @@ function setVisibility(choices) {
 }
 
 function loadVisibilityFromLocalStorage() {
-	const defaultOptions = ["allVisible", "syncRoleVisible", "syncInfosVisible"];
+	const defaultOptions = ["allVisible", "syncFavsVisible", "syncInfosVisible"];
 	const options = localStorage.getItem("visibilityOptions")
 		? JSON.parse(localStorage.getItem("visibilityOptions"))
 		: defaultOptions;
@@ -1120,15 +1139,19 @@ function updateNews() {
 input format : "search1,,search2,,search3"
 for each syncpair outerHTML, search all filters */
 function search(input) {
-	const rawFilters = input.split(",,").map(s => s.trim()).filter(Boolean);
-
-	const tokens = rawFilters.map(f => {
-		const neg = f.startsWith("!");
-		const val = (neg ? f.slice(1) : f).trim().toLowerCase();
-		return val ? { neg, val } : null;
+	const tokens = input.map(f => {
+		const val = f.val.trim().toLowerCase();
+		return val ? { category: f.category, neg: f.neg, val } : null;
 	}).filter(Boolean);
 
 	const hasTokens = tokens.length > 0;
+
+	const byCategory = new Map();
+	tokens.forEach(t => {
+		if(!byCategory.has(t.category)) byCategory.set(t.category, []);
+		byCategory.get(t.category).push(t);
+	});
+	const categorizedTokens = Array.from(byCategory.values());
 
 	Array.from(document.getElementsByClassName("syncPair")).forEach(syncPair => {
 		syncPair.classList.remove("found", "notFound");
@@ -1137,9 +1160,14 @@ function search(input) {
 
 		if(!hasTokens) return;
 
-		const matches = tokens.map(t => t.neg ? !text.includes(t.val) : text.includes(t.val));
+		/* within a category, filters are combined following the global AND/OR mode */
+		const categoryMatches = categorizedTokens.map(catTokens => {
+			const results = catTokens.map(t => t.neg ? !text.includes(t.val) : text.includes(t.val));
+			return FILTER_MODE === "&" ? results.every(Boolean) : results.some(Boolean);
+		});
 
-		const overallMatch = FILTER_MODE === "&" ? matches.every(Boolean) : matches.some(Boolean);
+		/* categories are always combined together with AND */
+		const overallMatch = categoryMatches.every(Boolean);
 
 		if(overallMatch) syncPair.classList.add("found");
 		else syncPair.classList.add("notFound");
@@ -1149,20 +1177,40 @@ function search(input) {
 }
 
 
+function getFilterCategory(f) {
+	const group = f.closest(".buttonGroup");
+	if(group) {
+		const title = group.querySelector(".buttonGroupTitle");
+		if(title) return title.textContent.trim();
+	}
+
+	const tab = f.closest(".tabContent");
+	if(tab) return tab.id;
+
+	return "misc";
+}
+
 
 /* get the string of all selectedFilter btn and search them
 also show all filters within a span on the right place */
 function searchFilters() {
 	var filters = [];
-	var filtersSPAN = [];
+	var filterGroups = new Map();
+
+	const pushToGroup = (category, spanHTML) => {
+		if(!filterGroups.has(category)) filterGroups.set(category, []);
+		filterGroups.get(category).push(spanHTML);
+	};
 
 	Array.from(document.getElementsByClassName("selectedFilter")).forEach(function(f) {
+		const category = getFilterCategory(f);
+
 		if(f.classList.contains("filterToHide")) {
-			filters.push("!" + f.value);
-			filtersSPAN.push(`<span class="filterHidden">${f.innerHTML}</span>`);
+			filters.push({ category, neg: true, val: f.value });
+			pushToGroup(category, `<span class="filterHidden">${f.innerHTML}</span>`);
 		} else {
-			filters.push(f.value);
-			filtersSPAN.push(`<span>${f.innerHTML}</span>`);
+			filters.push({ category, neg: false, val: f.value });
+			pushToGroup(category, `<span>${f.innerHTML}</span>`);
 		}
 
 	});
@@ -1175,14 +1223,22 @@ function searchFilters() {
 			.filter(Boolean);
 
 		toSearch.forEach(el => {
-			filters.push('Name">' + el);
-			filtersSPAN.push(`<span>${el}</span>`);
+			filters.push({ category: "__searchBox__", neg: false, val: 'Name">' + el });
+			pushToGroup("__searchBox__", `<span>${el}</span>`);
 		});
 	}
 
-	document.getElementById("filtersUsed").innerHTML = filtersSPAN.join(` ${FILTER_MODE} `);
+	const groupsArr = Array.from(filterGroups.values());
+	const hasMultipleCategories = groupsArr.length > 1;
 
-	search(filters.join(",,"));
+	const groupsHTML = groupsArr.map(spans => {
+		const joined = spans.join(` ${FILTER_MODE} `);
+		return (hasMultipleCategories && spans.length > 1) ? `(${joined})` : joined;
+	});
+
+	document.getElementById("filtersUsed").innerHTML = groupsHTML.join(" & ");
+
+	search(filters);
 
 	const removeBtn = document.getElementById("removeFilters");
 	const mobileMenu = document.getElementById("mobileMenuFilters");
@@ -1202,11 +1258,11 @@ function searchFilters() {
 function filterMode() {
 	if(FILTER_MODE == "&") {
 		FILTER_MODE = "|";
-		document.getElementById("filterMode").innerHTML = `Search : OR<span class="tooltiptext">Search has to match at least one filter</span>`;
+		document.getElementById("filterMode").innerHTML = `Search : OR<span class="tooltiptext">Match at least one selected filter within a category</span>`;
 	}
 	else if(FILTER_MODE == "|") {
 		FILTER_MODE = "&";
-		document.getElementById("filterMode").innerHTML = `Search : AND<span class="tooltiptext">Search has to match all filters</span>`;
+		document.getElementById("filterMode").innerHTML = `Search : AND<span class="tooltiptext">Match all selected filters within a category</span>`;
 	}
 
 	searchFiltersORdateInterval();
@@ -1348,9 +1404,10 @@ function lockMode() {
 	localStorage.setItem("lockMode", isDisabled);
 
 	document.getElementById("selectionBtns").classList.remove("btnBlue");
+	document.getElementById("selectionOptions").classList.add("hide");
+
 	document.getElementById("increaseBtns").classList.remove("btnBlue");
 	document.getElementById("increaseOptions").classList.add("hide");
-	document.getElementById("selectionOptions").classList.add("hide");
 }
 
 function viewMode() {
@@ -1360,37 +1417,47 @@ function viewMode() {
 	localStorage.setItem("viewMode", isDisabled);
 
 	document.getElementById("selectionBtns").classList.remove("btnBlue");
-	document.getElementById("increaseBtns").classList.remove("btnBlue");
-	document.getElementById("exportImportBtns").classList.remove("btnBlue");
-	document.getElementById("increaseOptions").classList.add("hide");
 	document.getElementById("selectionOptions").classList.add("hide");
+
+	document.getElementById("increaseBtns").classList.remove("btnBlue");
+	document.getElementById("increaseOptions").classList.add("hide");
+
+	document.getElementById("exportImportBtns").classList.remove("btnBlue");
 	document.getElementById("exportImportDiv").classList.add("hide");
 }
 
 
-function exportImportOptions() {
-	document.getElementById("exportImportBtns").classList.toggle("btnBlue");
-	document.getElementById("exportImportDiv").classList.toggle("hide");
+const panels = {
+	selection:    { btn: "selectionBtns",    content: "selectionOptions" },
+	increase:     { btn: "increaseBtns",     content: "increaseOptions" },
+	visibility:   { btn: "visibilityBtns",   content: "visibilityOptions" },
+	exportImport: { btn: "exportImportBtns", content: "exportImportDiv" },
+	sorting:      { btn: "showSorting",      content: "sorting", visibleClass: "sortingVisible" },
+};
 
-	document.getElementById("selectionBtns").classList.remove("btnBlue");
-	document.getElementById("increaseBtns").classList.remove("btnBlue");
-	document.getElementById("visibilityBtns").classList.remove("btnBlue");
-	document.getElementById("increaseOptions").classList.add("hide");
-	document.getElementById("selectionOptions").classList.add("hide");
-	document.getElementById("visibilityOptions").classList.add("hide");
-}
+function togglePanel(name) {
+	const active = panels[name];
 
+	Object.entries(panels).forEach(([key, panel]) => {
+		const btnEl = document.getElementById(panel.btn);
+		const contentEl = document.getElementById(panel.content);
 
-function showSorting() {
-	document.getElementById("showSorting").classList.toggle("btnBlue");
-	document.getElementById("sorting").classList.toggle("sortingVisible");
-
-	document.getElementById("selectionBtns").classList.remove("btnBlue");
-	document.getElementById("increaseBtns").classList.remove("btnBlue");
-	document.getElementById("visibilityBtns").classList.remove("btnBlue");
-	document.getElementById("increaseOptions").classList.add("hide");
-	document.getElementById("selectionOptions").classList.add("hide");
-	document.getElementById("visibilityOptions").classList.add("hide");
+		if (key === name) {
+			btnEl.classList.toggle("btnBlue");
+			if (panel.visibleClass) {
+				contentEl.classList.toggle(panel.visibleClass);
+			} else {
+				contentEl.classList.toggle("hide");
+			}
+		} else {
+			btnEl.classList.remove("btnBlue");
+			if (panel.visibleClass) {
+				contentEl.classList.remove(panel.visibleClass);
+			} else {
+				contentEl.classList.add("hide");
+			}
+		}
+	});
 }
 
 
@@ -1499,38 +1566,6 @@ function addEventBaseImages() {
 	}));
 }
 
-function selectionBtns() {
-	document.getElementById("selectionBtns").classList.toggle("btnBlue");
-	document.getElementById("selectionOptions").classList.toggle("hide");
-
-	document.getElementById("exportImportBtns").classList.remove("btnBlue");
-	document.getElementById("exportImportDiv").classList.add("hide");
-
-	document.getElementById("showSorting").classList.remove("btnBlue");
-	document.getElementById("sorting").classList.remove("sortingVisible");
-}
-
-function increaseOptions() {
-	document.getElementById("increaseBtns").classList.toggle("btnBlue");
-	document.getElementById("increaseOptions").classList.toggle("hide");
-
-	document.getElementById("exportImportBtns").classList.remove("btnBlue");
-	document.getElementById("exportImportDiv").classList.add("hide");
-
-	document.getElementById("showSorting").classList.remove("btnBlue");
-	document.getElementById("sorting").classList.remove("sortingVisible");
-}
-
-function visibilityOptions() {
-	document.getElementById("visibilityBtns").classList.toggle("btnBlue");
-	document.getElementById("visibilityOptions").classList.toggle("hide");
-
-	document.getElementById("exportImportBtns").classList.remove("btnBlue");
-	document.getElementById("exportImportDiv").classList.add("hide");
-
-	document.getElementById("showSorting").classList.remove("btnBlue");
-	document.getElementById("sorting").classList.remove("sortingVisible");
-}
 
 
 /* Egg Mode */
@@ -1552,13 +1587,13 @@ document.getElementById("btnItems").addEventListener("click", showCandy);
 document.getElementById("previousNews").addEventListener("click", function() { CURRENT_NEW++; updateNews(); });
 document.getElementById("nextNews").addEventListener("click", function() { CURRENT_NEW--; updateNews(); });
 
-document.getElementById("selectionBtns").addEventListener("click", selectionBtns);
+document.getElementById("selectionBtns").addEventListener("click", () => togglePanel("selection"));
 
 document.getElementById("fullSelection").addEventListener("click", fullSelection);
 document.getElementById("resetSelection").addEventListener("click", resetSelection)
 document.getElementById("invertSelection").addEventListener("click", invertSelection);
 
-document.getElementById("increaseBtns").addEventListener("click", increaseOptions);
+document.getElementById("increaseBtns").addEventListener("click", () => togglePanel("increase"));
 
 document.getElementById("increaseSyncStar").addEventListener("click", increaseSyncStar);
 document.getElementById("increaseSyncLevel").addEventListener("click", increaseSyncLevel);
@@ -1582,7 +1617,7 @@ document.getElementById("resetEXRole").addEventListener("click", resetEXRole);
 Array.from(document.getElementById("selectionHearts2").getElementsByClassName("btn")).forEach(b => 
 	b.addEventListener("click", function() { selectHeart(this.value); }))
 
-document.getElementById("visibilityBtns").addEventListener("click", visibilityOptions);
+document.getElementById("visibilityBtns").addEventListener("click", () => togglePanel("visibility"));
 
 document.getElementById("allVisible").addEventListener("click", function() { elementVisible(this.id); });
 document.getElementById("selectedVisible").addEventListener("click", function() { elementVisible(this.id); });
@@ -1593,12 +1628,11 @@ document.getElementById("datamineVisible").addEventListener("click", function() 
 document.getElementById("pairsCounterPercentageVisible").addEventListener("click", function() { elementVisible(this.id); });
 document.getElementById("syncFavsVisible").addEventListener("click", function() { elementVisible(this.id); });
 document.getElementById("syncInfosVisible").addEventListener("click", function() { elementVisible(this.id); });
-document.getElementById("syncRoleVisible").addEventListener("click", function() { elementVisible(this.id); });
 document.getElementById("syncRoleEXVisible").addEventListener("click", function() { elementVisible(this.id); });
 document.getElementById("syncGridVisible").addEventListener("click", function() { elementVisible(this.id); });
 document.getElementById("fullWidthVisible").addEventListener("click", function() { elementVisible(this.id); });
 
-document.getElementById("exportImportBtns").addEventListener("click", exportImportOptions);
+document.getElementById("exportImportBtns").addEventListener("click", () => togglePanel("exportImport"));
 
 document.getElementById("exportSelection").addEventListener("click", exportSelection);
 
@@ -1610,7 +1644,7 @@ document.getElementById("takeScreenshot2").addEventListener("click", function() 
 document.getElementById("lockMode").addEventListener("click", lockMode);
 document.getElementById("viewMode").addEventListener("click", viewMode);
 
-document.getElementById("showSorting").addEventListener("click", showSorting);
+document.getElementById("showSorting").addEventListener("click", () => togglePanel("sorting"));
 
 document.getElementById("filterMode").addEventListener("click", filterMode);
 

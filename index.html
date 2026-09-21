@@ -107,7 +107,6 @@
 							<div class="checkboxOption"><input type="checkbox"id="pairsCounterPercentageVisible"><label for="pairsCounterPercentageVisible">Hide percentage in counter</label></div>
 							<div class="checkboxOption"><input type="checkbox"id="syncInfosVisible"><label for="syncInfosVisible">Hide informations tooltip</label></div>
 							<div class="checkboxOption"><input type="checkbox"id="syncFavsVisible"><label for="syncFavsVisible">Hide Heart icons</label></div>
-							<div class="checkboxOption"><input type="checkbox"id="syncRoleVisible"><label for="syncRoleVisible">Hide Role icons</label></div>
 							<div class="checkboxOption"><input type="checkbox"id="syncRoleEXVisible"><label for="syncRoleEXVisible">Hide EX Role icons</label></div>
 							<div class="checkboxOption"><input type="checkbox"id="syncGridVisible"><label for="syncGridVisible">Hide Energy cap icons</label></div>
 							<div class="checkboxOption"><input type="checkbox"id="fullWidthVisible"><label for="fullWidthVisible">Full width of the window</label></div>
@@ -130,6 +129,7 @@
 							<button type="button" class="btn" id="importSelection">Import / Load</button>
 						</div>
 						<textarea spellcheck="false" id="exportImportZone" placeholder="Paste a code to import or leave this empty to load the saved backup."></textarea>
+						<div id="exportImportLog"></div>
 					</div>
 
 					<div id="sorting">
@@ -165,7 +165,7 @@
 
 					<button type="button" class="btn" id="lockMode">&nbsp;</button>
 					<button type="button" class="btn" id="viewMode">&nbsp;</button>
-					<button type="button" class="btn" id="filterMode">Search : AND<span class="tooltiptext">Needs to match all filters</span></button>
+					<button type="button" class="btn" id="filterMode">Search : OR<span class="tooltiptext">Match at least one selected filter within a category</span></button>
 					<button type="button" class="btn" id="removeFilters"><i class="bi bi-x-square"></i> Filters</button>
 				</div>
 
@@ -238,8 +238,8 @@
 
 					<div id="dateBtns" class="buttonGroup groupClose">
 						<div class="buttonGroupTitle">Release Date<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<input type="date" id="date1" min="2019-08-29" max="2025-12-31">
-						<input type="date" id="date2" min="2019-08-29" max="2025-12-31">
+						<input type="date" id="date1" min="2019-08-29" max="2026-12-31">
+						<input type="date" id="date2" min="2019-08-29" max="2026-12-31">
 						<input type="button" class="btn" id="btnDate" value="Filter">
 					</div>
 
@@ -359,6 +359,7 @@
 						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Galar'>Galar</button>
 						<button type="button" class="btn filterRegion" value='Hisui'>Hisui</button>
 						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Paldea'>Paldea</button>
+						<button type="button" class="btn filterRegion" value='Lumiose City'>Kalos (ZA)</button>
 						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Pasio'>Pasio</button>
 					</div>
 
@@ -366,7 +367,7 @@
 						<div class="buttonGroupTitle">Acquisition<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 						<button type="button" class="btn" value='Spotlight Scout / General Pool'><img src="images/icon_genpool.png">General Pool</button>
 						<button type="button" class="btn" value='Poké Fair Scout'><img src="images/icon_pokefair.png">Poké Fair</button>
-						<button type="button" class="btn smallerText" value='Master Fair Scout'><img src="images/icon_master.png">Master Fair</button>
+						<button type="button" class="btn smallerText" value='>Master Fair Scout'><img src="images/icon_master.png">Master Fair</button>
 						<button type="button" class="btn" value='Seasonal Scout'><img src="images/icon_seasonal.png">Seasonal</button>
 						<button type="button" class="btn smallerText" value='Special Costume Scout'>Special Costume</button>
 						<button type="button" class="btn" value='Variety Scout'>Variety</button>
@@ -574,12 +575,13 @@
 							<button type="button" class="btn" value='theme_Alola Adventurer'>Alola Adventurer</button>
 							<button type="button" class="btn" value='theme_Galar Adventurer'>Galar Adventurer</button>
 							<button type="button" class="btn" value='theme_Hisui Adventurer'>Hisui Adventurer</button>
+							<button type="button" class="btn" value='theme_Pasio Academy'>Pasio Academy</button>
 						</div>
 					</div>
 				</div>
 
-				<p id="credits">Made by <a href="https://www.reddit.com/user/Xtraterrestre/" target="_blank">u/Xtraterrestre</a>
-					<br>Credit to <a href="https://www.reddit.com/user/Sages/" target="_blank">u/Sages</a> for the Sync Pairs <a href="./icons" target="_blank">icons</a><br>and suggestions for improving the tool</p>
+				<p id="credits">For any feedback, contact <a href="https://www.reddit.com/user/Xtraterrestre/" target="_blank">u/Xtraterrestre <i class="bi bi-box-arrow-up-right"></i></a>
+					<br><br><a href="./icons" target="_blank">Sync Pairs icons <i class="bi bi-box-arrow-up-right"></i></a></p>
 
 				<div id="btnDarkMode" title="Darkmode"></div>
 			</div>

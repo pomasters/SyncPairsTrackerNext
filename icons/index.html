@@ -7,6 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="Index of Pokémon Masters EX icons">
 	<link rel="icon" type="image/png" href="../favicon.ico">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.min.css">
 	<style>
 		body {
 			background-image: url('../images/bg.png');
@@ -21,6 +22,8 @@
 			position: sticky;
 			padding: 0 10px;
 			top: 0;
+			display: flex;
+			flex-wrap: wrap;
 		}
 		#searchBar {
 			width: 100%;
@@ -31,27 +34,48 @@
 			outline: none;
 			border-bottom: 2px solid #64a4b7;
 		}
-		#quicksearch {
+		#quicksearch, #iconsversion {
 			display: flex;
 			flex-wrap: wrap;
+			align-items: center;
 			margin-top: 4px;
 			gap: 5px;
+			background-color: #f0f8ffd6;
+			border-radius: 5px;
+		}
+		#iconsversion {
+			margin-left: auto;
+		}
+		#iconsversion p {
+			margin: 0px;
 		}
 
-		.quickbtn {
+		.quickbtn, .optbtn {
 			border: 2px solid #64a4b7;
 			background-color: #ffffff;
 			color: #64a4b7;
 			outline: none;
 			border-radius: 5px;
+			padding: 4px;
+			font-size: 14px;
+			line-height: 14px;
 		}
-		.quickbtn:hover {
+		.optbtn {
+			border: 2px solid #eb7474;
+			color: #eb7474;
+			text-decoration: none;
+		}
+
+		.quickbtn:hover, .optbtn:hover {
 			background-color: #64a4b7;
 			color: white;
 			cursor: pointer;
 		}
+		.optbtn:hover {
+			background-color: #eb7474;
+		}
 
-		.quickbtn:active {
+		.quickbtn:active, .optbtn:active {
 			scale: 0.9;
 		}
 
@@ -90,24 +114,29 @@
 
 <body>
 	<div id="controls">
-		<input type="text" id="searchBar" placeholder='Search : trainer / Pokémon / type / role / region / basestar...3star...EXstar / yyyy-mm-dd / acquisition    |    fire tech = fireANDtech / fire,tech = fireORtech / -fire = NOTfire'>
+		<input type="search" id="searchBar" placeholder='Search : trainer / Pokémon / type / role / region / basestar...3star...EXstar / yyyy-mm-dd / acquisition    |    fire tech = fireANDtech / fire,tech = fireORtech / -fire = NOTfire'>
 
 		<div id="quicksearch">
-			<button class="quickbtn bi bi-x" value="clearsearch">❌</button>
+			<button class="quickbtn" value="clearsearch">❌</button>
 			<button class="quickbtn" value="basestar">Default star</button>
 			<button class="quickbtn" value="exstar">6★</button>
 			<button class="quickbtn" value="-player">No MC</button>
-			<button class="quickbtn" value="masterfair">Master Fair</button>
-			<button class="quickbtn" value="pokefair">Poké Fair</button>
 			<button class="quickbtn" value="thismonth">This month</button>
+		</div>
+		<div id="iconsversion">
+			<a class="optbtn" target="_blank" href="./eggs">Eggs icons <i class="bi bi-box-arrow-up-right"></i></a> / Icons used in <a class="optbtn" target="_blank" href="https://pomasters.github.io/SyncPairsTracker/">Sync Pairs Tracker <i class="bi bi-box-arrow-up-right"></i></a> and <a class="optbtn" target="_blank" href="https://pomasters.github.io/Tierlist/">Tier List maker <i class="bi bi-box-arrow-up-right"></i></a>
+			/ Other version of the icons in <a class="optbtn" target="_blank" href="https://pomasters.github.io/ScoutSimulator/icons/">Scout Simulator <i class="bi bi-box-arrow-up-right"></i></a>
+			/ <a class="optbtn" target="_blank" href="sages/">Icons (Sages) <i class="bi bi-box-arrow-up-right"></i></a>
 		</div>
 	</div>
 
 	<div id="syncpairs"></div>
 
 	<script type="module">
-		import { SYNCPAIRS } from '../js/syncpairs.js';
-		import { EGGS } from '../js/eggs.js';
+		import MASTER from "../js/syncpairs.json" with { type: "json" };
+		import EGGS from "../js/eggs.json" with { type: "json" };
+
+		const { VERSION, SYNCPAIRS } = MASTER;
 
 		const typeOrder = ["Normal","Fire","Water","Electric","Grass","Ice","Fighting","Poison","Ground","Flying","Psychic","Bug","Rock","Ghost","Dragon","Dark","Steel","Fairy"];
 
@@ -140,7 +169,7 @@
 							data-basestar="${baseStar}"
 							data-releasedate="${entry.releaseDate}"
 							data-acquisition="${acquisition}">
-							<img src="${imgPath.replace("icons/", "")}" alt="${entry.trainerName} ${entry.pokemonName}">
+							<img src="${imgPath.replace("icons/", "")}" alt="${entry.trainerName} ${entry.pokemonName}" loading="lazy">
 						</div>`;
 				})
 			}
