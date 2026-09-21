@@ -20,6 +20,14 @@ const SORTIDTOSYNCPAIRINFO = {"sortByDexNumber": ".infoDexNum", "sortByPokemonNu
 const ROLECOMBIS = {"strike,":"N/A","strike,strike":"1111","strike,tech":"1221","strike,support":"1331","strike,sprint":"1441","strike,field":"1551","strike,multi":"6116","tech,":"N/A","tech,tech":"2222","tech,strike":"1221","tech,support":"2332","tech,sprint":"2442","tech,field":"2552","tech,multi":"6226","support,":"N/A","support,support":"3333","support,strike":"1331","support,tech":"2332","support,sprint":"3443","support,field":"3553","support,multi":"6336","sprint,":"N/A","sprint,sprint":"4444","sprint,strike":"1441","sprint,tech":"2442","sprint,support":"3443","sprint,field":"4554","sprint,multi":"6446","field,":"N/A","field,field":"5555","field,strike":"1551","field,tech":"2552","field,support":"3553","field,sprint":"4554","field,multi":"6556","multi,":"N/A","multi,multi":"6666","multi,strike":"6116","multi,tech":"6226","multi,support":"6336","multi,sprint":"6446","multi,field":"6556"}
 const MAPPINGLEVELS = [1,2,3,4,5,5,5,5,5,5]
 
+
+if("serviceWorker" in navigator) {
+	navigator.serviceWorker
+		.register(`sw.js?v=${encodeURIComponent(VERSION)}`)
+		.catch(console.error);
+}
+
+
 /*-----------------------------------------------------------------------------
 	GENERATE ALL HTML ELEMENTS ABOUT THE SYNCPAIRS
 -----------------------------------------------------------------------------*/
