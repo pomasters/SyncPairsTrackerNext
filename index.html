@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <!--f5e8d56a253d2dfc0e7113ca4a12d19904f90d1a0a83df102838fb7b55bc13fb-->
 
@@ -8,16 +8,21 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="Sync Pairs Tracker for Pokémon Masters EX">
-	<link rel="icon" type="image/png" href="favicon.ico">
-	<link rel="stylesheet" type="text/css" href="css/style.css">
-	<link rel="stylesheet" type="text/css" href="css/mobile.css">
-	<link rel="stylesheet" type="text/css" id="darkModeCss" href="css/darkmode.css" disabled>
-	<link rel="stylesheet" type="text/css" id="lockModeCss" href="css/lockmode.css" disabled>
-	<link rel="stylesheet" type="text/css" id="viewModeCss" href="css/viewmode.css" disabled>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.min.css">
-	<style type="text/css" id="visibilityMode"></style>
-	<script type="text/javascript">
-		if(localStorage.getItem("darkMode") !== null) { document.getElementById("darkModeCss").disabled = !(localStorage.getItem("darkMode") === "true"); }
+	<link rel="icon" href="favicon.ico">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/mobile.css">
+	<link rel="stylesheet" id="darkModeCss" href="css/darkmode.css" disabled>
+	<link rel="stylesheet" id="lockModeCss" href="css/lockmode.css" disabled>
+	<link rel="stylesheet" id="viewModeCss" href="css/viewmode.css" disabled>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+	<style id="visibilityStyle"></style>
+	<script>
+		{
+			["darkMode", "lockMode", "viewMode"].forEach(mode => {
+				if(localStorage.getItem(mode) !== null) document.getElementById(`${mode}Css`).disabled = localStorage.getItem(mode) !== "true";
+			});
+			document.documentElement.classList.toggle("fullWidth", (localStorage.getItem("visibilityOptions") || "").includes('"fullWidthVisible"'));
+		}
 	</script>
 </head>
 
@@ -57,28 +62,28 @@
 					</div>
 
 					<div class="hide" id="increaseOptions">
-						<div id="selectionHearts">
-							<div id="selectionHearts2">
-								<button type="button" class="btn" value='favoriteG'>&nbsp;<img src="images/favoriteG.png"></button>
-								<button type="button" class="btn" value='favoriteL'>&nbsp;<img src="images/favoriteL.png"></button>
-								<button type="button" class="btn" value='favoriteY'>&nbsp;<img src="images/favoriteY.png"></button>
-								<button type="button" class="btn" value='favoriteO'>&nbsp;<img src="images/favoriteO.png"></button>
-								<button type="button" class="btn" value='favoriteM'>&nbsp;<img src="images/favoriteM.png"></button>
-								<button type="button" class="btn" value='favoriteR'>&nbsp;<img src="images/favoriteR.png"></button>
-								<button type="button" class="btn" value='favoriteP'>&nbsp;<img src="images/favoriteP.png"></button>
-								<button type="button" class="btn" value='favoriteW'>&nbsp;<img src="images/favoriteW.png"></button>
-								<button type="button" class="btn" value='favoriteV'>&nbsp;<img src="images/favoriteV.png"></button>
-								<button type="button" class="btn" value='favoriteD'>&nbsp;<img src="images/favoriteD.png"></button>
-								<button type="button" class="btn" value='favoriteB'>&nbsp;<img src="images/favoriteB.png"></button>
-								<button type="button" class="btn" value='favoriteC'>&nbsp;<img src="images/favoriteC.png"></button>
+						<div id="heartOptions">
+							<div id="heartColors">
+								<button type="button" class="btn" value='favoriteG'><img src="images/favoriteG.png"></button>
+								<button type="button" class="btn" value='favoriteL'><img src="images/favoriteL.png"></button>
+								<button type="button" class="btn" value='favoriteY'><img src="images/favoriteY.png"></button>
+								<button type="button" class="btn" value='favoriteO'><img src="images/favoriteO.png"></button>
+								<button type="button" class="btn" value='favoriteM'><img src="images/favoriteM.png"></button>
+								<button type="button" class="btn" value='favoriteR'><img src="images/favoriteR.png"></button>
+								<button type="button" class="btn" value='favoriteP'><img src="images/favoriteP.png"></button>
+								<button type="button" class="btn" value='favoriteW'><img src="images/favoriteW.png"></button>
+								<button type="button" class="btn" value='favoriteV'><img src="images/favoriteV.png"></button>
+								<button type="button" class="btn" value='favoriteD'><img src="images/favoriteD.png"></button>
+								<button type="button" class="btn" value='favoriteB'><img src="images/favoriteB.png"></button>
+								<button type="button" class="btn" value='favoriteC'><img src="images/favoriteC.png"></button>
 							</div>
-							<div id="selectionHearts3">
+							<div id="heartShift">
 								<div><button type="button" class="btn" id="increaseFavorite">↑<img src="images/favoriteG.png"></button>
 									<button type="button" class="btn" id="decreaseFavorite">↓<img src="images/favoriteG.png"></button></div>
 								<button type="button" class="btn smallerText" id="resetFavorite">Default&nbsp;<img src="images/favorite1.png"></button>
 							</div>
 						</div>
-						<div class="increaseOptions2">
+						<div class="increaseRow">
 							<button type="button" class="btn" id="increaseSyncStar">↑ <img src="images/star.png"></button>
 							<button type="button" class="btn" id="decreaseSyncStar">↓ <img src="images/star.png"></button>
 							<button type="button" class="btn" id="increaseSyncLevel">↑ <img src="images/0.png"></button>
@@ -87,7 +92,7 @@
 							<button type="button" class="btn" id="decreaseSyncGrid">↓ <img src="images/icon_grid.png"></button>
 							<button type="button" class="btn" id="unlockEXRole"><img src="images/icon_role_ex.png">&nbsp;↔&nbsp;<img src="images/icon_role_ex_2.png"></button>
 						</div>
-						<div class="increaseOptions3">
+						<div class="resetRow">
 							<button type="button" class="btn" id="resetSyncStar">Default&nbsp;<img src="images/star0.png"></button>
 							<button type="button" class="btn" id="resetSyncLevel">Default&nbsp;<img src="images/1.png"></button>
 							<button type="button" class="btn" id="resetSyncGrid">Default&nbsp;<img src="images/icon_grid.png"></button>
@@ -104,12 +109,12 @@
 						</div>
 
 						<div id="visibilityCheck">
-							<div class="checkboxOption"><input type="checkbox"id="pairsCounterPercentageVisible"><label for="pairsCounterPercentageVisible">Hide percentage in counter</label></div>
-							<div class="checkboxOption"><input type="checkbox"id="syncInfosVisible"><label for="syncInfosVisible">Hide informations tooltip</label></div>
-							<div class="checkboxOption"><input type="checkbox"id="syncFavsVisible"><label for="syncFavsVisible">Hide Heart icons</label></div>
-							<div class="checkboxOption"><input type="checkbox"id="syncRoleEXVisible"><label for="syncRoleEXVisible">Hide EX Role icons</label></div>
-							<div class="checkboxOption"><input type="checkbox"id="syncGridVisible"><label for="syncGridVisible">Hide Energy cap icons</label></div>
-							<div class="checkboxOption"><input type="checkbox"id="fullWidthVisible"><label for="fullWidthVisible">Full width of the window</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="pairsCounterPercentageVisible"><label for="pairsCounterPercentageVisible">Hide percentage in counter</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="syncInfosVisible"><label for="syncInfosVisible">Hide informations tooltip</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="syncFavsVisible"><label for="syncFavsVisible">Hide Heart icons</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="syncRoleEXVisible"><label for="syncRoleEXVisible">Hide EX Role icons</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="syncGridVisible"><label for="syncGridVisible">Hide Energy cap icons</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="fullWidthVisible"><label for="fullWidthVisible">Full width of the window</label></div>
 						</div>
 					</div>
 
@@ -118,17 +123,19 @@
 					<button type="button" class="btn" id="showSorting">Sort by...<i class="extendedIcon bi bi-chevron-compact-down"></i></button>
 					<button type="button" class="btn bi bi-sort-down-alt" id="sortingOrder" data-asc="true"></button>
 
-					<button type="button" class="btn" id="takeScreenshot">Image <i class="bi bi-image"></i>
-						<i id="image_rotate" class="hide bi bi-arrow-clockwise"></i>
-						<i id="image_done" class="hide bi bi-check-circle"></i>
-					<button type="button" class="btn bi bi-file-earmark-arrow-down" id="takeScreenshot2"></button>
+					<button type="button" class="btn" id="takeScreenshot">Image&nbsp;<i class="bi bi-image"></i>
+						<i id="screenshotLoading" class="hide bi bi-arrow-clockwise"></i>
+						<i id="screenshotDone" class="hide bi bi-check-circle"></i>
+					</button>
+					<button type="button" class="btn bi bi-file-earmark-arrow-down" id="downloadScreenshot"></button>
 
 					<div id="exportImportDiv" class="hide">
 						<div id="exportImportOptions">
-							<button type="button" class="btn" id="exportSelection">Export / Save</button>
-							<button type="button" class="btn" id="importSelection">Import / Load</button>
+							<button type="button" class="btn" id="exportSelection">Export code</button>
+							<button type="button" class="btn" id="importSelection">Import code</button>
+							<button type="button" class="btn" id="exportSelectionAsText">Export as text</button>
 						</div>
-						<textarea spellcheck="false" id="exportImportZone" placeholder="Paste a code to import or leave this empty to load the saved backup."></textarea>
+						<textarea spellcheck="false" id="exportImportZone" placeholder='{"001|0025":"0|1|0|000|0|0"...'></textarea>
 						<div id="exportImportLog"></div>
 					</div>
 
@@ -150,23 +157,24 @@
 						<button type="button" class="btn" data-asc="true" id="sortByGrid">Energy Cap</button>
 						<button type="button" class="btn smallerText" data-asc="false" id="sortByEXRoleUnlock">EX Role Unlock</button>
 						<button type="button" class="btn smallerText" data-asc="true" id="sortByRoleCombi">Role Combination</button>
-						<button type="button" class="btn smallerText" data-asc="false" id="sortBySyncSuperawakening">Superawakening</button>
+						<button type="button" class="btn smallerText" data-asc="false" id="sortBySyncSuperawakening">Super&shy;awakening</button>
 						<div id="separatorsOptions">
-							<div class="checkboxOption"><input type="checkbox"id="showSeparator"><label for="showSeparator">Show separators</label></div>
-							<div class="checkboxOption hide" id="hideEmptySeparatorsParentDiv"><input type="checkbox"id="hideEmptySeparators"><label for="hideEmptySeparators">Hide when empty</label></div>
+							<div class="checkboxOption"><input type="checkbox" id="showSeparator"><label for="showSeparator">Show separators</label></div>
+							<div class="checkboxOption hide" id="hideEmptySeparatorsOption"><input type="checkbox" id="hideEmptySeparators"><label for="hideEmptySeparators">Hide when empty</label></div>
 						</div>
 						<div id="separateByDateOptions" class="hide">
 							<p>Separate by</p>
 							<div><input type="radio" id="separateByYear" name="separateByDate" checked><label for="separateByYear">years</label></div>
 							<div><input type="radio" id="separateByMonth" name="separateByDate"><label for="separateByMonth">months</label></div>
 							<div><input type="radio" id="separateByDay" name="separateByDate"><label for="separateByDay">days</label></div>
+							<div><input type="radio" id="separateByVersion" name="separateByDate"><label for="separateByVersion">versions</label></div>
 						</div>
 					</div>
 
-					<button type="button" class="btn" id="lockMode">&nbsp;</button>
-					<button type="button" class="btn" id="viewMode">&nbsp;</button>
-					<button type="button" class="btn" id="filterMode">Search : OR<span class="tooltiptext">Match at least one selected filter within a category</span></button>
-					<button type="button" class="btn" id="removeFilters"><i class="bi bi-x-square"></i> Filters</button>
+					<button type="button" class="btn" id="lockMode"></button>
+					<button type="button" class="btn" id="viewMode"></button>
+					<button type="button" class="btn" id="searchOperator">Search : OR<span class="tooltiptext">Match at least one selected filter within a category</span></button>
+					<button type="button" class="btn" id="removeFilters"><i class="bi bi-x-square"></i>&nbsp;Filters</button>
 				</div>
 
 				<div id="filters">
@@ -187,52 +195,52 @@
 						<label class="label" for="tab5"><img src="images/favorite1.png"></label>
 
 						<div id="tab1Content" class="tabContent group6inLine">
-							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="1"'>&nbsp;<img src="images/star1.png"></button>
-							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="2"'>&nbsp;<img src="images/star2.png"></button>
-							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="3"'>&nbsp;<img src="images/star3.png"></button>
-							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="4"'>&nbsp;<img src="images/star4.png"></button>
-							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="5"'>&nbsp;<img src="images/star5.png"></button>
-							<button type="button" class="btn syncUserBtnStar" value='EX.png" class="currentImage">'>&nbsp;<img src="images/star6ex.png"><span class="tooltiptext">EXed</span></button>
+							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="1"'><img src="images/star1.png"></button>
+							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="2"'><img src="images/star2.png"></button>
+							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="3"'><img src="images/star3.png"></button>
+							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="4"'><img src="images/star4.png"></button>
+							<button type="button" class="btn syncUserBtnStar" value='data-currentstar="5"'><img src="images/star5.png"></button>
+							<button type="button" class="btn syncUserBtnStar" value='EX.png" class="currentImage">'><img src="images/star6ex.png"><span class="tooltiptext">EXed</span></button>
 						</div>
 						<div id="tab2Content" class="tabContent group6inLine">
-							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="1"'>&nbsp;<img src="images/1.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="2"'>&nbsp;<img src="images/2.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="3"'>&nbsp;<img src="images/3.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="4"'>&nbsp;<img src="images/4.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="5"'>&nbsp;<img src="images/5.png"></button>
-							<button type="button" class="btn syncUserBtnStar" value='"syncRoleEX" data-currentimage="1"'>&nbsp;<img src="images/icon_role_ex.png"><span class="tooltiptext">EX Role unlocked</span></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="1"'><img src="images/1.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="2"'><img src="images/2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="3"'><img src="images/3.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="4"'><img src="images/4.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='data-currentlevel="5"'><img src="images/5.png"></button>
+							<button type="button" class="btn syncUserBtnStar" value='"syncRoleEX" data-currentimage="1"'><img src="images/icon_role_ex.png"><span class="tooltiptext tooltipWide">EX Role</span></button>
 						</div>
 						<div id="tab3Content" class="tabContent group6inLine">
-							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="5"'>&nbsp;<img src="images/1_2.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="6"'>&nbsp;<img src="images/2_2.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="7"'>&nbsp;<img src="images/3_2.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="8"'>&nbsp;<img src="images/4_2.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="9"'>&nbsp;<img src="images/5_2.png"></button>
-							<button type="button" class="btn syncUserBtnSyncLevel" value='data-superawakening="true"'>&nbsp;<img src="images/0_2.png"><span class="tooltiptext">Unlocked</span></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="5"'><img src="images/1_2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="6"'><img src="images/2_2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="7"'><img src="images/3_2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="8"'><img src="images/4_2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='"syncLevel" data-currentimage="9"'><img src="images/5_2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncLevel" value='data-superawakening="true"'><img src="images/0_2.png"><span class="tooltiptext tooltipWide">Unlocked</span></button>
 						</div>
 						<div id="tab4Content" class="tabContent group6inLine">
-							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="0"'>&nbsp;<img src="images/grid60.png"></button>
-							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="1"'>&nbsp;<img src="images/grid62.png"></button>
-							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="2"'>&nbsp;<img src="images/grid64.png"></button>
-							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="3"'>&nbsp;<img src="images/grid66.png"></button>
-							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="4"'>&nbsp;<img src="images/grid68.png"></button>
-							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="5"'>&nbsp;<img src="images/grid70_2.png"></button>
+							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="0"'><img src="images/grid60.png"></button>
+							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="1"'><img src="images/grid62.png"></button>
+							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="2"'><img src="images/grid64.png"></button>
+							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="3"'><img src="images/grid66.png"></button>
+							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="4"'><img src="images/grid68.png"></button>
+							<button type="button" class="btn syncUserBtnSyncGrid" value='class="syncGrid" data-currentimage="5"'><img src="images/grid70_2.png"></button>
 						</div>
-						<div id="tab5Content" class="tabContent group8inLine">
-							<button type="button" class="btn syncUserBtnFav" value='data-currentvalues="000000000000"'>&nbsp;<img src="images/favorite1.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteG.png" class="currentImage"'>&nbsp;<img src="images/favoriteG.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteL.png" class="currentImage"'>&nbsp;<img src="images/favoriteL.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteY.png" class="currentImage"'>&nbsp;<img src="images/favoriteY.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteO.png" class="currentImage"'>&nbsp;<img src="images/favoriteO.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteM.png" class="currentImage"'>&nbsp;<img src="images/favoriteM.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteR.png" class="currentImage"'>&nbsp;<img src="images/favoriteR.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteP.png" class="currentImage"'>&nbsp;<img src="images/favoriteP.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteW.png" class="currentImage"'>&nbsp;<img src="images/favoriteW.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteV.png" class="currentImage"'>&nbsp;<img src="images/favoriteV.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteD.png" class="currentImage"'>&nbsp;<img src="images/favoriteD.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteB.png" class="currentImage"'>&nbsp;<img src="images/favoriteB.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='favoriteC.png" class="currentImage"'>&nbsp;<img src="images/favoriteC.png"></button>
-							<button type="button" class="btn syncUserBtnFav" value='!data-currentvalues="000000000000"'>&nbsp;<img src="images/favorite2.png"><span class="tooltiptext">Any</span></button>
+						<div id="tab5Content" class="tabContent group7inLine">
+							<button type="button" class="btn syncUserBtnFav" value='data-currentvalues="000000000000"'><img src="images/favorite1.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteG.png" class="currentImage"'><img src="images/favoriteG.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteL.png" class="currentImage"'><img src="images/favoriteL.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteY.png" class="currentImage"'><img src="images/favoriteY.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteO.png" class="currentImage"'><img src="images/favoriteO.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteM.png" class="currentImage"'><img src="images/favoriteM.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteR.png" class="currentImage"'><img src="images/favoriteR.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteP.png" class="currentImage"'><img src="images/favoriteP.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteW.png" class="currentImage"'><img src="images/favoriteW.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteV.png" class="currentImage"'><img src="images/favoriteV.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteD.png" class="currentImage"'><img src="images/favoriteD.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteB.png" class="currentImage"'><img src="images/favoriteB.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='favoriteC.png" class="currentImage"'><img src="images/favoriteC.png"></button>
+							<button type="button" class="btn syncUserBtnFav" value='!data-currentvalues="000000000000"'><img src="images/favorite2.png"><span class="tooltiptext">Any</span></button>
 						</div>
 					</div>
 
@@ -245,205 +253,278 @@
 
 					<div class="buttonGroup group6inLine">
 						<div class="buttonGroupTitle">Initial Number of ★s<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn starBtn filterStar" value='"infoSyncPairRarity">1'>&nbsp;<img src="images/star1.png"></button>
-						<button type="button" class="btn starBtn filterStar" value='"infoSyncPairRarity">2'>&nbsp;<img src="images/star2.png"></button>
-						<button type="button" class="btn starBtn filterStar" value='"infoSyncPairRarity">3'>&nbsp;<img src="images/star3.png"></button>
-						<button type="button" class="btn starBtn filterStar" value='"infoSyncPairRarity">4'>&nbsp;<img src="images/star4.png"></button>
-						<button type="button" class="btn starBtn filterStar" value='"infoSyncPairRarity">5'>&nbsp;<img src="images/star5.png"></button>
-						<button type="button" class="btn starBtn" value='EXPose">true'>&nbsp;<img src="images/star6.png"><span class="tooltiptext">Can EX</span></button>
+						<button type="button" class="btn filterStar" value='"infoSyncPairRarity">1'><img src="images/star1.png"></button>
+						<button type="button" class="btn filterStar" value='"infoSyncPairRarity">2'><img src="images/star2.png"></button>
+						<button type="button" class="btn filterStar" value='"infoSyncPairRarity">3'><img src="images/star3.png"></button>
+						<button type="button" class="btn filterStar" value='"infoSyncPairRarity">4'><img src="images/star4.png"></button>
+						<button type="button" class="btn filterStar" value='"infoSyncPairRarity">5'><img src="images/star5.png"></button>
+						<button type="button" class="btn" value='EXPose">true'><img src="images/star6.png"><span class="tooltiptext tooltipWide">Can EX</span></button>
 					</div>
 
 					<div class="buttonGroup">
 						<div class="buttonGroupTitle">Type<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterType" value='"infoPokemonType">normal'><img src="images/type_normal.png">Normal</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">fire'><img src="images/type_fire.png">Fire</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">water'><img src="images/type_water.png">Water</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">electric'><img src="images/type_electric.png">Electric</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">grass'><img src="images/type_grass.png">Grass</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">ice'><img src="images/type_ice.png">Ice</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">fighting'><img src="images/type_fighting.png">Fighting</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">poison'><img src="images/type_poison.png">Poison</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">ground'><img src="images/type_ground.png">Ground</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">flying'><img src="images/type_flying.png">Flying</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">psychic'><img src="images/type_psychic.png">Psychic</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">bug'><img src="images/type_bug.png">Bug</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">rock'><img src="images/type_rock.png">Rock</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">ghost'><img src="images/type_ghost.png">Ghost</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">dragon'><img src="images/type_dragon.png">Dragon</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">dark'><img src="images/type_dark.png">Dark</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">steel'><img src="images/type_steel.png">Steel</button>
-						<button type="button" class="btn filterType" value='"infoPokemonType">fairy'><img src="images/type_fairy.png">Fairy</button>
+						<button type="button" class="btn" value='"infoPokemonType">normal'><img src="images/type_normal.png">Normal</button>
+						<button type="button" class="btn" value='"infoPokemonType">fire'><img src="images/type_fire.png">Fire</button>
+						<button type="button" class="btn" value='"infoPokemonType">water'><img src="images/type_water.png">Water</button>
+						<button type="button" class="btn" value='"infoPokemonType">electric'><img src="images/type_electric.png">Electric</button>
+						<button type="button" class="btn" value='"infoPokemonType">grass'><img src="images/type_grass.png">Grass</button>
+						<button type="button" class="btn" value='"infoPokemonType">ice'><img src="images/type_ice.png">Ice</button>
+						<button type="button" class="btn" value='"infoPokemonType">fighting'><img src="images/type_fighting.png">Fighting</button>
+						<button type="button" class="btn" value='"infoPokemonType">poison'><img src="images/type_poison.png">Poison</button>
+						<button type="button" class="btn" value='"infoPokemonType">ground'><img src="images/type_ground.png">Ground</button>
+						<button type="button" class="btn" value='"infoPokemonType">flying'><img src="images/type_flying.png">Flying</button>
+						<button type="button" class="btn" value='"infoPokemonType">psychic'><img src="images/type_psychic.png">Psychic</button>
+						<button type="button" class="btn" value='"infoPokemonType">bug'><img src="images/type_bug.png">Bug</button>
+						<button type="button" class="btn" value='"infoPokemonType">rock'><img src="images/type_rock.png">Rock</button>
+						<button type="button" class="btn" value='"infoPokemonType">ghost'><img src="images/type_ghost.png">Ghost</button>
+						<button type="button" class="btn" value='"infoPokemonType">dragon'><img src="images/type_dragon.png">Dragon</button>
+						<button type="button" class="btn" value='"infoPokemonType">dark'><img src="images/type_dark.png">Dark</button>
+						<button type="button" class="btn" value='"infoPokemonType">steel'><img src="images/type_steel.png">Steel</button>
+						<button type="button" class="btn" value='"infoPokemonType">fairy'><img src="images/type_fairy.png">Fairy</button>
 					</div>
 
 					<div class="buttonGroup groupClose">
 						<div class="buttonGroupTitle">Weakness<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">normal'><img src="images/type_normal.png">Normal</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">fire'><img src="images/type_fire.png">Fire</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">water'><img src="images/type_water.png">Water</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">electric'><img src="images/type_electric.png">Electric</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">grass'><img src="images/type_grass.png">Grass</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">ice'><img src="images/type_ice.png">Ice</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">fighting'><img src="images/type_fighting.png">Fighting</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">poison'><img src="images/type_poison.png">Poison</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">ground'><img src="images/type_ground.png">Ground</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">flying'><img src="images/type_flying.png">Flying</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">psychic'><img src="images/type_psychic.png">Psychic</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">bug'><img src="images/type_bug.png">Bug</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">rock'><img src="images/type_rock.png">Rock</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">ghost'><img src="images/type_ghost.png">Ghost</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">dragon'><img src="images/type_dragon.png">Dragon</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">dark'><img src="images/type_dark.png">Dark</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">steel'><img src="images/type_steel.png">Steel</button>
-						<button type="button" class="btn filterWeak" value='"infoPokemonWeak">fairy'><img src="images/type_fairy.png">Fairy</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">normal'><img src="images/type_normal.png">Normal</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">fire'><img src="images/type_fire.png">Fire</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">water'><img src="images/type_water.png">Water</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">electric'><img src="images/type_electric.png">Electric</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">grass'><img src="images/type_grass.png">Grass</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">ice'><img src="images/type_ice.png">Ice</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">fighting'><img src="images/type_fighting.png">Fighting</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">poison'><img src="images/type_poison.png">Poison</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">ground'><img src="images/type_ground.png">Ground</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">flying'><img src="images/type_flying.png">Flying</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">psychic'><img src="images/type_psychic.png">Psychic</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">bug'><img src="images/type_bug.png">Bug</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">rock'><img src="images/type_rock.png">Rock</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">ghost'><img src="images/type_ghost.png">Ghost</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">dragon'><img src="images/type_dragon.png">Dragon</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">dark'><img src="images/type_dark.png">Dark</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">steel'><img src="images/type_steel.png">Steel</button>
+						<button type="button" class="btn" value='"infoPokemonWeak">fairy'><img src="images/type_fairy.png">Fairy</button>
 					</div>
 
 					<div class="buttonGroup">
 						<div class="buttonGroupTitle">Role<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterRole" value='infoSyncPairRole">Strike'><img src="images/role_strike.png">Strike</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRole">Tech'><img src="images/role_tech.png">Tech</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRole">Support'><img src="images/role_support.png">Support</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRole">Sprint'><img src="images/role_sprint.png">Sprint</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRole">Field'><img src="images/role_field.png">Field</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRole">Multi'><img src="images/role_multi.png">Multi</button>
+						<button type="button" class="btn" value='infoSyncPairRole">Strike'><img src="images/role_strike.png">Strike</button>
+						<button type="button" class="btn" value='infoSyncPairRole">Tech'><img src="images/role_tech.png">Tech</button>
+						<button type="button" class="btn" value='infoSyncPairRole">Support'><img src="images/role_support.png">Support</button>
+						<button type="button" class="btn" value='infoSyncPairRole">Sprint'><img src="images/role_sprint.png">Sprint</button>
+						<button type="button" class="btn" value='infoSyncPairRole">Field'><img src="images/role_field.png">Field</button>
+						<button type="button" class="btn" value='infoSyncPairRole">Multi'><img src="images/role_multi.png">Multi</button>
 					</div>
 
 					<div class="buttonGroup">
 						<div class="buttonGroupTitle">EX Role<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterRole" value='infoSyncPairRoleEX">Strike'><img src="images/role_ex_strike.png">Strike</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRoleEX">Tech'><img src="images/role_ex_tech.png">Tech</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRoleEX">Support'><img src="images/role_ex_support.png">Support</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRoleEX">Sprint'><img src="images/role_ex_sprint.png">Sprint</button>
-						<button type="button" class="btn filterRole" value='infoSyncPairRoleEX">Field'><img src="images/role_ex_field.png">Field</button>
-						<button type="button" class="btn filterRole" value='src="images/role_ex_'>Has EX Role</button>
+						<button type="button" class="btn" value='infoSyncPairRoleEX">Strike'><img src="images/role_ex_strike_2.png">Strike</button>
+						<button type="button" class="btn" value='infoSyncPairRoleEX">Tech'><img src="images/role_ex_tech_2.png">Tech</button>
+						<button type="button" class="btn" value='infoSyncPairRoleEX">Support'><img src="images/role_ex_support_2.png">Support</button>
+						<button type="button" class="btn" value='infoSyncPairRoleEX">Sprint'><img src="images/role_ex_sprint_2.png">Sprint</button>
+						<button type="button" class="btn" value='infoSyncPairRoleEX">Field'><img src="images/role_ex_field_2.png">Field</button>
+						<button type="button" class="btn" value='src="images/role_ex_'>Has EX Role</button>
 					</div>
 
 					<div class="buttonGroup groupClose">
 						<div class="buttonGroupTitle">Role Combination<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterRole" id="roleCombi1221" value='roleCombi1221'>
-							<img src="images/role_strike.png"><img src="images/role_ex_tech.png">/&nbsp;<img src="images/role_tech.png"><img src="images/role_ex_strike.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi1331" value='roleCombi1331'>
-							<img src="images/role_strike.png"><img src="images/role_ex_support.png">/&nbsp;<img src="images/role_support.png"><img src="images/role_ex_strike.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi1441" value='roleCombi1441'>
-							<img src="images/role_strike.png"><img src="images/role_ex_sprint.png">/&nbsp;<img src="images/role_sprint.png"><img src="images/role_ex_strike.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi1551" value='roleCombi1551'>
-							<img src="images/role_strike.png"><img src="images/role_ex_field.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_strike.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi2332" value='roleCombi2332'>
-							<img src="images/role_tech.png"><img src="images/role_ex_support.png">/&nbsp;<img src="images/role_support.png"><img src="images/role_ex_tech.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi2442" value='roleCombi2442'>
-							<img src="images/role_tech.png"><img src="images/role_ex_sprint.png">/&nbsp;<img src="images/role_sprint.png"><img src="images/role_ex_tech.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi2552" value='roleCombi2552'>
-							<img src="images/role_tech.png"><img src="images/role_ex_field.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_tech.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi3443" value='roleCombi3443'>
-							<img src="images/role_support.png"><img src="images/role_ex_sprint.png">/&nbsp;<img src="images/role_sprint.png"><img src="images/role_ex_support.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi3553" value='roleCombi3553'>
-							<img src="images/role_support.png"><img src="images/role_ex_field.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_support.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi4554" value='roleCombi4554'>
-							<img src="images/role_sprint.png"><img src="images/role_ex_field.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_sprint.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi6116" value='roleCombi6116'><img src="images/role_multi.png"><img src="images/role_ex_strike.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi6226" value='roleCombi6226'><img src="images/role_multi.png"><img src="images/role_ex_tech.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi6336" value='roleCombi6336'><img src="images/role_multi.png"><img src="images/role_ex_support.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi6446" value='roleCombi6446'><img src="images/role_multi.png"><img src="images/role_ex_sprint.png"></button>
-						<button type="button" class="btn filterRole" id="roleCombi6556" value='roleCombi6556'><img src="images/role_multi.png"><img src="images/role_ex_field.png"></button>
+						<button type="button" class="btn" id="roleCombi1221" value='roleCombi1221'>
+							<img src="images/role_strike.png"><img src="images/role_ex_tech_2.png">/&nbsp;<img src="images/role_tech.png"><img src="images/role_ex_strike_2.png"></button>
+						<button type="button" class="btn" id="roleCombi1331" value='roleCombi1331'>
+							<img src="images/role_strike.png"><img src="images/role_ex_support_2.png">/&nbsp;<img src="images/role_support.png"><img src="images/role_ex_strike_2.png"></button>
+						<button type="button" class="btn" id="roleCombi1441" value='roleCombi1441'>
+							<img src="images/role_strike.png"><img src="images/role_ex_sprint_2.png">/&nbsp;<img src="images/role_sprint.png"><img src="images/role_ex_strike_2.png"></button>
+						<button type="button" class="btn" id="roleCombi1551" value='roleCombi1551'>
+							<img src="images/role_strike.png"><img src="images/role_ex_field_2.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_strike_2.png"></button>
+						<button type="button" class="btn" id="roleCombi2332" value='roleCombi2332'>
+							<img src="images/role_tech.png"><img src="images/role_ex_support_2.png">/&nbsp;<img src="images/role_support.png"><img src="images/role_ex_tech_2.png"></button>
+						<button type="button" class="btn" id="roleCombi2442" value='roleCombi2442'>
+							<img src="images/role_tech.png"><img src="images/role_ex_sprint_2.png">/&nbsp;<img src="images/role_sprint.png"><img src="images/role_ex_tech_2.png"></button>
+						<button type="button" class="btn" id="roleCombi2552" value='roleCombi2552'>
+							<img src="images/role_tech.png"><img src="images/role_ex_field_2.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_tech_2.png"></button>
+						<button type="button" class="btn" id="roleCombi3443" value='roleCombi3443'>
+							<img src="images/role_support.png"><img src="images/role_ex_sprint_2.png">/&nbsp;<img src="images/role_sprint.png"><img src="images/role_ex_support_2.png"></button>
+						<button type="button" class="btn" id="roleCombi3553" value='roleCombi3553'>
+							<img src="images/role_support.png"><img src="images/role_ex_field_2.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_support_2.png"></button>
+						<button type="button" class="btn" id="roleCombi4554" value='roleCombi4554'>
+							<img src="images/role_sprint.png"><img src="images/role_ex_field_2.png">/&nbsp;<img src="images/role_field.png"><img src="images/role_ex_sprint_2.png"></button>
+						<button type="button" class="btn" id="roleCombi6116" value='roleCombi6116'><img src="images/role_multi.png"><img src="images/role_ex_strike_2.png"></button>
+						<button type="button" class="btn" id="roleCombi6226" value='roleCombi6226'><img src="images/role_multi.png"><img src="images/role_ex_tech_2.png"></button>
+						<button type="button" class="btn" id="roleCombi6336" value='roleCombi6336'><img src="images/role_multi.png"><img src="images/role_ex_support_2.png"></button>
+						<button type="button" class="btn" id="roleCombi6446" value='roleCombi6446'><img src="images/role_multi.png"><img src="images/role_ex_sprint_2.png"></button>
+						<button type="button" class="btn" id="roleCombi6556" value='roleCombi6556'><img src="images/role_multi.png"><img src="images/role_ex_field_2.png"></button>
 						<button type="button" class="hide" id="roleCombiN/A" value='roleCombiN/A'><img src="images/role_strike.png">/&nbsp;<img src="images/role_tech.png">/&nbsp;<img src="images/role_support.png">/&nbsp;<img src="images/role_sprint.png">/&nbsp;<img src="images/role_field.png"></button>
 					</div>
 
 					<div class="buttonGroup">
 						<div class="buttonGroupTitle">Region<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Kanto'>Kanto</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Johto'>Johto</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Hoenn'>Hoenn</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Sinnoh'>Sinnoh</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Unova'>Unova</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Kalos'>Kalos</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Alola'>Alola</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Galar'>Galar</button>
-						<button type="button" class="btn filterRegion" value='Hisui'>Hisui</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Paldea'>Paldea</button>
-						<button type="button" class="btn filterRegion" value='Lumiose City'>Kalos (ZA)</button>
-						<button type="button" class="btn filterRegion" value='"infoSyncPairRegion">Pasio'>Pasio</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Kanto'>Kanto</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Johto'>Johto</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Hoenn'>Hoenn</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Sinnoh'>Sinnoh</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Unova'>Unova</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Kalos'>Kalos</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Alola'>Alola</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Galar'>Galar</button>
+						<button type="button" class="btn" value='Hisui'>Hisui</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Paldea'>Paldea</button>
+						<button type="button" class="btn" value='Lumiose City'>Kalos (ZA)</button>
+						<button type="button" class="btn" value='"infoSyncPairRegion">Pasio'>Pasio</button>
 					</div>
 
-					<div class="buttonGroup">
+					<div class="buttonGroup group2inLine">
 						<div class="buttonGroupTitle">Acquisition<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn" value='Spotlight Scout / General Pool'><img src="images/icon_genpool.png">General Pool</button>
-						<button type="button" class="btn" value='Poké Fair Scout'><img src="images/icon_pokefair.png">Poké Fair</button>
-						<button type="button" class="btn smallerText" value='>Master Fair Scout'><img src="images/icon_master.png">Master Fair</button>
-						<button type="button" class="btn" value='Seasonal Scout'><img src="images/icon_seasonal.png">Seasonal</button>
-						<button type="button" class="btn smallerText" value='Special Costume Scout'>Special Costume</button>
-						<button type="button" class="btn" value='Variety Scout'>Variety</button>
 						<button type="button" class="btn" value='Main Story: PML Arc'><img src="images/icon_story.png">Story</button>
-						<button type="button" class="btn smallerText" value='Legendary Adventures'>Legendary Adv.</button>
+						<button type="button" class="btn" value='Legendary Adventures'><img src="images/icon_legendAdv.png">Legendary Adventures</button>
+						<button type="button" class="btn" value='Spotlight Scout / General Pool'><img src="images/icon_genpool.png">General Pool</button>
 						<button type="button" class="btn" value='Event Reward'><img src="images/icon_event.png">Event</button>
+						<button type="button" class="btn" value='Seasonal Scout'><img src="images/icon_seasonal.png">Seasonal</button>
+						<button type="button" class="btn" value='Special Costume Scout'><img src="images/icon_specostume.png">Special Costume</button>
+						<button type="button" class="btn" value='Variety Scout'><img src="images/icon_variety.png">Variety</button>
+						<button type="button" class="btn" value='Poké Fair Scout'><img src="images/icon_pokefair.png">Poké Fair</button>
+						<button type="button" class="btn" value='>Master Fair Scout'><img src="images/icon_master.png">Master Fair</button>
 						<button type="button" class="btn" value='Battle Points Exchange'><img src="images/icon_bp.png">Battle Point</button>
 						<button type="button" class="btn" value='Trainer Lodge Exchange'><img src="images/icon_lodge.png">Lodge</button>
-						<button type="button" class="btn" value='Mix Scout'>Mix</button>
-						<button type="button" class="btn smallerText" value='Training Ticket Exchange'><img src="images/icon_trainingticket.png">Training Ticket</button>
-						<button type="button" class="btn smallerText" value='Arc Suit Fair Scout'><img src="images/icon_arcsuit.png">Arc Suit Fair</button>
-						<button type="button" class="btn" value='Gym Scout'><img src="images/icon_gymscout.png">Gym</button>
+						<button type="button" class="btn" value='Mix Scout'><img src="images/icon_mix.png">Mix</button>
+						<button type="button" class="btn" value='Training Ticket Exchange'><img src="images/icon_trainingticket.png">Training Ticket</button>
+						<button type="button" class="btn" value='Arc Suit Fair Scout'><img src="images/icon_arcsuit.png">Arc Suit Fair</button>
+						<button type="button" class="btn" value='Gym Scout'><img src="images/icon_gymscout.png">Gym Ticket</button>
 						<button type="button" class="btn" value='Academy Sync Pair'><img src="images/icon_academy.png">Academy</button>
-						<button type="button" class="btn smallerText" value='EX Master Fair Scout'><img src="images/icon_masterex.png">EX Master Fair</button>
-						<button type="button" class="btn " value='EX Fair Scout'>EX Fair</button>
+						<button type="button" class="btn" value='EX Master Fair Scout'><img src="images/icon_masterex.png">EX Master Fair</button>
+						<button type="button" class="btn" value='EX Fair Scout'><img src="images/icon_exfair.png">EX Fair</button>
+					</div>
+					<div class="buttonGroup group2inLine">
+						<div class="buttonGroupTitle hide">Limited<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 						<button type="button" class="btn" value='Limited'><img src="images/icon_gem.png">Limited</button>
 					</div>
 
 					<div class="buttonGroup">
 						<div class="buttonGroupTitle">Field effect<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn" value='Weather'><img src="images/icon_weather.png">Weather</button>
-						<button type="button" class="btn" value='Terrain'><img src="images/icon_terrain.png">Terrain</button>
-						<button type="button" class="btn" value='Wish Zone'><img src="images/icon_zone.png">Zone</button>
-						<button type="button" class="btn" value='WeatherEX'><img src="images/icon_weatherEX.png">EX Weather</button>
-						<button type="button" class="btn" value='TerrainEX'><img src="images/icon_terrainEX.png">EX Terrain</button>
-						<button type="button" class="btn" value='Wish ZoneEX'><img src="images/icon_zoneEX.png">EX Zone</button>
-						<button type="button" class="btn" value='Region Circle'><img src="images/icon_circle.png">Circle</button>
+						<button type="button" class="btn" value='EX Weather:'><img src="images/icon_exfield.png">Weather</button>
+						<button type="button" class="btn" value='EX Terrain:'><img src="images/icon_exfield.png">Terrain</button>
+						<button type="button" class="btn" value='EX Zone:'><img src="images/icon_exfield.png">Zone</button>
+					</div><br>
+					<div class="buttonGroup group4inLine">
+						<div class="buttonGroupTitle hide">Weather<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Weather: Sunny'><img src="images/field/weather_sun.png">Weather</button>
+						<button type="button" class="btn" value='Weather: Rainy'><img src="images/field/weather_rain.png">Weather</button>
+						<button type="button" class="btn" value='Weather: Hail'><img src="images/field/weather_hail.png">Weather</button>
+						<button type="button" class="btn" value='Weather: Sandstorm'><img src="images/field/weather_sand.png">Weather</button>
+					</div><br>
+					<div class="buttonGroup">
+						<div class="buttonGroupTitle hide">Terrain<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Terrain: Electric'><img src="images/field/terrain_electric.png">Terrain</button>
+						<button type="button" class="btn" value='Terrain: Grassy'><img src="images/field/terrain_grassy.png">Terrain</button>
+						<button type="button" class="btn" value='Terrain: Psychic'><img src="images/field/terrain_psychic.png">Terrain</button>
+					</div><br>
+					<div class="buttonGroup group4inLine">
+						<div class="buttonGroupTitle hide">Zone<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Zone: Normal'><img src="images/field/zone_normal.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Ice'><img src="images/field/zone_ice.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Fighting'><img src="images/field/zone_fighting.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Poison'><img src="images/field/zone_poison.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Ground'><img src="images/field/zone_ground.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Flying'><img src="images/field/zone_flying.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Bug'><img src="images/field/zone_bug.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Rock'><img src="images/field/zone_rock.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Ghost'><img src="images/field/zone_ghost.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Dragon'><img src="images/field/zone_dragon.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Dark'><img src="images/field/zone_dark.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Steel'><img src="images/field/zone_steel.png">Zone</button>
+						<button type="button" class="btn" value='Zone: Fairy'><img src="images/field/zone_fairy.png">Zone</button>
+					</div><br>
+					<div class="buttonGroup">
+						<div class="buttonGroupTitle hide">Circle<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Circle: Physical'>Circle (Physical)</button>
+						<button type="button" class="btn" value='Circle: Special'>Circle (Special)</button>
+						<button type="button" class="btn" value='Circle: Defensive'>Circle (Defensive)</button>
 					</div>
 
 					<div class="buttonGroup">
-						<div class="buttonGroupTitle">Trainer / Pokémon<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<input spellcheck="false" type="input" id="search" placeholder="Search Trainer/Pokémon..."><br>
-						<button type="button" class="btn" value='First Unit'>First Unit</button>
-						<button type="button" class="btn smallerText" value='Unique Costume'>Unique Costume</button>
-						<button type="button" class="btn" value='EXColor">true'>Has EX Color</button>
-						<button type="button" class="btn filterGender" value='isMan'><img src="images/icon_male.png">Male</button>
-						<button type="button" class="btn filterGender" value='isWoman'><img src="images/icon_female.png">Female</button>
-						<button type="button" class="btn" value='Neo Champion'>Neo Champion</button><br><br>
-						<button type="button" class="btn" value='Multiple Units'>Alt (Trainer)</button>
-						<button type="button" class="btn" value='Multiple Pokemon'>Alt (Pokémon)</button>
-						<button type="button" class="btn" value='Multiple Pairs'>Alt (Pair)</button><br><br>
-						<button type="button" class="btn" value='Starter'>Starter</button>
-						<button type="button" class="btn" value='Eeveelution'>Eeveelution</button>
-						<button type="button" class="btn" value='Legendary'>Legendary</button>
-						<button type="button" class="btn" value='Mythical'>Mythical</button>
-						<button type="button" class="btn" value='Ultra Beast'>Ultra Beast</button>
-						<button type="button" class="btn" value='Gigantamax'>Gigantamax</button>
-						<button type="button" class="btn" value='Paradox'>Paradox</button>
-						<button type="button" class="btn" value='Fossil'>Fossil</button>
-						<button type="button" class="btn" value='Other Form'>Other Form</button>
-						<button type="button" class="btn" value='Regional Form'>Regional Form</button>
-						<button type="button" class="btn" value='Shiny'>Shiny</button>
+						<div class="buttonGroupTitle">Status<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Status: Burn'><img src="images/status_burn.png">Burn</button>
+						<button type="button" class="btn" value='Status: Poison'><img src="images/status_poison.png">Poison</button>
+						<button type="button" class="btn" value='Status: Badly Poison'><img src="images/status_badpoison.png">Badly Poison</button>
+						<button type="button" class="btn" value='Status: Paralysis'><img src="images/status_paralysis.png">Paralysis</button>
+						<button type="button" class="btn" value='Status: Sleep'><img src="images/status_sleep.png">Sleep</button>
+						<button type="button" class="btn" value='Status: Freeze'><img src="images/status_freeze.png">Freeze</button>
 					</div>
 
 					<div class="buttonGroup">
-						<div class="buttonGroupTitle">Other<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn" value='Mega Evolution'><img src="images/icon_mega.png">Mega</button>
-						<button type="button" class="btn" value='Dynamax'><img src="images/icon_dynamax.png">Dynamax</button>
-						<button type="button" class="btn" value='Buddy Move'><img src="images/icon_bmove.png">B Move</button>
-						<button type="button" class="btn" value='ZMove'><img src="images/icon_zcrystal.png">Z-Move</button>
-						<button type="button" class="btn" value='Terastallization'><img src="images/icon_tera.png">Terastal</button>
-						<button type="button" class="btn" value='Song Key'><img src="images/icon_songkey.png">Song Key</button>
-						<button type="button" class="btn" value='ItemBerry'><img src="images/icon_sitrus.png">Berry</button>
-						<button type="button" class="btn" value='Rebuff'><img src="images/icon_rebuff.png">Rebuff</button>
-						<button type="button" class="btn smallerText" value='Superawakening">true'><img src="images/0_2.png">Superawakening</button>
+						<div class="buttonGroupTitle">Interference<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Interference: Flinch'><img src="images/interference_flinch.png">Flinch</button>
+						<button type="button" class="btn" value='Interference: Confusion'><img src="images/interference_confusion.png">Con&shy;fusion</button>
+						<button type="button" class="btn" value='Interference: Trap'><img src="images/interference_trap.png">Trap</button>
 					</div>
 
-					<div class="buttonGroup groupClose">
-						<div class="buttonGroupTitle">Seasonal<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
-						<button type="button" class="btn filterSeasonal" value='New Year'>New Year</button>
-						<button type="button" class="btn filterSeasonal" value='Palentine'>Palentine</button>
-						<button type="button" class="btn filterSeasonal" value='Spring'>Spring</button>
-						<button type="button" class="btn filterSeasonal" value='Summer'>Summer</button>
-						<button type="button" class="btn filterSeasonal" value='Fall'>Fall</button>
-						<button type="button" class="btn filterSeasonal" value='Holiday'>Holiday</button>
-						<button type="button" class="btn" value='Anniversary'><img src="images/icon_anniv.png">Anniversary</button>
+					<div class="buttonGroup">
+						<div class="buttonGroupTitle">Break<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Break: Physical'><img src="images/break_physical.png">Move Break</button>
+						<button type="button" class="btn" value='Break: Special'><img src="images/break_special.png">Move Break</button>
+						<button type="button" class="btn hide" value='Break: Sync'><img src="images/break_sync.png">S-Move Break</button>
+					</div>
+
+					<div class="buttonGroup group8inLine">
+						<div class="buttonGroupTitle">Stats<i class="moreInfoIcon bi bi-question-circle"></i>
+								<span class="tooltiptext">As written in the game's texts<br>(Moves, Passives, Grid)<br>
+									<code>Raises [the user’s/an ally/all allied sync pairs]</code> → Self / An ally / All allies<br>
+									[An ally / All allies] includes Self.<br>
+									<code>Lowers [the target’s/all opposing sync pairs]</code> → An opponent / All opponents (includes 1 opp)<br>
+									<br>No complex interaction between passives/moves. A passive's target may differ from the move's effective target (Reshiram, Red 96, ...)
+								</span>
+								<i class="extendedIcon bi bi-chevron-compact-down"></i>
+							</div>
+						<button type="button" class="btn" value='Stat Boost: Attack'><img src="images/stats/raise_attack.png"></button>
+						<button type="button" class="btn" value='Stat Boost: Defense'><img src="images/stats/raise_defense.png"></button>
+						<button type="button" class="btn" value='Stat Boost: SpAtk'><img src="images/stats/raise_spatk.png"></button>
+						<button type="button" class="btn" value='Stat Boost: SpDef'><img src="images/stats/raise_spdef.png"></button>
+						<button type="button" class="btn" value='Stat Boost: Speed'><img src="images/stats/raise_speed.png"></button>
+						<button type="button" class="btn" value='Stat Boost: Accuracy'><img src="images/stats/raise_accuracy.png"></button>
+						<button type="button" class="btn" value='Stat Boost: Evasiveness'><img src="images/stats/raise_evasiveness.png"></button>
+						<button type="button" class="btn" value='Stat Boost: Crit'><img src="images/stats/raise_crit.png"></button>
+					</div>
+					<div class="buttonGroup group8inLine">
+						<div class="buttonGroupTitle hide">Stats2<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Stat Drop: Attack'><img src="images/stats/lower_attack.png"></button>
+						<button type="button" class="btn" value='Stat Drop: Defense'><img src="images/stats/lower_defense.png"></button>
+						<button type="button" class="btn" value='Stat Drop: SpAtk'><img src="images/stats/lower_spatk.png"></button>
+						<button type="button" class="btn" value='Stat Drop: SpDef'><img src="images/stats/lower_spdef.png"></button>
+						<button type="button" class="btn" value='Stat Drop: Speed'><img src="images/stats/lower_speed.png"></button>
+						<button type="button" class="btn" value='Stat Drop: Accuracy'><img src="images/stats/lower_accuracy.png"></button>
+						<button type="button" class="btn" value='Stat Drop: Evasiveness'><img src="images/stats/lower_evasiveness.png"></button>
+						<button type="button" class="btn" value='Stat Drop: Crit'><img src="images/stats/lower_crit.png"></button>
+					</div>
+					<div class="buttonGroup">
+						<div class="buttonGroupTitle hide">Target<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value=': An Ally'>An ally</button>
+						<button type="button" class="btn" value=': All Allies'>All allies</button>
+						<button type="button" class="btn" value=': Self'>Self</button>
+						<button type="button" class="btn" value=': An Opponent'>An opponent</button>
+						<button type="button" class="btn" value=': All Opponents'>All opponents</button>
+					</div>
+
+					<div class="buttonGroup groupClose group4inLine">
+						<div class="buttonGroupTitle">Rebuff<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Rebuff: Normal'><img src="images/field/rebuffd_normal.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Fire'><img src="images/field/rebuffd_fire.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Water'><img src="images/field/rebuffd_water.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Electric'><img src="images/field/rebuffd_electric.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Grass'><img src="images/field/rebuffd_grass.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Ice'><img src="images/field/rebuffd_ice.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Fighting'><img src="images/field/rebuffd_fighting.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Poison'><img src="images/field/rebuffd_poison.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Ground'><img src="images/field/rebuffd_ground.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Flying'><img src="images/field/rebuffd_flying.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Psychic'><img src="images/field/rebuffd_psychic.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Bug'><img src="images/field/rebuffd_bug.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Rock'><img src="images/field/rebuffd_rock.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Ghost'><img src="images/field/rebuffd_ghost.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Dragon'><img src="images/field/rebuffd_dragon.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Dark'><img src="images/field/rebuffd_dark.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Steel'><img src="images/field/rebuffd_steel.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Fairy'><img src="images/field/rebuffd_fairy.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Stellar'><img src="images/field/rebuffd_stellar.png">Rebuff</button>
+						<button type="button" class="btn" value='Rebuff: Weakness'>Weakness</button>
+						<button type="button" class="btn" value='Up Rebuff'>Rebuff Up</button>
 					</div>
 
 					<div class="buttonGroup groupClose">
@@ -474,13 +555,62 @@
 						<button type="button" class="btn" value="MoveTypeFairy"><img src="images/type_fairy.png">Move</button>
 					</div>
 
+					<div class="buttonGroup">
+						<div class="buttonGroupTitle">Trainer / Pokémon<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<input spellcheck="false" type="input" id="search" placeholder="Search Trainer/Pokémon..."><br>
+						<button type="button" class="btn" value='First Unit'>First Unit</button>
+						<button type="button" class="btn smallerText" value='Unique Costume'>Unique Costume</button>
+						<button type="button" class="btn" value='EXColor">true'>Has EX Color</button>
+						<button type="button" class="btn" value='isMan'><img src="images/icon_male.png">Male</button>
+						<button type="button" class="btn" value='isWoman'><img src="images/icon_female.png">Female</button>
+						<button type="button" class="btn" value='Neo Champion'>Neo Champion</button><br><br>
+						<button type="button" class="btn" value='Multiple Units'>Alt (Trainer)</button>
+						<button type="button" class="btn" value='Multiple Pokemon'>Alt (Pokémon)</button>
+						<button type="button" class="btn" value='Multiple Pairs'>Alt (Pair)</button><br><br>
+						<button type="button" class="btn" value='Starter'>Starter</button>
+						<button type="button" class="btn" value='Eeveelution'>Eeveelution</button>
+						<button type="button" class="btn" value='Legendary'>Legendary</button>
+						<button type="button" class="btn" value='Mythical'>Mythical</button>
+						<button type="button" class="btn" value='Ultra Beast'>Ultra Beast</button>
+						<button type="button" class="btn" value='Gigantamax'>Giganta&shy;max</button>
+						<button type="button" class="btn" value='Paradox'>Paradox</button>
+						<button type="button" class="btn" value='Fossil'>Fossil</button>
+						<button type="button" class="btn" value='Other Form'>Other Form</button>
+						<button type="button" class="btn" value='Regional Form'>Regional Form</button>
+						<button type="button" class="btn" value='Shiny'>Shiny</button>
+					</div>
+
+					<div class="buttonGroup">
+						<div class="buttonGroupTitle">Other<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='Mega Evolution'><img src="images/icon_mega.png">Mega</button>
+						<button type="button" class="btn" value='ZMove'><img src="images/icon_zcrystal.png">Z-Move</button>
+						<button type="button" class="btn" value='Dynamax'><img src="images/icon_dynamax.png">Dynamax</button>
+						<button type="button" class="btn" value='Terastallization'><img src="images/icon_tera.png">Terastal</button>
+						<button type="button" class="btn" value='Buddy Move'><img src="images/icon_bmove.png">B Move</button>
+						<button type="button" class="btn" value='ItemBerry'><img src="images/icon_sitrus.png">Berry</button>
+						<button type="button" class="btn" value='Song Key'><img src="images/icon_songkey.png">Song Key</button>
+						<button type="button" class="btn smallerText" value='Superawakening">true'><img src="images/0_2.png">Super&shy;awakening</button>
+					</div>
+
+					<div class="buttonGroup groupClose">
+						<div class="buttonGroupTitle">Seasonal<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<button type="button" class="btn" value='New Year'>New Year</button>
+						<button type="button" class="btn" value='Palentine'>Palentine</button>
+						<button type="button" class="btn" value='Spring'>Spring</button>
+						<button type="button" class="btn" value='Summer'>Summer</button>
+						<button type="button" class="btn" value='Fall'>Fall</button>
+						<button type="button" class="btn" value='Holiday'>Holiday</button>
+						<button type="button" class="btn" value='Anniversary'><img src="images/icon_anniv.png">Anni&shy;versary</button>
+					</div>
+
 					<div class="buttonGroup groupClose">
 						<div class="buttonGroupTitle">Master Passive Skill<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 						<button type="button" class="btn smallerText" value='Master Passive Flag Bearer'><img src="images/icon_master.png">Flag Bearer</button>
 						<button type="button" class="btn" value='Master Passive Pride'><img src="images/icon_master.png">Pride</button>
 						<button type="button" class="btn" value='Master Passive Spirit'><img src="images/icon_master.png">Spirit</button>
-						<button type="button" class="btn" value='Master Passive Teamwork'><img src="images/icon_master.png">Teamwork</button>
+						<button type="button" class="btn" value='Master Passive Teamwork'><img src="images/icon_master.png">Team&shy;work</button>
 						<button type="button" class="btn smallerText" value='Master Passive'>Master Passive</button>
+						<button type="button" class="btn smallerText" value='Master Passive EX'>Master Passive EX</button>
 					</div>
 
 					<div class="buttonGroup groupClose">
@@ -494,8 +624,8 @@
 					<div id="ingameThemeSkills" class="buttonGroup groupClose">
 						<div class="buttonGroupTitle">In-game Theme Skills<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 
-						<div class="buttonGroup2 groupClose">
-							<div class="buttonGroupTitle2">Region<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<div class="subGroup groupClose">
+							<div class="subGroupTitle">Region<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 							<button type="button" class="btn" value='theme_Kanto'>Kanto</button>
 							<button type="button" class="btn" value='theme_Johto'>Johto</button>
 							<button type="button" class="btn" value='theme_Hoenn'>Hoenn</button>
@@ -508,21 +638,21 @@
 							<button type="button" class="btn" value='theme_Pasio'>Pasio</button>
 						</div>
 
-						<div class="buttonGroup2 groupClose">
-							<div class="buttonGroupTitle2">Trainer Group<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<div class="subGroup groupClose">
+							<div class="subGroupTitle">Trainer Group<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 							<button type="button" class="btn" value='theme_Main Character'>Main Character</button>
 							<button type="button" class="btn" value='theme_Elite Four'>Elite Four</button>
 							<button type="button" class="btn" value='theme_Gym Leader'>Gym Leader</button>
 							<button type="button" class="btn" value='theme_Rival'>Rival</button>
 							<button type="button" class="btn" value='theme_Champion'>Champion</button>
-							<button type="button" class="btn" value='theme_Villain.'>Villain</button>
+							<button type="button" class="btn" value='theme_Villain'>Villain</button>
 							<button type="button" class="btn" value='theme_Trial Giver'>Trial Giver</button>
 							<button type="button" class="btn" value='theme_Battle Facility Foe'>Battle Facility Foe</button>
 							<button type="button" class="btn" value='theme_Team Star'>Team Star</button>
 						</div>
 
-						<div class="buttonGroup2 groupClose">
-							<div class="buttonGroupTitle2">Fashion<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<div class="subGroup groupClose">
+							<div class="subGroupTitle">Fashion<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 							<button type="button" class="btn" value='theme_Sygna Suit'>Sygna Suit</button>
 							<button type="button" class="btn" value='theme_Sunglasses'>Sunglasses</button>
 							<button type="button" class="btn" value='theme_Glasses'>Glasses</button>
@@ -535,8 +665,8 @@
 							<button type="button" class="btn" value='theme_Arc Suit'>Arc Suit</button>
 						</div>
 
-						<div class="buttonGroup2 groupClose">
-							<div class="buttonGroupTitle2">Other<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
+						<div class="subGroup groupClose">
+							<div class="subGroupTitle">Other<i class="extendedIcon bi bi-chevron-compact-down"></i></div>
 							<button type="button" class="btn" value='theme_Grown Woman'>Grown Woman</button>
 							<button type="button" class="btn" value='theme_Body Builder'>Body Builder</button>
 							<button type="button" class="btn" value='theme_Rock Lover'>Rock Lover</button>
@@ -576,6 +706,7 @@
 							<button type="button" class="btn" value='theme_Galar Adventurer'>Galar Adventurer</button>
 							<button type="button" class="btn" value='theme_Hisui Adventurer'>Hisui Adventurer</button>
 							<button type="button" class="btn" value='theme_Pasio Academy'>Pasio Academy</button>
+							<button type="button" class="btn" value='theme_Blueberry Academy'>Blueberry Academy</button>
 						</div>
 					</div>
 				</div>
@@ -586,7 +717,7 @@
 				<div id="btnDarkMode" title="Darkmode"></div>
 			</div>
 
-			<div id="leftSideBottom"><button type="button" class="btn" id="mobileMenuHome">Close</button><button type="button" class="btn" id="removeFilters2">× filters</button></div>
+			<div id="leftSideBottom"><button type="button" class="btn" id="mobileMenuHome">Close</button><button type="button" class="btn" id="removeFiltersMobile">× filters</button></div>
 		</div>
 
 		<div id="rightSide">
@@ -616,13 +747,9 @@
 		</div>
 	</div>
 
-	<div id="mobileDetection"></div>
+
+	<script src="js/lib/long-press-event.min.js"></script>
+	<script type="module" src="js/script.js"></script>
 </body>
-
-
-<script type="text/javascript" src="js/lib/html2canvas.min.js"></script>
-<script type="text/javascript" src="js/lib/tinysort.min.js"></script>
-<script type="text/javascript" src="js/lib/long-press-event.min.js"></script>
-<script type="module" src="js/script.js"></script>
 
 </html>
